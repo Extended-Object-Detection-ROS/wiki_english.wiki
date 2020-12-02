@@ -1,51 +1,51 @@
 # Extended Object Detection
 
 ![cv_to_ros](images/Cv_to_ROS.png)
-Данный пакет является решением в области компьютерного зрения, который содержит набор различных методов детектирования объектов, объединенных одним интерфейсом. Для использования пакета не требуется погружение в API, все настройки детектирования доступны через единый конфигурационный файл. 
-Пакет разработан в рамках парадигмы "распознавания по частям", что позволяет указывать различные признаки объекта, такие как образ, цвет, форма, размеры и др. Эти признаки распознаются по-отдельности и далее агрегируются в целостные объекты. 
-Помимо распознавания простых объектов, пакет позволяет задавать их комбинации, детектируя сложный объект, который является набором простых объектов и отношений между ними. 
-Пакет предоставляет полноценный ROS интерфейс, позволяющий использовать его в задачах робототехники.
+This package is a solution in the field of computer vision, which contains a set of various methods for detecting objects, united by one interface. To use the package, you do not need to dive into the API, all detection settings are available through a single configuration file.
+The package is developed within the "recognition by parts" paradigm, which allows you to specify various attributes of an object, such as image, color, shape, size, etc. These attributes are recognized separately and then aggregated into integral objects.
+In addition to recognizing simple objects, the package allows you to specify their combinations, detecting a complex object, which is a set of simple objects and relationships between them.
+The package provides a full-fledged ROS interface that allows you to use it in robotics tasks.
 
-[![демонстрационное видео возможностей пакета](images/MVP_video_prewiev.png "демонстрационное видео возможностей пакета")](https://youtu.be/zAerSnBkyfY)
+[![demo video of package features (on russian)](images/MVP_video_prewiev.png "demo video of package features")](https://youtu.be/zAerSnBkyfY)
 
-# Содержание
+# Content
 
-### 1. ROS-интерфейс
-1.1. [Узлы](ros_nodes)
+### 1. ROS-interface
+1.1. [Nodes](ros_nodes)
 
-1.2. [Сообщения](ros_msg)
+1.2. [Messages](ros_msg)
 
-1.3. [Сервисы](ros_srv)
+1.3. [Services](ros_srv)
 
-### 2. Взаимодействие с пакетом посредством конфигурационного файла
-2.1. [Общая структура конфигурационного файла](common_objectbase)
+### 2. Interacting with a package through a configuration file
+2.1. [Common structure of the configuration file](common_objectbase)
 
-2.2. [Простые объекты](simpleobject_detection)
+2.2. [Simple objects](simpleobject_detection)
 
-2.3. [Сложные объекты](complexobject_detection) 
+2.3. [Complex objects](complexobject_detection) 
 
-### 3. Руководства по установке
+### 3. Install Guides
 
-3.1. [Установка пакета](eod_install)
+3.1. [Package install](eod_install)
 
-3.2. [Zbar](zbar_install) (опционально)
+3.2. [Zbar](zbar_install) (optional)
 
-3.3. [OpenCV contrib для ROS Noetic](opencv_contrib_noetic_install) (опционально)
+3.3. [OpenCV contrib for ROS Noetic](opencv_contrib_noetic_install) (optional)
 
-3.4. [OpenCV 4.2.0 для ROS Melodic и ниже](opencv4_lower_noetic_install) (опционально)(в разработке)
+3.4. [OpenCV 4.2.0 for ROS Melodic and below](opencv4_lower_noetic_install) (aptional)(wip)
 
-3.5. [Tensorflow API](tensorflow_install) (опционально)(в разработке)
+3.5. [Tensorflow API](tensorflow_install) (optional)(wip)
 
-### 4. Руководства по использованию
+### 4. Usage Guides
 
-4.1. [Тестовый запуск (камера и кинект)](test_launch)
+4.1. [Test launch (camera and kinect)](test_launch)
 
-4.2. [Тестовый запуск на bag-файлах](test_bag_launch)
+4.2. [Test launch on bags](test_bag_launch)
 
-4.3. [Сопровождающие видео](videos)
+4.3. [Supported videos](videos)
 
-### 5. Устранение проблем
+### 5. Troubleshooting
 
-5.1. [Описание ошибок](error_list)
+5.1. [Error description](error_list)
 
-5.2. [Обратная связь](feedback_error)
+5.2. [Feedback](feedback_error)
