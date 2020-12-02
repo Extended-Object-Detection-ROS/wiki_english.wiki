@@ -92,7 +92,7 @@ Detailed examples of creating a configuration file are given in the descriptions
 1.  __Attribute__ The main tag, inside the tag is the attribute name from the AttributeLib. This tag has a number of parameters.
 * __Type__ accepts the values Detect (by default), Check  or Extract.
 * __Channel__ accepts RGB values (by default) for working with a color image, or DEPTH for working with a depth map.
-2.  __Tracker__ Allows you to configure tracking of an object, see the (tracking)[tracking] section for details.
+2.  __Tracker__ Allows you to configure tracking of an object, see the [tracking](tracking) section for details.
 
 ### 3.3. Extended example
 Below is an example of the description of the "red cup" object. It consists of the HistDarkRed attribute of red areas, which has a declared filter that removes recognition inside its own areas. Next comes the NotFractal image size attribute , which filters out the small areas detected by the color attribute . After that, the image attribute is declared, which, using the DNN module, determines the cups in the image. An NMS filter has been added to this attribute. At this point, the subject already recognizes the red cups. The following is the sign of information extraction DepthKinect, which allows you to localize an object in three-dimensional space using a depth camera. The object description ends with the declaration of a tracker that will correlate objects on successive frames and try to find the object in the case when the detector cannot do this.
