@@ -1,28 +1,28 @@
-# Распознавание "простых объектов"
-## 1. Аннотация
-"Простые объекты" являются ядром данного решения. Простым объектом называется набор признаков, которые вместе образуют целостный объект. Каждый признак способен распознаваться тем или иным методом компьютерного зрения. Такая структура позволяет комбинировать различные атрибуты между собой, увеличивая набор объектов, которые могут быть распознаны данным решением. Детекторы признаков могут работать в трех режимах: детектирование (Detect), проверка (Check) и извлечение информации (Extract). В режиме детектирования на вход подается изображение, на выходе определяется область, соответствующая положению объекта в реальном мире. В режиме проверки на вход подается подобласть изображения, а на выходе заключение о том, удовлетворяет ли эта область признаку или нет. Режим извлечения прямым образом не влияет на процесс и результат распознавания, лишь записывает некоторую информацию об объекте, однако эту информацию могут использовать другие признаки в режиме проверки.
+# Simple Object detection
+## 1. Abstract
+Simple Objects is the core of this solution. A Simple Object is a set of attributes that together form an integral object. Each attribute can be recognized by one or another method of computer vision. This structure allows you to combine various attributes with each other, increasing the set of objects that can be recognized by this solution. Attribute detectors can operate in three modes: Detect, Check and Extract. In the detection mode, an image is fed into the input, and an area corresponding to the position of the object in the real world is determined at the output. In the check mode, a sub-area of ​​the image is fed into the input, and the output is a conclusion about whether this area satisfies the attribute or not. The extraction mode does not directly affect the process and the result of recognition, it only records some information about the object, but this information can be used by other attributes in the check mode.
 
-## 2. Жесткое и мягкое распознавание
-Все признаки определяются отдельно друг от друга. Задача определения, какие из признаков образуют вкупе простой объект, решается двумя способами. В режиме жесткого распознавания все признаки должны быть распознаны или успешно проверены, в зависимости от режима детектора. Соответственно, отсутствие какого-либо из них делает объект нераспознаным в целом.
+## 2. Hard and soft detection
+All attributes are defined separately from each other. The task of determining which of the attributes together form a simple object is solved in two ways. In hard detection mode, all attributes must be recognized or successfully checked, depending on the detector mode. Accordingly, the absence of any of them makes the object unrecognizable as a whole.
 
 ![hard mode](images/Detection/HardDetection.png "Hard mode detection")
 
-_На изображении сверху приведен пример процесса распознавания для объекта, который описывается тремя признаками детектирования и  одним признаком проверки, причем порядок в данном случае важен. На первом этапе детектор признака1 возвращает список из N1 областей, ему удовлетворяющих. То же самое происходит с признаком 2. Далее оба набора областей поступают на вход сопоставителя, который использует IOU (intersection over union) как меру похожести областей. Сопоставитель в жестком режиме распознавания удаляет области каждого признака, которые не имеют достаточной IOU с областями другого признака. Те же области, что не были удалены, объединяются друг с другом, образуя новый набор областей из N3 штук. N3 в данном случае не будет превышать минимального размера из двух первичных наборов областей, т.к. каждый объект из одного набора, может быть объединён только с одним из другого, с которым имеет наибольшую IOU-меру. Далее идет признак3, у которого режим проверки. Каждая полученная на предыдущем этапе область проверяется на соответствие данному признаку. Те области, что не прошли проверку, удаляются из набора. Далее идет опять признак в режиме проверки, который сгенерировал N5 областей. Эти области также подаются на вход IOU сопоставителя с областями, прошедшими проверку, образуя финальный список областей, которые и являются областями, соответствующие объекту на изображении._
+_The image above shows an example of the recognition process for an object, which is described by three detection attributes and one verification attribute, and the order is important in this case. At the first stage, the attribute 1 detector returns a list of N1 areas that satisfy it. The same thing happens with attribute 2. Then both sets of regions are fed to the input of the matcher, which uses IOU (intersection over union) as a measure of the similarity of the regions. The matcher in hard recognition mode removes areas of each feature that do not have sufficient IOU with areas of another attribute. The same areas that were not removed are combined with each other, forming a new set of areas of N3 pieces. N3 in this case will not exceed the minimum size of the two primary sets of regions, since each object from one set can be combined with only one of the other, with which it has the largest IOU-measure. Next comes attribute 3, which has a check mode. Each area obtained at the previous stage is checked for compliance with this attribute. Areas that fail validation are removed from the set. Next comes again an attribute in the check mode, which generated N5 areas. These areas are also fed to the input of the IOU of the matcher with the areas that have passed the test, forming the final list of areas, which are the areas corresponding to the object in the image._
 
-Когда объект был распознан, рассчитывается его финальный коэффициент уверенности по формуле: 
+When the object has been recognized, its final confidence factor is calculated using the formula:
 
 <img src="images/Detection/ConfedCoeff.png" width="150">
 
-Где D - множество распознанных признаков, O - множество признаков, описывающих объект, ki - вес признака, задаваемый пользователем, pi - вклад признака, нормированный на единицу.
+Where _D_ is the set of recognized attributes, _O_ is the set of attributes that describe the object, _ki_ is the weight of the attribute specified by the user, _pi_ is the attribute's contribution, normalized to one.
 
-В режиме мягкого распознавания некоторые из признаков могут быть пропущены. Однако это повлияет на финальный коэффициент уверенности распознавания данного объекта. 
+In soft recognition mode, some of the attributes may be missed. However, this will affect the final recognition confidence factor for this object.
 
 ![soft mode](images/Detection/SoftDetection.png "Soft mode detection")
 
-_На изображении сверху приведен пример процесса распознавания такого же объекта (как в предыдущем примере), но в мягком режиме. На первых шагах признаки также генерируют наборы областей. Однако, когда они попадают на вход IOU-сопоставителя, то те области, у которых нет "пары" из списка другого признака, не удаляются. Вместо этого они также проходят сквозь сопоставитель, однако на месте вклада признака выставляется 0. Те же области, что имеют "пару", объединяются аналогичным жесткому режиму образом. При попадании списка областей в признак проверки области, которые её не прошли, также не удаляются и получают 0 во вкладе данного признака. Аналогичным образом, получившиеся области проходят сопоставитель с выходом признака 4. Далее для каждой области рассчитывается коэффициент уверенности, и если он меньше заданного порога, то объект удаляется из списка, а все остальные являются распознаными объектами._
+_The image above shows an example of the process of recognizing the same object (as in the previous example), but in soft mode. In the first steps, tags also generate sets of areas. However, when they enter the input of the IOU-matcher, those areas that do not have a "pair" from the list of another attribute are not removed. Instead, they also pass through the matcher, but 0 is set at the place of the attribute contribution. The same areas that have a "pair" are combined in a similar hard mode. When the list of areas gets into the check flag, the regions that have not passed it are also not deleted and receive 0 in the contribution of this sign. Similarly, the resulting areas pass the matcher with the output of attribute 4. Next, the confidence coefficient is calculated for each area, and if it is less than the specified threshold, then the object is removed from the list, and all the rest are recognized objects._
 
-## 3. XML-описание
-Чтобы задать в конфигурационном файле распознавание простого объекта, требуется в тег AttributeLib поместить описание всех его признаков, а в тег SimpleObjectBase - описание самого объекта, сославшись по имени на его признаки.
+## 3. XML-description
+To set the recognition of a Simple Object in the configuration file, you need to put a description of all its attributes in the AttributeLib tag, and a description of the object itself in the SimpleObjectBase tag, referring to its attributes by name.
 
 ```xml
 <AttributeLib>
@@ -39,64 +39,63 @@ _На изображении сверху приведен пример проц
     
 </SimpleObjectBase>
 ```
-Подробно примеры создания конфигурационного файла приведены в описаниях конкретных признаков. Также в пакете имеется [конфигурационный файл](config/object_base_example/ObjectBaseExample.xml), содержащий примеры, приведенные в данной документации.
+Detailed examples of creating a configuration file are given in the descriptions of specific attributes. The package also contains a [configuration file](https://github.com/Extended-Object-Detection-ROS/extended_object_detection/tree/master/config/object_base_example/ObjectBaseExample.xml) containing the examples provided in this documentation.
 
-### 3.1. Описание признаков
-#### 3.1.1. Параметры тега Attribute
-1. __Name__ (string, must be set) Уникальное имя признака, на которое будет ссылаться описание простого объекта.
-2. __Type__ (string, must be set) Тип признака, должен быть одним из следующего списка.
+### 3.1. Attributes description
+#### 3.1.1. Attribute tag parameters
+1. __Name__ (string, must be set) The unique name of the attribute to which the simple object description will refer.
+2. __Type__ (string, must be set) The attribute type must be one of the following list.
 
-| Тип | Описание | Режимы* | Возможность задать точность* | 3D-локализация | Определение контура | Ссылка на раздел |
+| Type | Description | Modes* | Possibility to set accuracy* | 3D-pose estimation | Contour exctraction | Link |
 | ------ | ------ | ------ | ------ | ------ | ------ | ------ |
-| HSVcolor | Цветовая фильтрация методом порогов | DC | C | ❌ | ✔ | [link](HSVColor) |
-| HaarCascade | Детектирование каскадами Хаара | D | - | ❌ | ❌ | [link](HaarCascade) |
-| Size | Проверка размеров на изображении | C | - | ❌ | ❌ | [link](SizeAttribute) |
-| HistColor | Цветовая гистограммная фильтрация | DC | C | ❌ | ✔ | [link](HistColor) |
-| Hough | Детектор примитивов Хафа | D | - | ❌ | ❌ | [link](HoughAttribue) |
-| Dimension | Проверка отношений размеров объектов | C | - | ❌ | ❌ | [link](DimensionAttribute) |
-| BasicMotion | Простой детектор движения | D | - | ❌ | ✔ | [link](BasicMotionAttribute) |
-| Aruco | Детектор Аруко-маркеров | D | - | ✔ | ✔ | [link](ArucoAttribute) |
-| Feature | Детектор методом ключевых точек | D | - | ✔ | ✔ | [link](FeatureDetector) |
-| Pose | Проверка положения на изображении | C | - | ❌ | ❌ | [link](PoseDetector) |
-| Tensorflow | Детектирование сверточными нейронными сетями с помощью API фреймворка tensorflow | D | D | ❌ | ❌ | [link](TfDetector) |
-| DNN | Детектирование сверточными нейронными сетями, импортированными в OpenCV | D | D | ❌ | ❌ | [link](DnnAttribute) |
-| QR | Детектирование QR-кодов средствами OpenCV | D | - | ❌ | ✔ | [link](QrDetector) |
-| QR_Zbar | Детектирование QR-кодов средствами библиотеки Zbar | D | - | ✔ | ✔ | [link](QrZbarDetector) |
-| LogicAnd | Логическое И над двумя признаками | DC | - | ❌ | ❌ | [link](LogicAndDetector) |
-| LogicNot | Логическое НЕ для признака | DC | - | ❌ | ❌ | [link](LogicNotDetector) |
-| LogicOR | Логическое ИЛИ над двумя признаками | DC | - | ❌ | ❌ | [link](LogicOrDetector) |
-| Blob | Детектирование пятен | D | - | ❌ | ❌ | [link](BlobAttribute) |
-| Depth | Определение расстояния до объекта | E | - | ✔ | ❌ | [link](DepthAttribute) |
-| RoughDist | Грубое определение расстояния до объекта с известными геометрическими характеристиками | E | - | ✔ | ❌ | [link](RoughDistAttribute) |
-| Dist | Проверка расстояния до объекта | C | - | ❌ | ❌ | [link](DistAttribute) |
+| HSVcolor | Threshold color filtering | DC | C | ❌ | ✔ | [link](HSVColor) |
+| HaarCascade | Haar cascade detection | D | - | ❌ | ❌ | [link](HaarCascade) |
+| Size | Checking the size in the image | C | - | ❌ | ❌ | [link](SizeAttribute) |
+| HistColor | Histogram color filtering | DC | C | ❌ | ✔ | [link](HistColor) |
+| Hough | Hough transform detection | D | - | ❌ | ❌ | [link](HoughAttribue) |
+| Dimension | Checking the aspect ratio of objects | C | - | ❌ | ❌ | [link](DimensionAttribute) |
+| BasicMotion | Simple motion detector | D | - | ❌ | ✔ | [link](BasicMotionAttribute) |
+| Aruco | ArUco-marker detector | D | - | ✔ | ✔ | [link](ArucoAttribute) |
+| Feature | Key points method detector | D | - | ✔ | ✔ | [link](FeatureDetector) |
+| Pose | Checking object pose on image | C | - | ❌ | ❌ | [link](PoseDetector) |
+| Tensorflow | Convolutional neural network detection using tensorflow API | D | D | ❌ | ❌ | [link](TfDetector) |
+| DNN | Detection by convolutional neural networks imported into OpenCV | D | D | ❌ | ❌ | [link](DnnAttribute) |
+| QR | Detecting QR codes using OpenCV | D | - | ❌ | ✔ | [link](QrDetector) |
+| QR_Zbar | Detection of QR codes using the Zbar library | D | - | ✔ | ✔ | [link](QrZbarDetector) |
+| LogicAnd | Logical AND over two attributes | DC | - | ❌ | ❌ | [link](LogicAndDetector) |
+| LogicNot | Logical NOT over attribute | DC | - | ❌ | ❌ | [link](LogicNotDetector) |
+| LogicOR | Logical OR over two attributes | DC | - | ❌ | ❌ | [link](LogicOrDetector) |
+| Blob | Blob detector | D | - | ❌ | ❌ | [link](BlobAttribute) |
+| Depth | Extracting disnace to object using depth camera | E | - | ✔ | ❌ | [link](DepthAttribute) |
+| RoughDist | Rough determination of the distance to an object with known geometric characteristics | E | - | ✔ | ❌ | [link](RoughDistAttribute) |
+| Dist | Object distance checking | C | - | ❌ | ❌ | [link](DistAttribute) |
 
-\* \- D - режимы распознавания (Detect), С - режим проверки (Check), E - режим извлечения информации (Extract).
+\* \- D - Detect mode, С - Check mode, E - Extract mode.
 
-3. __Probability__ (double, default: 0.75) Нижний порог коэффициента уверенности распознавания признака, если таковой поддерживается детектором.
-4. __Contour__ (bool, default: true) Возвращает контур признака, если умеет.
-5. Остальные параметры специфичны для разных типов признаков, смотрите разделы, посвященные конкретным признакам.
-#### 3.1.2. Внутренние теги
-1. __Clusterization__ - позволяет указать метод кластеризации для выхода признака. Подробнее читайте в разделе [Кластеризация](AttributeClusterization).
-2. __Filter__  - позволяет установить дополнительный фильтр для признаков. Подробнее читайте в разделе [Фильтрация](AttributeFilters).
+3. __Probability__ (double, default: 0.75) The lower threshold of the coefficient of confidence in attribute recognition, if supported by the detector.
+4. __Contour__ (bool, default: true) Returns the contour if able to.
+5. The rest of the parameters are specific for different types of attributes, see the sections dedicated to specific attributes.
+#### 3.1.2. Inner tags
+1. __Clusterization__ - allows you to specify the clustering method for the characteristic output. Read more in the clusterization[AttributeClusterization] section.
+2. __Filter__  - allows you to set an additional filter for the attributes. Read more in the [Filtering](AttributeFilters) section.
 
-### 3.2. Описание объектов
-#### 3.2.1. Параметры тега SimpleObject
-1.  __ID__ (int, must be set) Уникальный идентификатор объекта. _На данный момент не реализовано автоматическое исправление дублирующих номеров, следите за сообщениями об ошибках._
-2.  __Name__ (string, must be set) Уникальное имя объекта.
-3.  __Probability__ (double, default: 0.75) Нижний порог коэффициента уверенности. 
-4.  __IOU__ (double, default: 0.75) Нижний порог отношения пересечения к объединению (intersection over union).
-5.  __Mode__ (string, default: Hard) Тип распознавания (см. выше), может принимать значения Hard (жесткое) или Soft (мягкое).
-6.  __MergingPolicy__ (string, default: Intersection) [Политика слияния](MergingPolicySimpleObjects) областей и контуров. Принимает значения Intersection и Union.
-7.  __Weight__ (double, default: 1)  Вес признака. См. формулу коэффициента уверенности выше.
-### 3.1. Внутренние теги
-1.  __Attribute__ Основной тег, внутри тега помещается имя признака из AttributeLib. У данного тега имеется ряд параметров.
-* __Type__ принимает значения Detect (по-умолчанию, режим детектирования), Check (режим проверки) или Extract (режим извлечения информации). 
-* __Channel__ принимает значения RGB (по-умолчанию) для работы с цветным изображением или DEPTH для работы с картой глубины.
-2.  __Tracker__ Позволяет настроить отслеживание объекта, подробнее см. раздел [Трекинг](tracking).
+### 3.2. Object description
+#### 3.2.1. SimpleObject tag parameters
+1.  __ID__ (int, must be set) The unique identifier for the object. _At the moment, automatic correction of duplicate numbers is not implemented, watch out for error messages._
+2.  __Name__ (string, must be set) Unice object number.
+3.  __Probability__ (double, default: 0.75) The lower threshold for the confidence coefficient.
+4.  __IOU__ (double, default: 0.75) The lower threshold for intersection over union (IOU).
+5.  __Mode__ (string, default: Hard) Recognition mode (see above), can take values Hard or Soft.
+6.  __MergingPolicy__ (string, default: Intersection) [Merging Policy](MergingPolicySimpleObjects) of regions and contours. Accepts the values Intersection and Union.
+7.  __Weight__ (double, default: 1)  Attribute weight. See the confidence factor formula above.
+### 3.1. Inner tags
+1.  __Attribute__ The main tag, inside the tag is the attribute name from the AttributeLib. This tag has a number of parameters.
+* __Type__ accepts the values Detect (by default), Check  or Extract.
+* __Channel__ accepts RGB values (by default) for working with a color image, or DEPTH for working with a depth map.
+2.  __Tracker__ Allows you to configure tracking of an object, see the (tracking)[tracking] section for details.
 
-### 3.3. Расширенный пример
-Снизу представлен пример описания объекта "красная чашка". Он состоит из признака красных областей HistDarkRed, у которого объявлен фильтр, убирающий распознавания внутри своих же областей. Далее идет признак размера на изображении NotFractal, который отсеивает маленькие области, обнаруженные признаком цвета. После этого объявлен признак образа, который с использованием DNN модуля определяет чашки на изображении. К этому признаку добавлен NMS-фильтр. На этом этапе объект уже распознает красные чашки. Далее указан признак извлечения информации DepthKinect, позволяющий локализовать объект в трехмерном пространстве с использованием камеры глубины. Завершает описание объекта объявление трекера, который будет соотносить объекты на последовательных кадрах и пытаться найти объект в случае, когда детектор не может этого сделать.
-```xml
+### 3.3. Extended example
+Below is an example of the description of the "red cup" object. It consists of the HistDarkRed attribute of red areas, which has a declared filter that removes recognition inside its own areas. Next comes the NotFractal image size attribute , which filters out the small areas detected by the color attribute . After that, the image attribute is declared, which, using the DNN module, determines the cups in the image. An NMS filter has been added to this attribute. At this point, the subject already recognizes the red cups. The following is the sign of information extraction DepthKinect, which allows you to localize an object in three-dimensional space using a depth camera. The object description ends with the declaration of a tracker that will correlate objects on successive frames and try to find the object in the case when the detector cannot do this.```xml
 <AttributeLib>    
     
     <Attribute Name="HistDarkRed" Type="HistColor" Histogram="histograms/DarkRed.yaml">    
