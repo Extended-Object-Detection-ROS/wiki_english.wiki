@@ -1,15 +1,15 @@
 # Тестовый запуск
 
 ## 1. usb-камера
-Для запуска системы распознавания, использующий как вход изображение, полученное с usb-камеры, требуется выполнить следующую команду. Камера должна быть в системе как устройство /dev/video0. Также требуется установленный пакет [usb_cam](http://wiki.ros.org/usb_cam).
+To start the recognition system using the image received from the USB camera as input, you need to execute the following command. The camera must be on the system as /dev/video0. Also requires an installed package [usb_cam](http://wiki.ros.org/usb_cam).
 ```bash
 roslaunch extended_object_detection extended_object_detection_example.launch
 ```
-Появится окно rviz, куда будут транслироваться результаты распознавания. Тестовый запуск происходит на базе объектов, который содержит примеры всевозможных признаков в различных комбинациях, поэтому число распознанных объектов может затруднить понимание происходящего. Чтобы отключить часть объектов, воспользуйтесь [сервисом](https://github.com/MoscowskyAnton/extended_object_detection/wiki/ros_srv#1-setsimpleobjects).
+The rviz window will appear, where the recognition results will be translated. The test run takes place on the basis of objects, which contains examples of all kinds of features in various combinations, so the number of recognized objects can make it difficult to understand what is happening. To disable some objects, use [service](ros_srv#1-setsimpleobjects).
 
 ## 2. kinect
-Для запуска с использованием kinect требуется установленный драйвер [openni](http://wiki.ros.org/openni_launch). В случае с ROS Noetic его требуется устанавливать из [исходного кода](https://github.com/ros-drivers/openni_camera).
+An installed [openni](http://wiki.ros.org/openni_launch) driver is required to run using kinect. In the case of ROS Noetic, it must be installed from [source](https://github.com/ros-drivers/openni_camera).
 ```bash
 roslaunch extended_object_detection extended_object_detection_kinect_example.launch
 ```
-В окне rviz также должно отображаться облако точек, получаемое с кинекта, а некоторые объекты локализоваться в пространстве. Распознавание происходит на той же базе, что и в случае с usb-камерой, поэтому рекомендуется воспользоваться [сервисом](https://github.com/MoscowskyAnton/extended_object_detection/wiki/ros_srv#1-setsimpleobjects), чтобы отключить часть объектов.
+The rviz window should also display the point cloud obtained from the kinect, and some objects should be localized in space. Recognition takes place on the same base as in the case of a USB camera, therefore it is recommended to use [service](ros_srv#1-setsimpleobjects), чтобы отключить часть объектов.
