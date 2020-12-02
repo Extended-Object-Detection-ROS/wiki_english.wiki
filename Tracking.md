@@ -1,31 +1,30 @@
-# Отслеживание (Tracking)
-## 1. Обзор
-Отслеживание в данном пакете является надстройкой над трекингом OpenCV [Tracking API](https://docs.opencv.org/3.2.0/d9/df8/group__tracking.html). Отличие заключается в том, что OpenCV трекинг включается в работу, только когда основной детектор объекта не справился с задачей. В остальное время задача отслеживания занимается соотношением объектов на последующих кадрах. 
+# Tracking
+## 1. Overview
+Tracking in this package is an add-on over OpenCV [tracking API](https://docs.opencv.org/3.2.0/d9/df8/group__tracking.html). The main difference lies in the fact that OpenCV tracking is included in the work only when the main object detector has not coped with the task. The rest of the time, the tracking task is concerned with the ratio of objects in subsequent frames.
 
-__Данная часть пакета работает только с версией OpenCV 4!__
-### 1.1. Процесс
-1.  Детектор объекта возвращает новый набор распознанных экземпляров объектов. Если данный объект распознан впервые то все экземпляры образуют новые треки.
-2.  Если в системе уже имеются треки, то сопоставитель (matcher) на основе критерия максимального пересечения над объединением (intersection over union) соотносит экземпляры объектов с треками. Такие треки получают статус DETECTED.
-3.  Для тех экземпляров объектов, что не получили пару из треков образуют новые треки, тоже получая статус DETECTED.
-4.  Для тех треков, что не получили пару среди объектов, инициируется трекинг силами OpenCV, который пытается обнаружить объект по последним данным о нем. Трек получает статус TRACKED. При этом каждый шаг работы в этом режиме уменьшает коэффициент уверенности по формуле `score[t+1] = score[t](1 - decay)`. Если данный коэффициент достигает порога Probability объекта, то трек получает статус LOST и удаляется на следующей итерации. 
-5. Далее для треков в статусе TRACKED происходит применение признаков с типом проверки(Check) и извлечение (Extract).
+__This part of the package only works with the version OpenCV 4!__
+### 1.1. Proecss
+1.  The object detector returns a new set of recognized object instances. If this object is recognized for the first time, then all instances form new tracks.
+2.  If there are already tracks in the system, then the matcher, based on the criterion of maximum intersection over union, matches the object instances to the tracks. Such tracks receive the DETECTED status.
+3.  For those instances of objects that have not received a pair of tracks, they form new tracks, also receiving the DETECTED status.
+4.  For those tracks that have not received a pair among the objects, tracking is initiated by OpenCV, which tries to detect the object by the latest data about it. The track gets TRACKED status. Moreover, each step of work in this mode decreases the confidence coefficient according to the formula `score [t + 1] = score [t] (1 - decay)`. If this coefficient reaches the _Probability_ threshold of the object, then the track receives the LOST status and is deleted at the next iteration.
+5. Further, for tracks in the TRACKED status, attributes with the Check type  and Extract type are applied.
 
 ![tracking process](images/Tracking/tracking_sheme.png "tracking process")
-### 1.2. Статус трека 
-Как было сказано, трек может иметь три статуса DETECTED, TRACKCED и LOST. 
-*  **DETECTED** означает, что данный объект распознан непосредственно своим детектором.
-*  **TRACKED** означает, что данный объект распознан при помощи трекинга OpenCV.
-*  **LOST** Означает, что и детектор объекта и трекинг OpenCV не смогли найти объект. Объект, визуализирующийся или публикующийся с данным статусом содержит информацию по последним данным.
+### 1.2. Track status
+As mentioned, a track can have three statuses DETECTED, TRACKCED and LOST. 
+* **DETECTED** means that this object is recognized directly by its detector.
+* **TRACKED** means that this object was recognized using OpenCV tracking.
+* **LOST** Indicates that both the object detector and OpenCV tracking could not find the object. The object visualisates or published with this status contains information on the latest data.
+Tis stauses are inclided to [ROS messages](ros_msg) of package.
 
-Эти статусы включены в [ROS сообщения](ros_msg) пакета.
+## 2. XML-description
+### 2.1. Parameters
+*  The tracking method is described inside the <Tracker> tag. Below is a table of tracking methods.
+*  IOU (double, default: 0.5) Intersection over union. Object and track can only be matched to each other if they have IOUs greater than this threshold.
+*  decay (double, default: 0.1) Decay rate, i.e. how quickly the confidence factor will decrease if OpenCV tracking is working. A decay of 0 means that tracking will continue until the object is lost. A decay equal to 1 means that the track will be deleted immediately after the detector fails. However, the same effect can be achieved by specifying None in the tracking method.
 
-## 2. XML-описание
-### 2.1. Параметры
-*  Метод трекинга описывается внутри тега <Tracker>. Ниже представлена таблица методов трекинга.
-*  IOU (double, default: 0.5) Порог пересечения над объединением (intersection over union). Объект и трек могут быть сопоставлены друг другу только если имеют IOU больше данного порога.
-*  decay (double, default: 0.1) Скорость распада, т.е. как быстро будет уменьшаться коэффициент уверенности в случае работы трекинга OpenCV. Распад равный 0 означает, что трекинг будет происходить пока не потеряет объект. Распад равный 1 будет означать, что трек будет удаляться сразу после отказа детектора. Однако тот же эффект можно достигнуть, указав None в методе трекинга.
-
-### 2.2. Пример
+### 2.2. Example
 ```xml
 <Tracker IOU="0.5" decay="0.1">KCF</Tracker>
 ```
@@ -37,19 +36,19 @@ __Данная часть пакета работает только с верс
 </SimpleObject> 
 ```
 
-### 2.3. Таблица методов трекинга
-| Метод | Комментарий |
+### 2.3. Tracking method table
+| Metod| Comment |
 | ------ | ------ |
-| None | OpenCV трекинг отключен, работает только IOU сопоставитель  |
+| None  |OpenCV tracking disabled, only IOU matcher works  |
 | KCF |  |
 | BOOSTING |  |
 | MIL |  |
 | TLD |  |
 | MEDIANFLOW |  |
-| GOTURN | Для использования требуется дополнительные действия TODO  |
+| GOTURN | Additional steps are required to use TODO  |
 | MOSSE |  |
 | CSRT |  |
 
-### 2.4. Видео-примеры
+### 2.4. Video-examples
 
 [![OpenCV tracking algorithms comparison in motion](images/Tracking/VideoPreview.png)](https://youtu.be/1ddIfFUoSWo)
