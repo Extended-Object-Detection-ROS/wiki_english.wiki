@@ -1,4 +1,4 @@
-# Установка пакета Extended Object Detection
+# Install Extended Object Detection package
 
 0. Данное руководство подразумевает, что у вас уже имеется установленный ROS и создано для него рабочее окружение, если нет, то воспользуйтесь [этим](http://wiki.ros.org/noetic/Installation) и [этим](http://wiki.ros.org/catkin/Tutorials/create_a_workspace) гайдами. 
 
