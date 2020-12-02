@@ -1,7 +1,7 @@
-# Политика слияния признаков простых объектов
-Напомним, что простой объект является набором признаков, а признакам соотвествуют програмные детекторы. Эти детекторы работают независимо и возвращают различный выход, который, однако, должен быть унифицирован в рамках одного объекта. Это касается обрамляющих прямогольников, контуров и положений в трехмерном пространстве. Обрамляющие прямоугольники и контуры могут быть слиты разными способами. Наиболее распространенными вариантами являются пересечение и объединение, поэтому добавлены соответствующие политики в описании простого объекта (параметр MergingPolicy в теге SimpleObject):
- - __Intersection__ (Пересечение) Базовая политика слияния, используется по-умолчанию.
- - __Union__ (Объединение)
+# Simple Object attribute merge policy
+Let's remind that a Simple Object is a set of attributes, and software detectors correspond to attributes. These detectors work independently and return a different output, which, however, must be uniform within a single object. This applies to bounding rectangles, contours and positions in three-dimensional space. Bounding rectangles and contours can be merged in different ways. The most common options are intersection and union, so the corresponding policies have been added in the Simple Object description (the MergingPolicy parameter in the SimpleObject tag):
+ - __Intersection__ Basic merge policy, used by default.
+ - __Union__ 
 ```xml
  <SimpleObject Name="Aruco6Black" ID="42" MergingPolicy="Union">              
         <Attribute Type="Detect">Aruco6</Attribute>
@@ -10,16 +10,15 @@
 
 ```
 
-
-## 1. Обрамляющие прямоугольники
-Политика слияния прямоугольников используется в IOU Matcher (см. [раздел 2](simpleobject_detection#2-Жесткое-и-мягкое-распознавание)).
- - При _пересечении_ двум прямоугольникам сопоставляется третий по стандартной схеме.
- - При _объединении_ двум прямоугольникам сопоставляется третий, который является минимальным прямоугольном, содержащий в себе исходные.
+## 1. Bounding rectangles
+The merge policy for rectangles is used in the IOU Matcher (see [section 2](simpleobject_detection#2)).
+  - When two rectangles _intersect_, the third one is matched according to the standard scheme.
+  - When _uniting_ two rectangles are matched the third, which is the minimum rectangle containing the original ones.
 
 ![merging policy rect example](images/Detection/MergingPolicyRects.png)
-## 2. Контуры
-Для контуров используется _пересечение_ и _объединение_ в классическом понимании. В текущей реализации используется функционал OpenCV, который нельзя назвать быстрым. Если вы не хотите тратить на это процессорное время, то отключите у признаков экспорт контура параметром Contour="false".
+## 2. Contours
+For contours, _intersection_ and _union_ in the classical sense are used. The current implementation uses the OpenCV functionality, which cannot be called fast. If you do not want to waste processor time on this, then disable the export of the contour for the attributes with the Contour = "false" parameter.
 
 ![merging policy rect example](images/Detection/MergingPolicyContours.png)
-## 3. Положения в пространстве
-Также некоторые признаки могут выдавать положение объекта в пространстве. В данной реализации положение является усредненной точкой всех имеющихся не единичных положений. Это не зависит от выбранной политики слияния.
+## 3. Positions in space
+Also, some signs can give out the position of an object in space. In this implementation, the position is the average point of all available non-single positions. This is independent of the selected merge policy.
