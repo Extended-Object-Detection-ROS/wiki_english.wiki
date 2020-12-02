@@ -12,6 +12,7 @@ Package main node provides ROS-interface.
  - _~complex_objects_ ([object_and_scene_detection/ComplexObjectArray](https://github.com/Extended-Object-Detection-ROS/extended_object_detection/wiki/ros_msg#8-complexobjectarray)) detected Complex Objects info.
  - _~detected_image_ ([sensor_msgs/Image](http://docs.ros.org/melodic/api/sensor_msgs/html/msg/Image.html)) Input image with detection result, publishes only if _publishImage_ param is true.
  - _~simple_objects_markers_ ([visualization_msgs/MarkerArray](http://docs.ros.org/melodic/api/visualization_msgs/html/msg/MarkerArray.html)) Markers of detected Simple Objects for rviz. Publishes only if _publishMarkers_ parameter is true.
+ - _~complex_objects_markers_ ([visualization_msgs/MarkerArray](http://docs.ros.org/melodic/api/visualization_msgs/html/msg/MarkerArray.html)) Markers of detected Complex Objects for rviz. Publishes only if _publishMarkers_ parameter is true.
 ### 1.3. Services
  - _~set_simple_objects_ ([extended_object_detection/SetSimpleObjects](https://github.com/Extended-Object-Detection-ROS/extended_object_detection/wiki/ros_srv#1-setsimpleobjects)) Allows to remove/add Simple Objects from the list of recognized objects during the node running.
  - _~set_complex_objects_ ([extended_object_detection/SetSimpleObjects](https://github.com/Extended-Object-Detection-ROS/extended_object_detection/wiki/ros_srv#1-setsimpleobjects)) Allows to remove/add Complex Objects from the list of recognized objects during the node running.
