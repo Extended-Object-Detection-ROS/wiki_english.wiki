@@ -1,34 +1,34 @@
 # HSV Color 
-Данный признак позволяет задать цветовые характеристики объекта, путем задания порогов в пространстве HSV (тон-насыщенность-яркость).
-| Режимы | Оценка точности | 3D-перенос | 3D-поворот | Определение контура | Доп. информация |
+This feature allows you to set the color characteristics of an object by setting thresholds in the HSV space (hue-saturation-brightness).
+| Modes | Accuracy assessment | 3D-translation | 3D-rotation | Contour extraction | Additional info |
 | ------ | ------ | ------ | ------ | ------ | ------ |
 | DC | C | ❌ | ❌ | ✔ | - |
 
-## 1. Режимы
-### 1.1. Распознавание (Detect)
-Определяет на изображении области, удовлетворяющие заданным параметрам. 
-### 1.2. Проверка (Check)
-Проверят, удовлетворяет ли данная область заданным цветовым параметрам. Для определение используется параметр Probability - такой процент всех пикселей объекта должен соответствовать порогам.
-### 1.3. Извлечение (Extract)
-Не реализовано
+## 1. Modes
+### 1.1. Detect
+Defines areas in the image that meet the specified parameters.
+### 1.2. Check
+It is checked if the given area meets the specified color parameters. For determination, the Probability parameter is used - such a percentage of all pixels of the object must meet the thresholds.
+### 1.3. Extract
+Not implemented
 
-## 2. XML-описание
-### 2.1. Общие параметры
-*  __Name__ (string, must be set) уникальное имя признака
-*  __Type__ (string, must be "HSVColor") тип признака
-*  __Weight__ (double, default: 1) вес признака
-*  __Probability__ (double, default: 0.75) допустимая точность детектирования, используется в режиме Check.
-*  __Contour__ (bool, default: true) Возвращает контур признака если true.
+## 2. XML-description
+### 2.1. Common parameters
+*  __Name__ (string, must be set) attribute unique name
+*  __Type__ (string, must be "HSVColor") attribute type
+*  __Weight__ (double, default: 1) attribute weight
+*  __Probability__ (double, default: 0.75) acceptable detection accuracy, used in Check mode.
+*  __Contour__ (bool, default: true) Returns the contour of the attribute if true.
 
-### 2.2. Особые параметры
-*  __Hmin__ (default: 0) нижний порог параметра тон (hue) [0-180].
-*  __Hmax__ (default: 0) верхний порог параметра тон (hue) [0-180].
-*  __Smin__ (default: 0) нижний порог параметра насыщенность (saturation) [0-255].
-*  __Smax__ (default: 0) верхний порог параметра насыщенность (saturation)  [0-255].
-*  __Vmin__ (default: 0) нижний порог параметра яркость (value) [0-255].
-*  __Vmax__ (default: 0) верхний порог параметра яркость (value) [0-255].
+### 2.2. Special parameters
+*  __Hmin__ (default: 0) lower threshold of hue parameter [0-180].
+*  __Hmax__ (default: 0) upper threshold of hue parameter [0-180].
+*  __Smin__ (default: 0) lower threshold of saturation parameter [0-255].
+*  __Smax__ (default: 0) upper threshold of saturation parameter  [0-255].
+*  __Vmin__ (default: 0) lower threshold of value parameter [0-255].
+*  __Vmax__ (default: 0) upper threshold of value parameter [0-255].
 
-### 2.3. Пример
+### 2.3. Example
 ```xml
 <AttributeLib>
     
@@ -46,8 +46,8 @@
 ```
 ![hsv color example](images/ExamplesAttributes/HSVColor.png "HSV Color attribute example")
 
-### 2.4. Утилиты извлечения параметров
-Для получения параметров цвета по реальному объекту рекомендуется воспользоваться утилитой [hsv_color_params_collector](hsv_color_params_collector).
+### 2.4. Parameter extraction utilities
+To obtain color parameters from a real object, it is recommended to use the utility [hsv_color_params_collector](hsv_color_params_collector).
 
 
 
