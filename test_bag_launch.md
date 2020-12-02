@@ -1,101 +1,99 @@
-# Тестовый запуск на bag-файлах
-Для проверки работоспособности методов используется набор bag-файлов, на которых можно запускать [узел распознавания](extended_object_detection_node). Bag-файлы, а также готовые для запуска launch-файлы лежат в [репозитории](https://github.com/Extended-Object-Detection-ROS/example_data).
+# Test launch on bags
+To check the operability of the methods, a set of bag files is used, on which you can run the [recognition node](extended_object_detection_node). Bag files, as well as launch files are located in the [repository](https://github.com/Extended-Object-Detection-ROS/example_data).
 
-## 1. Установка тестов
-Клонируйте репозиторий с тестами в свое рабочее окружение ROS и соберите его.
+## 1. Install tests
+Clone the test repository into your ROS environment and make it.
 ```bash
 cd ~/catkin_ws/src
 git clone https://github.com/Extended-Object-Detection-ROS/example_data
 cd ..
-catkin_make
+catkin_make # or catkin build eod_bags 
 source ~/catkin_ws/devel/setup.bash
 ```
-Естественно для запуска тестов должен быть [установлен](eod_install) основной репозиторий.
+The main repository must be [installed](eod_install) to run the tests.
 
-## 2. Запуск тестов
-Описания объектов, распознавание которых запускается в тестах, находятся в [примере](https://github.com/Extended-Object-Detection-ROS/extended_object_detection/blob/master/config/object_base_example/ObjectBaseExample.xml) базы объектов основного репозитория. Для каждого из перечисленных ниже launch-файлов можно указать скорость воспроизведения параметром rate, например: `roslaunch eod_bags stickers.launch rate:=0.5` - это запустит проигрывание видео со скоростью, замедленной вдвое. Для каждого теста запускается rviz, где демонстрируется изображение с результатами распознавания и маркеры.
+## 2. Tests launch
+Descriptions of objects, recognition of which is launched in tests, are in the [example](https://github.com/Extended-Object-Detection-ROS/extended_object_detection/blob/master/config/object_base_example/ObjectBaseExample.xml) of the main repository object base. For each of the launch files listed below, you can specify the playback speed using the rate parameter, for example: `roslaunch eod_bags stickers.launch rate: = 0.5` - this will start playing the video at a speed that is halved. For each test, rviz is run, showing an image with the recognition results and markers.
+If errors occur, refer to the [error and warning list](error_list).
 
-В случае ошибок сверяйтесь с [листом ошибок и предупреждений](error_list).
-
-## 3. Простые объекты
-### 3.1. Детекторы цвета и некоторые признаки проверки
+## 3. Simple Objects
+### 3.1. Color detectors and some check attributes
 ```bash
 roslaunch eod_bags stickers.launch
 ```
-Детектирует простые объекты 1, 2 и 4, которые являются цветными стикерами с разными настройками. Используется признак [гистограммной](HistColor) цветовой фильтрации.
- - Желтый стикер - базовое детектирование, поэтому иногда видно, что появляются шумы в распознавании.
- - Розовый стикер - с признаком [размера](SizeAttribute), который убирает шум.
- - Оранжевый стикер - с признаком [положения](PoseDetector) на экране, детектируется только в нижней его части. 
+Detects simple objects 1, 2 and 4, which are colored stickers with different settings. The [histogram](HistColor) color filtering attribute is used.
+  - Yellow sticker - basic detection, so sometimes you can see that there are noises in the recognition.
+  - Pink sticker - with the [size](SizeAttribute) attribute, which removes noise.
+  - Orange sticker - with the [position] attribute (PoseDetector) on the screen, is detected only at its bottom.
 
-### 3.2. Детектор Хаара
+### 3.2. Haar detector
 ```bash
 roslaunch eod_bags haar.launch
 ```
-Детектирует простой объект 10, который является лицом человека, распознаваемым [каскадом Хаара](HaarCascade), обученным Сатья Малликом ([Satya Mallick](https://www.learnopencv.com/)). Этот каскад лучше, чем тот, что прилагается самой OpenCV.
+Detects a simple object 10, which is a human face recognizable by [Haar cascade](HaarCascade) trained by [Satya Mallick](https://www.learnopencv.com/). This cascade is better than the one supplied by OpenCV.
 
-### 3.3. Детектор движения
+### 3.3. Motion detector
 ```bash
 roslaunch eod_bags motion.launch
 ```
-Детектирует области, где происходит [движение](BasicMotionAttribute) (простой объект 30).
+Detects areas where [motion] (BasicMotionAttribute) occurs (Simple Object 30).
 
-### 3.4. Объединение признаков на примере лица и движения
+### 3.4. Combining features using the example of a face and movement
 ```bash
 roslaunch eod_bags face_in_motion.launch
 ```
-Детектирует лицо в движении (простой объект 31), по совокупности признаков из предыдущих двух примеров.
+Detects a face in motion (simple object 31), based on the combination of features from the previous two examples.
 
-### 3.5. Детектирование ArUco 
+### 3.5. Detection of ArUco 
 ```bash
 roslaunch eod_bags aruco.launch
 ```
-Детектирует простые объекты 40 и 41. Объект 40 является конкретным маркером из словаря 4х4, поэтому распознается только один из представленных в тесте маркеров 4х4. Обратите внимание, что в rviz отрисовывается полное трехмерное положение маркеров.
+It detects simple objects 40 and 41. Object 40 is a specific marker from the 4x4 dictionary, therefore only one of the 4x4 markers presented in the test is recognized. Note that rviz draws the full 3D position of the markers.
 
-### 3.6. Детектирование модулем DNN
-**Только с установленной OpenCV 4.2.0 (ROS Noetic)**
+### 3.6. Detection with DNN module
+**Only with OpenCV 4.2.0 installed (ROS Noetic)**
 ```
 roslaunch eod_bags dnn.launch
 ```
-Распознается простой объект 60, который является всеми вариантами выхода сети Tensorflow SSD MobileNet COCO, импортированную для использования через [dnn](DnnAttribute) модуль. В данном случае распознается человек и чашка.
+A simple object 60 is recognized, which is all Tensorflow SSD MobileNet COCO output options imported for use via the [dnn](DnnAttribute) module. In this case, a person and a cup are recognized.
 
-### 3.7. Объединение признаков примере красной чашки
-**Только с установленной OpenCV 4.2.0 (ROS Noetic)**
+### 3.7. Combining attributes with 'red cup' example
+**Only with OpenCV 4.2.0 installed (ROS Noetic)**
 ```bash
 roslaunch eod_bags red_cup.launch
 ```
-Распознается простой объект 61, который является комбинацией признаков [цвета](HistColor) и образа, распознаваемого [DNN](DnnAttribute). 
+A simple object 61 is recognized, which is a combination of [color](HistColor) and an image recognizable by [DNN](DnnAttribute).
 
-### 3.8. Распознавание методом ключевых точек
-**Только с установленной [OpenCV Contrib](opencv_contrib_intsall)**
+### 3.8. Detection with key points
+**Only with installed [OpenCV Contrib](opencv_contrib_intsall)**
 ```bash
 roslaunch eod_bags feature.launch
 ```
-Распознавание книги "Социальные сообщества роботов" (простой объект 50) методом [ключевых точек](FeatureAttribute) (в данном случае SIFT).
+Recognition of the book "Social Robot Communities" (simple object 50) by the [Key Points](FeatureAttribute) method (in this case used SIFT method).
 
-### 3.9. Трекинг на примере ArUco
-**Только с установленной OpenCV 4.2.0 (ROS Noetic)**
+### 3.9. Tracking of ArUco
+**Only with OpenCV 4.2.0 installed (ROS Noetic)**
 ```bash
 roslaunch eod_bags aruco_track.launch
 ```
-Распознается простой объект 43, являющийся [аруко-маркером](ArucoAttribute) 6х6 с подключенным к нему [трекером](tracking) Mosse.
-Аруко-маркер не может быть распознан, если не видим целиком, что и происходит, когда его загораживают пальцем, однако трекер позволяет сопроводить маркер, но, к сожалению, без трехмерной локализации, что можно наблюдать в rviz.
-
-## 4. Сложные объекты
-### 4.1. Сложный объект на примере комбинации двух ArUco
+A Simple Object 43 is recognized, which is a 6x6 aruco[ArucoAttribute] with a [tracker](tracking) Mosse attached to it.
+An aruko marker cannot be recognized if cannot been seen entirety, which is what happens when it is obscured by a finger, however, the tracker allows to follow the marker, but, unfortunately, without three-dimensional localization, which can be observed in rviz.
+## 4. Complex Objects
+### 4.1. A complex object by the example of a combination of two ArUco
 ```bash
 roslaunch eod_bags aruco_space.launch
 ```
-Распознаются сложные объекты 6-9, которые являются разными вариантами расположения двух объектов по квадрантам. В зависмости от положения маленького (4х4) [аруко маркера](ArucoAttriburte) относительно большого (6х6) меняется распознаваемый сложный объект. Каждый квадрант задается при помощи [логического И](LogicAndRelation) связывающего два пространственных отношения (комбинации [НАД](SpaceUpRelation), [ПОД](SpaceDownRelation), [СЛЕВА](SpaceLeftRelation), [СПРАВА](SpaceRightRelation)). 
+Complex Objects 6-9 are recognized, which are different variants of the arrangement of two objects in quadrants. Depending on the position of the small (4x4) [aruco marker](ArucoAttriburte) relatively large (6x6), the recognized Complex Object changes. Each quadrant is specified using a [logical AND](LogicAndRelation) linking two spatial relationships (combinations of [OVER](SpaceUpRelation), [UNDER](SpaceDownRelation), [LEFT](SpaceLeftRelation), [RIGHT](SpaceRightRelation)).
 
-### 4.2. Сложный объект на примере комбинации ArUco, образующих треугольник
+### 4.2. A complex object by the example of a combination of ArUco forming a triangle
 ```bash
 roslaunch eod_bags aruco_triangle.launch
 ```
-Распознается сложный объект 1, который представляет собой треугольник из [аруко-маркеров](ArucoAttriburte), связанных отношением [расстояния в трехмерном пространстве](3DRangeRelation).
+A Complex Object 1 is recognized, which is a triangle of [aruco-markers](ArucoAttriburte) connected by the relation [distance in three-dimensional space](3DRangeRelation).
 
 
 ### 4.3. Сложный объект на примере человека
-**Только с установленной OpenCV 4.2.0 (ROS Noetic)**
+**Only with OpenCV 4.2.0 installed (ROS Noetic)**
 ```bash
 roslaunch eod_bags faced_person.launch
 ```
