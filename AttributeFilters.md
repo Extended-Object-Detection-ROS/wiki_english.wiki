@@ -1,13 +1,13 @@
-# 1. Обзор
-Осуществляют фильтрацию результатов распознавания конкретных признаков в режиме детектирования. В отличие от признаков в режиме проверки могут работать не с конкретным результатом, а со всем набором.
+# 1. Overview
+Filtering the results of recognition of specific attributes in the detection mode is carried out. In contrast to attributes in the check mode, they can work not with a specific result, but with the entire set.
 
-# 2. Фильтр внутренних распознаваний (Insider filter)
-Фильтр удаляет описывающие прямоугольники, если они полностью находятся в другом прямоугольнике этого же признака, распознанного на данном этапе.
-## XML описание
-### Параметры
+# 2. Internal recognition filter (Insider filter)
+The filter removes the circumscribing rectangles if they are completely within another rectangle of the same attribute recognized at this stage.
+## XML-description
+### Parameters
 -
-### Пример
-Данный фильтр создавался в первую очередь для работы с атрибутами цвета ([порги](HSVColor), [гистограммы](HistColor)).
+### Example
+This filter was created primarily to work with color attributes, such as ([threshold filtering](HSVColor) and [historgam filtering](HistColor)).
 ```xml
 <?xml version="1.0" ?>
 <AttributeLib>
@@ -37,29 +37,31 @@
 </SimpleObjectBase>
 ```
 ![unfiltered attribute](images/Filters/InsiderUnfiltered.png) ![filtered attribute](images/Filters/InsiderFiltered.png)
-# "Подавление не максимального" (Nonmax suppression filter)
-Фильтр, часто применяющийся в задачах нейросетевого распознавания в архитектурах, подобных YOLO. Удаляет прямоугольники, которые имеют IOU выше порога с другим прямоугольников, распознанным на данном этапе, и обладают меньшим коэффициентом уверенности. 
-## XML описание
-### Параметры
-- __threshold__ (double, default: 0.75) Порог IOU.
-### Пример
+
+# Nonmax suppression filter
+A filter often used in neural network recognition tasks in architectures like YOLO. Removes rectangles that have an IOU above the threshold with other rectangles recognized at this stage and have a lower score.
+## XML-description
+### Parameters
+- __threshold__ (double, default: 0.75) IOU threshold.
+### Example
 ```xml
 <Attribute Name="CnnFiltered" Type="Dnn" framework="tensorflow" weights="ssd_mobilenet_v1_coco_2017_11_17/frozen_inference_graph.pb" config="ssd_mobilenet_v1_coco_2017_11_17/config.pbtxt" labels="ssd_mobilenet_v1_coco_2017_11_17/mscoco_label_map.pbtxt" inputWidth="300" inputHeight="300" Probability="0.3" obj_id="-1">    
         <Filter Type="NMS" threshold="0.5"/>
 </Attribute>
 ```
-# Фильтр региона интереса (ROI)
-Удаляет прямоугольники, которые полностью не лежат в заданном регионе изображения. Примерно то же самое делает [признак положения на экране](poseattribute).
+
+# Region of interest filter (ROI)
+Removes rectangles that do not completely lie in the specified region of the image. Roughly the same thing is done by [attribute of position on the screen](PoseAttribute).
 ## XML описание
 ### Параметры
-- __x__ (int, default: 0) x значение ROI в пикселях
-- __y__ (int, default: 0) y значение ROI в пикселях
-- __w__ (int, default: 0) ширина ROI в пикселях
-- __h__ (int, default: 0) высота ROI в пикселях
-### Пример
+- __x__ (int, default: 0) x value of ROI in pixels
+- __y__ (int, default: 0) y value of ROI in pixels
+- __w__ (int, default: 0) width ROI in pixels
+- __h__ (int, default: 0) heigth ROI in pixels
+### Example
 ```xml
 <Attribute Name="HistColorOrangeUpper" Type="HistColor" Histogram="histograms/Orange.yaml">        
         <Filter Type="ROI" x="0" y="0" w="640" h="240"/>
 </Attribute>    
 ```
-Данный фильтр оставляет только области в верхей половине изображения.
+This filter leaves only areas in the upper half of the image.
