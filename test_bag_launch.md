@@ -79,7 +79,7 @@ roslaunch eod_bags aruco_track.launch
 A Simple Object 43 is recognized, which is a 6x6 aruco[ArucoAttribute] with a [tracker](tracking) Mosse attached to it.
 An aruko marker cannot be recognized if cannot been seen entirety, which is what happens when it is obscured by a finger, however, the tracker allows to follow the marker, but, unfortunately, without three-dimensional localization, which can be observed in rviz.
 ## 4. Complex Objects
-### 4.1. A complex object by the example of a combination of two ArUco
+### 4.1. A Complex Object by the example of a combination of two ArUco
 ```bash
 roslaunch eod_bags aruco_space.launch
 ```
@@ -92,9 +92,9 @@ roslaunch eod_bags aruco_triangle.launch
 A Complex Object 1 is recognized, which is a triangle of [aruco-markers](ArucoAttriburte) connected by the relation [distance in three-dimensional space](3DRangeRelation).
 
 
-### 4.3. Сложный объект на примере человека
+### 4.3. A complex object on the example of a person
 **Only with OpenCV 4.2.0 installed (ROS Noetic)**
 ```bash
 roslaunch eod_bags faced_person.launch
 ```
-Распознается сложный объект 10, который является человеком, повернутым к камере лицом. Сложный объект состоит из простых объектов "лицо" и "человек", которые соединены отношением ["находиться в"](SpaceInRelation).
+A Complex Object 10 is recognized, which is a person turned to face the camera. A Complex Object consists of Simple Objects "face" and "person", which are connected by the relation ["be in"](SpaceInRelation).
