@@ -6,9 +6,9 @@ Indicator for checking the aspect ratio of the object.
 ## 1. Modes
 ### 1.1. Detect
 Not implemeted
-### 1.2. Проверка (Check)
+### 1.2. Check
 Check if the ratio of the width and height of the object belongs to the range _minRatio_ ~ _maxRatio_.
-### 1.3. Извлечение (Extract)
+### 1.3. Extract
 Not implemeted
 
 ## 2. XML-description
