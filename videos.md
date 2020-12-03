@@ -18,11 +18,11 @@ A video demonstrating the capabilities of the package, at an early stage of deve
 
 # 2. Demonstrations
 Demonstration of the package's capabilities on real tasks.
-- **Language:** no
-- **Subtitles:** no
 
 ## 2.1. Comparison of [tracking](tracking) methods
 Comparison of OpenCV tracking methods used in conjunction with the MobileNet neural network in the movement of the robot.
+- **Language:** no
+- **Subtitles:** no
 
 [![OpenCV tracking algorithms comparison in motion](images/Tracking/VideoPreview.png)](https://youtu.be/1ddIfFUoSWo)
 
