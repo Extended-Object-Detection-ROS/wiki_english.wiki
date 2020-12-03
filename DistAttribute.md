@@ -1,31 +1,28 @@
 # Distance
-Признак проверки расстояния до объекта. Для использования требуется чтобы у объекта были признаки, способные определить 3D-перенос, и, разумеется, эти признаки в объекте должны быть определены ранее данного.
-| Режимы | Оценка точности | 3D-перенос | 3D-поворот | Определение контура | Доп. информация |
+Attribute for checking the distance to the object. For use, it is required that the object has attribues that can determine the 3D transfer, and, of course, these attribute in the object must be defined earlier than this one.
+| Modes | Accuracy assessment | 3D-translation | 3D-rotation | Contour extraction | Additional info |
 | ------ | ------ | ------ | ------ | ------ | ------ |
 | C | - | ❌ | ❌ | ❌ | - |
-## 1. Режимы
-### 1.1. Детектирование (Detect)
-Не реализовано
-### 1.2. Проверка (Check)
-Проверяет, лежит ли расстояние до объекта (z компонента вектора переноса в центр объекта) в заданых рамках.
-### 1.3. Извлечение (Extract)
-Не реализовано
+## 1. Modes
+### 1.1. Detect
+Not implemented
+### 1.2. Check
+Checks if the distance to the object (the z component of the translation vector to the center of the object) is within the specified bounds.
+### 1.3. Extract
+Not implemented
+## 2. XML-description
+### 2.1. Common parameters
+*  __Name__ (string, must be set) attribute unique name
+*  __Type__ (string, must be "Dist") attribute type
+*  __Weight__ (double, default: 1) attribute weight
+*  __Probability__ (double, default: 0.75) not used for this attribute
+*  __Contour__ (bool, default: true) not used for this attribute
+### 2.2. Special parameters
+*  _minDist_ (double, default: -1) lower distance threshold, if -1 then not checked
+*  _maxDist_ (double, default: -1) upper distance threshold, if -1 then not checked
 
-## 2. XML-описание
-### 2.1. Основные параметры
-*  __Name__ (string, must be set) уникальное имя признака
-*  __Type__ (string, must be "Dist") тип признака
-*  __Weight__ (double, default: 1) вес признака
-*  __Probability__ (double, default: 0.75) допустимая точность детектирования, не используется
-*  __Contour__ (bool, default: true) Не используется для данного признака
-### 2.2. Особые параметры
-*  _minDist_ (double, default: -1) нижний порог расстояния, если -1 то не проверяется
-*  _maxDist_ (double, default: -1) верхний порог расстояния, если -1 то не проверяется
-
-### 2.3. Пример
-
+### 2.3. Example
 ```xml
-
 
 ```
 ![distance example](images/ExamplesAttributes/Distance.png "Distance example")
