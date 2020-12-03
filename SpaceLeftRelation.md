@@ -1,14 +1,14 @@
 # SpaceLeft
-Проверяет, что центр обрамляющего прямоугольника первого объекта лежит левее центра обрамляющего прямоугольника второго объекта.
+Checks that the center of the bounding rectangle of the first object is to the left of the center of the bounding rectangle of the second object.
 
-## 1. XML-описание
-### 1.1. Общие параметры
- - __Name__ (string, must be set) Уникальное имя отношения.
- - __Type__ (string, must be SpaceLeft) Тип отношения.
-### 1.2. Особые параметры
- - Отсутсвуют.
+## 1. XML-description
+### 1.1. Common parameters
+ - __Name__ (string, must be set) unique relationship name
+ - __Type__ (string, must be ImageRange) relationship type
+### 1.2. Special parameters
+ - None
 
-### 1.3. Пример
+### 1.3. Example
 
 ```xml
 <?xml version="1.0" ?>
