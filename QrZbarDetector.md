@@ -1,28 +1,27 @@
 # QrZbarAttribute
-Признак, распознающий QR-коды с помощью библиотеки [Zbar](http://zbar.sourceforge.net/).
-| Режимы | Оценка точности | 3D-перенос | 3D-поворот | Определение контура | Доп. информация |
+Feature that recognizes QR codes using the library [Zbar](http://zbar.sourceforge.net/).
+| Modes | Accuracy assessment | 3D-translation | 3D-rotation | Contour extraction | Additional info |
 | ------ | ------ | ------ | ------ | ------ | ------ |
-| D | - | ✔ | ✔ | ✔ | Закодированная информация |
-## 1. Режимы
-### 1.1. Распознавание (Detect)
-Возвращает области с QR-кодами.
-### 1.2. Проверка (Check)
-Не реализовано
-### 1.3. Извлечение (Extract)
-Не реализовано, извлечение информации автоматически происходит в режиме распознавания
+| D | - | ✔ | ✔ | ✔ | Info in code |
+## 1. Modes
+### 1.1. Detect
+Returns areas with QR codes.
+### 1.2. Check
+Not implemented
+### 1.3. Extract
+Not implemented, information is automatically extracted in Detect mode
+## 2. XML-description
+### 2.1. Common parameters
+*  __Name__ (string, must be set) attribute unique name
+*  __Type__ (string, must be "QrZbar") attribute type
+*  __Weight__ (double, default: 1) attribute weight
+*  __Probability__ (double, default: 0.75) not used in this attribute
+*  __Contour__ (bool, default: true) returns the contour of the attribute if true
+### 2.2. Special parameters
+*  __Info__ (string, default: "") If not an empty string, then only QR codes carrying the specified information are returned.
+*  __Lenght__ (double, default: -1) The side of the real code in meters, if greater than 0, then allows you to localize the code in space.
 
-## 2. XML-описание
-### 2.1. Общие параметры
-*  __Name__ (string, must be set) уникальное имя признака
-*  __Type__ (string, must be "QrZbar") тип признака
-*  __Weight__ (double, default: 1) вес признака
-* __Probability__ (double, 0.75) допустимая вероятность распознавания, не используется
-*  __Contour__ (bool, default: true) Возвращает контур признака если true.
-### 2.2. Особые параметры
-*  __Info__ (string, default: "") Если не пустая строка, то возвращаются только QR-коды несущие указанную информацию.
-*  __Lenght__ (double, default: -1) Сторона реального кода в метрах, если больше 0, то позволяет локализовать код в пространстве.
-
-### 2.3. Пример
+### 2.3. Example
 ```xml
 <?xml version="1.0" ?>
 
@@ -41,6 +40,6 @@
 </SimpleObjectBase>
 ```
 ![qr zbar example](images/ExamplesAttributes/QRZbar.png)
-Оси поворота относительно кода определены следующим образом
+The axes of rotation relative to the code are defined as follows
 
 ![qr axis](images/ExamplesAttributes/QRZbarAxis.png)
