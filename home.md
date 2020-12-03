@@ -32,7 +32,7 @@ The package provides a full-fledged ROS interface that allows you to use it in r
 
 3.3. [OpenCV contrib for ROS Noetic](opencv_contrib_noetic_install) (optional)
 
-3.4. [OpenCV 4.2.0 for ROS Melodic and below](opencv4_lower_noetic_install) (aptional)(wip)
+3.4. [OpenCV 4.2.0 for ROS Melodic and below](opencv4_lower_noetic_install) (optional)(wip)
 
 3.5. [Tensorflow API](tensorflow_install) (optional)(wip)
 
