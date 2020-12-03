@@ -1,13 +1,13 @@
-# Кластеризация 
-У некоторых признаков выход может требовать дополнительных манипуляций, в т.ч. кластеризации областей. Для этого в пакете предусмотрен соотвествующий функционал. Обратите внимание, что кластеризация будет применена к выходу признака _ДО_ [фильтров](AttributeFilters), если такие имеются.
+# Clustering
+For some attributes, the exit may require additional manipulations, incl. clustering areas. For this, the package provides the appropriate functionality. Note that clustering will be applied to the output of the attribute _BEFORE_ [filters](AttributeFilters), if any.
 
-Добавить кластеризацию к признаку можно прописав в его тег (тот что в AttributeLib) описание метода.
+You can add clustering to an attribute by writing a description of the method in its tag (the one in AttributeLib).
 ```xml
 <Attribute Name="HistSkin" Type="HistColor" Histogram="histograms/Skin.yaml">    
         <Clusterization Type="FOREL" R="100" eps="10"/>
 </Attribute>
 ```
-Тег Clusterization содержит параметр Type, отвечающий за метод кластеризации. На данный момент доступны:
- - __FOREL__ ([описание](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC%D1%8B_%D1%81%D0%B5%D0%BC%D0%B5%D0%B9%D1%81%D1%82%D0%B2%D0%B0_FOREL)) Алгоритм, кластеризующие объекты в местах их наибольшего скопления. Имеет парамеры:
-   - __R__ (double, default: 0) Радиус кластера.
-   - __eps__ (double, default: 0) Допустимый порог схождения.
+The Clusterization tag contains the Type parameter, which is responsible for the clustering method. Currently available:
+ - __FOREL__ () An algorithm for clustering objects in places of their greatest concentration. Has parameters:
+   - __R__ (double, default: 0) Cluster radius.
+   - __eps__ (double, default: 0) Acceptable convergence threshold.
