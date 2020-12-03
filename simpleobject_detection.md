@@ -76,7 +76,7 @@ Detailed examples of creating a configuration file are given in the descriptions
 4. __Contour__ (bool, default: true) Returns the contour if able to.
 5. The rest of the parameters are specific for different types of attributes, see the sections dedicated to specific attributes.
 #### 3.1.2. Inner tags
-1. __Clusterization__ - allows you to specify the clustering method for the characteristic output. Read more in the clusterization[AttributeClusterization] section.
+1. __Clusterization__ - allows you to specify the clustering method for the characteristic output. Read more in the (clusterization)[AttributeClusterization] section.
 2. __Filter__  - allows you to set an additional filter for the attributes. Read more in the [Filtering](AttributeFilters) section.
 
 ### 3.2. Object description
