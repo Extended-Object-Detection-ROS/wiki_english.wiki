@@ -1,6 +1,6 @@
-# Установка OpenCV 4.2.0 для ROS Melodic
-Часть наиболее "сильных" сторон пакета требуют использования OpenCV версии 4.2.0, это касается [трекинга](Tracking) и модуля [dnn](DnnAttribute). Однако ROS Melodic идет с предустановленной OpenCV 3.2.0, где эти возможности либо недоступны, либо реализованы в ограниченом функционале и поэтому не включены в пакет Extended Object Detection. Таким образом, под ROS Melodic можно использовать пакет без перечисленного функционала, либо обновить версию OpenCV. Однако в данном случае, автор пакета рекомендует подумать о переходе на ROS Noetic, т.к. не нашел хорошего способа "ужить" две разные версии OpenCV на одной системе, что в свою очередь требует удаления старой версии OpenCV. В добавок полная перестановка может (а скорее всего так и сделает) повлиять на работу других пакетов.
+# Installing OpenCV 4.2.0 for ROS Melodic
+Some of the package's greatest strengths require the use of OpenCV version 4.2.0, this concerns [Tracking](Tracking) and the [dnn](DnnAttribute) module. However, ROS Melodic comes preinstalled with OpenCV 3.2.0, where these features are either not available or implemented in limited functionality and therefore not included in the Extended Object Detection package. Thus, under ROS Melodic, you can use a package without the listed functionality, or update the OpenCV version. However, in this case, the author of the package recommends thinking about switching to ROS Noetic, because did not find a good way to "lodge" two different versions of OpenCV on the same system, which in turn requires removing the old version of OpenCV. In addition, a complete rearrangement can (and most likely will) affect the operation of other packages.
 
-Если вы все таки решили пойти путем полной перестановки OpenCV.
+If you do decide to go by a complete reshuffle of OpenCV.
 
 TODO
