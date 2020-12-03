@@ -1,62 +1,59 @@
-# Описание ошибок и предупреждений
-В этом разделе приведены некоторые ошибки, о которых система сообщает пользователю, а также их описание и способы устранения.
+# Description of errors and warnings
+This section lists some of the errors that the system reports to the user, as well as their descriptions and solutions.
 ## 
 ```
 No camera intrinsic are provided, or camera frame_id is not set.
 ```
-__Причина:__ Не указан топик с [параметрами камеры](http://docs.ros.org/en/api/sensor_msgs/html/msg/CameraInfo.html). Или же в этом топике поле frame_id пустое. Иногда это сообщение может появляться из-за того, что топик с параметрами отстает по времени от основного топика камеры, например при проигрывании bag-файла. 
+__Reason: __ The topic with [camera parameters](http://docs.ros.org/en/api/sensor_msgs/html/msg/CameraInfo.html) is not specified. Or, in this topic, the frame_id field is empty. Sometimes this message may appear due to the fact that the topic with parameters lags behind the main topic of the camera, for example, when playing a bag file.
 
-__Последствия:__ При многократном появлении данного сообщения распознавание не будет производиться.
+__Consequences: __ If this message appears multiple times, recognition will not be performed.
 
-__Способ решения:__ Одиночные появления данного сообщения можно игнорировать. При многократных требуется предоставить топик с параметрами камеры.
+__ Solution: __ Single occurrences of this message can be ignored. In case of multiple, it is required to provide a topic with camera parameters.
 
 
 ##
 ```
 Missed desired detection rate of __, actually loop takes __.
 ```
-__Причина:__ Запрошенный у системы период работы не выходит достигнуть.
+__Reason: __ The period of work requested from the system cannot be reached.
 
-__Последствия:__ Сообщения с объектами будет публиковаться реже, чем запрошено.
+__Consequences: __ Messages with objects will be published less frequently than requested.
 
-__Способы решения:__ 
-1. Понизить параметр _videoProcessUpdateRate_ в [extended_object_detection_node](extended_object_detection_node). 
-2. Уменьшить количество объектов для распознавания. 
-3. Отключить отрисовку объектов и публикацию маркеров.
+__Solution:__
+1. Decrease the _videoProcessUpdateRate_ parameter to [extended_object_detection_node](extended_object_detection_node).
+2. Reduce the number of objects for recognition.
+3. Disable drawing of objects and publication of markers.
 
 ## 
 ```
 There are no attribute with name __! 
 ```
-А также
+And
 ```
 Can't find attribute __ in base needed for Logic__ attribute!
 ```
-__Причина:__ Простой объект или другой признак не может найти в конфиргурационном файле признак с указанным именем. В этом случае либо опечатка в имени, либо признак\объект ссылаются на признак, который игнорируется в данной версии (например DNN в OpenCV 3.2 или QR_Zbar без установленной соответственной библиотеки). 
+__Reason: __ A simple object or other attribute cannot find an attribute with the specified name in the configuration file. In this case, either a typo in the name, or an attribute\object refers to a attribute that is ignored in this version (for example, DNN in OpenCV 3.2 or QR_Zbar without the corresponding library installed).
 
-__Последствия:__ В объекты не будет добавлен данный признак, что изменит ожидаемый результат распознавания. 
+__Consequences: __ This attribute will not be added to objects, which will change the expected recognition result.
 
-__Способ решения:__ Исправить опечатки в конфигурационном файле, удалить из файла неподдерживаемые признаки.
+__ Solution: __ Correct typos in the configuration file, remove unsupported attributes from the file.
 
 
 ## 
 ```
 Warning: some simple_objects in base have same ID.
 ```
+__Reason: __ Several simple objects have the same identifier.
 
-__Причина:__ У нескольких простых объектов совпадают идентификаторы.
+__Consequences: __ Objects with matching identifiers will not be detected after the first one.
 
-__Последствия:__ Объекты с совпадающими идентификаторами не будут детектироваться после первого.
-
-__Способ решения:__ Исправить совпадающие идентификаторы в конфигурационном файле.
-
+__ Solution: __ Correct the matching identifiers in the configuration file.
 ## 
 ```
 Depth image is not provided for DepthAttribute!
 ```
+__Reason: __ An object with the [Depth](DepthAttribute) attribute is present in the database, but [node](extended_object_detection_node) was launched without subscribing to a depth camera.
 
-__Причина:__ В базе присутсвует объект с признаком [Depth](DepthAttribute), но [узел](extended_object_detection_node) запущен без подписки на камеру глубины.
+__Consequences: __ 3D localization will not be performed for an object with this feature.
 
-__Последствия:__ Для объекта с данным признаком не будет производиться 3D-локализация.
-
-__Способ решения:__ Удалить признаки Depth из конфигурационного файла, если работа происходит без камеры глубины. Подключить камеру глубины, если планируется её использование.
+__Solution: __ Remove Depth tags from the configuration file if the work is done without a depth camera. Connect a depth camera if you plan to use it.
