@@ -1,31 +1,31 @@
 # ArUco 
-Признак, распознающий Аруко маркеры. Теория доступна [тут](https://docs.opencv.org/trunk/d5/dae/tutorial_aruco_detection.html). 
+An attribute that recognizes Aruko markers. The theory is available [here](https://docs.opencv.org/trunk/d5/dae/tutorial_aruco_detection.html).
 
-| Режимы | Оценка точности | 3D-перенос | 3D-поворот | Определение контура | Доп. информация |
+| Modes | Accuracy assessment | 3D-translation | 3D-rotation | Contour extraction | Additional info |
 | ------ | ------ | ------ | ------ | ------ | ------ |
-| D | - | ✔ | ✔ | В виде четырехугольника | ID маркера |
+| D | - | ✔ | ✔ | Marker quadrangle | ID of marker |
 
-## 1. Режимы
-### 1.1. Детектирование (Detect)
-Определяет области, содержащие аруко-маркер. Если предоставлены параметры камеры и реальный размер маркера, то локализует маркер в пространстве.
-### 1.2. Проверка (Check)
-Не реализовано
-### 1.3. Извлечение (Extract)
-Не реализовано
+## 1. Modes
+### 1.1. Detect
+Defines the areas containing the aruko marker. If camera parameters and real size of the marker are provided, then localizes the marker in space.
+### 1.2. Check
+Not implemented
+### 1.3. Extract
+Not implemented
 
-## 2. XML-описание
-### 2.1. Общие параметры
-*  __Name__ (string, must be set) уникальное имя признака
-*  __Type__ (string, must be "Aruco") тип признака
-*  __Weight__ (double, default: 1) вес признака
-*  __Probability__ (double, default: 0.75) допустимая точность распознавания, не используется
-*  __Contour__ (bool, default: true) Возвращает контур признака если true.
-### 2.2. Особые параметры
-*  __Dict__ (int, default: 0) Значение от 0 до 20, соответствующее [словарю](https://docs.opencv.org/trunk/d9/d6a/group__aruco.html#gac84398a9ed9dd01306592dd616c2c975). См. таблицу [ниже](ArucoAttribute#24-table-of-supported-dictionaries). Если данный параметр выходит за границы [0;20] то считается равным 0 (DICT_4X4_50).
-*  __IDmarker__ (int,, default: -1) Идентификатор маркера, для распознавания. Если установлен в -1, то будут распознаваться все маркеры словаря. 
-*  __Length__ (double, default: 0) Реальная длина стороны маркера в метрах. Если значение больше нуля, то производится 3D-локализация маркеров.
-### 2.3. Пример
-Ниже показан пример с указанием конкретного маркера и любого из словаря.
+## 2. XML-description
+### 2.1. Common parameters
+*  __Name__ (string, must be set) attribute unique name
+*  __Type__ (string, must be "Aruco") attribute type
+*  __Weight__ (double, default: 1) attribute weight
+*  __Probability__ (double, default: 0.75) not used in that attribute
+*  __Contour__ (bool, default: true) Returns the contour of the attribute if true.
+### 2.2. Special parameters
+*  __Dict__ (int, default: 0) A value from 0 to 20 corresponding to the [dictionary](https://docs.opencv.org/trunk/d9/d6a/group__aruco.html#gac84398a9ed9dd01306592dd616c2c975). See table [below](ArucoAttribute#24-table-of-supported-dictionaries). If this parameter is outside the limits [0; 20] then it is considered equal to 0 (DICT_4X4_50).
+*  __IDmarker__ (int,, default: -1) The identifier of the marker to be recognized. If set to -1, then all dictionary markers will be recognized.
+*  __Length__ (double, default: 0) The actual length of the marker side in meters. If the value is greater than zero, then 3D-localization of markers is performed.
+### 2.3. Example
+An example is shown below, indicating a specific marker and any of the vocabulary.
 ```xml
 <AttributeLib>
     
@@ -48,10 +48,10 @@
 </SimpleObjectBase>
 ```
 ![aruco example](images/ExamplesAttributes/Aruco.png "aruco example")
-Как видно на изображении выше, только маркер с id 13 распознался из словаря 4x4. 
-При известных реальных размерах маркера, система способна определить расстояния до объекта и его поворот.
+As you can see in the image above, only the marker with id 13 was recognized from the 4x4 dictionary.
+With the known real dimensions of the marker, the system is able to determine the distance to the object and its rotation.
 
-### 2.4. Таблица поддерживаемых словарей
+### 2.4. Table of supported dictionaries
 | No | Dictionary |
 | ------ | ------ |
 | 0 | DICT_4X4_50  |
