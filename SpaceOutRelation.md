@@ -1,14 +1,14 @@
 # SpaceOut
-Проверяет, что обрамляющий прямоугольник объекта полностью вне обрамляющего прямоугольника другого объекта, т.е. их пересечение нулевое. Биленейное отношение.
-Не является прямой противоположностью отношения [SpaceIn](SpaceInRelation), т.к. если прямоугольники объектов частично пересекаются, то оба выдадут ЛОЖЬ.
+Checks that the bounding rectangle of an object is completely outside the bounding rectangle of another object, i.e. their intersection is zero. Belinear relationship.
+It is not the direct opposite of the [SpaceIn](SpaceInRelation) relationship, since if the object rectangles partially intersect, then both will return FALSE.
 
-## 1. XML-описание
-### 1.1. Общие параметры
- - __Name__ (string, must be set) Уникальное имя отношения.
- - __Type__ (string, must be SpaceOut) Тип отношения.
-### 1.2. Особые параметры
- - Отсутсвуют.
+## 1. XML-description
+### 1.1. Common parametrs
+ - __Name__ (string, must be set) unique relationship name
+ - __Type__ (string, must be SpaceOut) relationship type
+### 1.2. Special parameters
+ - None
 
-### 1.3. Пример
+### 1.3. Example
 ```xml
 ```
