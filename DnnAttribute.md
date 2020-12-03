@@ -1,6 +1,6 @@
 # DNN Attribute
 An attribute that recognizes images using the [dnn module from OpenCV](https://docs.opencv.org/master/d6/d0f/group__dnn.html).
-** Minimum OpenCV version: 3.4.1 (while ROS Melodic comes with 3.2.0, Noetic is recommended) **
+**Minimum OpenCV version: 3.4.1 (while ROS Melodic comes with 3.2.0, Noetic is recommended)**
 To use networks from other frameworks in this module, you do not need to install them.
 | Modes | Accuracy assessment | 3D-translation | 3D-rotation | Contour extraction | Additional info |
 | ------ | ------ | ------ | ------ | ------ | ------ |
