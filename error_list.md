@@ -8,7 +8,7 @@ __Reason:__ The topic with [camera parameters](http://docs.ros.org/en/api/sensor
 
 __Consequences:__ If this message appears multiple times, recognition will not be performed.
 
-__ Solution:__ Single occurrences of this message can be ignored. In case of multiple, it is required to provide a topic with camera parameters.
+__Solution:__ Single occurrences of this message can be ignored. In case of multiple, it is required to provide a topic with camera parameters.
 
 
 ##
