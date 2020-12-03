@@ -1,31 +1,32 @@
 # Pose
-Данный признак позволяет задать ограничения на положения объекта на кадре.
-| Режимы | Оценка точности | 3D-перенос | 3D-поворот | Определение контура | Доп. информация |
+This feature allows you to set restrictions on the position of an object in the frame.
+| Modes | Accuracy assessment | 3D-translation | 3D-rotation | Contour extraction | Additional info |
 | ------ | ------ | ------ | ------ | ------ | ------ |
 | C | - | ❌ | ❌ | - | - |
-## 1. Режимы
-### 1.1. Распознавание (Detect)
-Не реализовано
-### 1.2. Проверка (Check)
-Проверят, попадает ли центр объекта в рамки, заданные параметрами. 
-### 1.3. Извлечение (Extract)
-Не реализовано
+## 1. Modes
+### 1.1. Detect
+Not implemented
+### 1.2. Check
+Checks if the center of the object falls within the frames specified by the parameters.
+### 1.3. Extract
+Not implemented
 
-## 2. XML-описание
-### 2.1. Общие параметры
-*  __Name__ (string, must be set) уникальное имя признака
-*  __Type__ (string, must be "Pose") тип признака
-*  __Weight__ (double, default: 1) вес признака
-*  __Probability__ (double, default: 0.75) допустимая точность детектирования, используется в режиме Check.
-*  __Contour__ (bool, default: true) Не используется для данного признака
-### 2.2. Особые параметры
-*  __x_min__ (double, default: 0) нижний порог положения по оси OX [0-1].
-*  __x_max__ (double, default: 1) верхний порог положения по оси OX [0-1].
-*  __y_min__ (double, default: 0) нижний порог положения по оси OY [0-1].
-*  __y_max__ (double, default: 1) верхний порог положения по оси OY [0-1].
+## 2. XML-description
+### 2.1. Common parameters
+*  __Name__ (string, must be set) attribute unique name
+*  __Type__ (string, must be "Pose") attribute type
+*  __Weight__ (double, default: 1) attribute weight
+*  __Probability__ (double, default: 0.75) not used in this attributes
+*  __Contour__ (bool, default: true) not used in this attributes
 
-### 2.3. Пример
-Пример использования вместе с признаком [цвета](HistColor). Данная кофигурация признака позволяет производить детектирвоание только в нижней половине изображения.
+### 2.2. Special parameters
+*  __x_min__ (double, default: 0) lower axis position limit OX [0-1].
+*  __x_max__ (double, default: 1) upper axis position limit OX [0-1].
+*  __y_min__ (double, default: 0) lower axis position limit OY [0-1].
+*  __y_max__ (double, default: 1) upper axis position limit OY [0-1].
+
+### 2.3. Example
+An example of use in conjunction with the [color] (HistColor) attribute. This configuration of the attribute allows detecting only in the lower half of the image.
 ```xml
 <?xml version="1.0" ?>
 
