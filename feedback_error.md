@@ -1,6 +1,6 @@
-# Обратная связь
+# Feedback
 
-Если вы нашли какие то баги в коде, не понимаете как пользоваться тем или иным функционалом, несоответствие между документацией и реальностью, пожалуйста не стесняйтесь пользоваться [issues](https://github.com/Extended-Object-Detection-ROS/extended_object_detection/issues). Просьба использовать систему лейблов. 
-Если речь идет об ошибках, особенно тех, что приводят к вылету программы, то наилучшим вариантом будет приложить используемый конфигурационный файл и записать видео\bag на котором возникает ошибка.
+If you find any bugs in the code, do not understand how to use this or that functionality, discrepancy between the documentation and reality, please do not hesitate to use [issues](https://github.com/Extended-Object-Detection-ROS/extended_object_detection/issues). Please use the label system.
+If we are talking about errors, especially those that lead to the program crash, then the best option would be to attach the used configuration file and record the video\bag on which the error occurs.
 
-Пример launch-файла, записывающего bag-файл с камеры можно посмотреть [тут](https://github.com/Extended-Object-Detection-ROS/example_data/blob/master/eod_bags/launch/record_bag_camera.launch).
+An example of a launch file recording a bag file from a camera can be viewed [here](https://github.com/Extended-Object-Detection-ROS/example_data/blob/master/eod_bags/launch/record_bag_camera.launch).
