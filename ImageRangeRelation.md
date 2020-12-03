@@ -1,23 +1,23 @@
 # ImageRange 
-Отношение позволяет задать расстояние на изображении между центрами объектов.
-Отношение может работать в трех режимах. 
- - Первый режим, когда расстояние между объектами задается напрямую в пикселях. Два объекта удовлетворяют отношению, когда расстояние между ними меньше _pxDistHigh_ и больше _pxDistLow_.
- - Второй вариант, когда расстояние задается в относительно диагонали изображения. Отношение выполняется, если расстояние между объектами больше диагонали изображения, помноженной на _distDiagIm_ * (1 - _probDiagIm_) и меньше диогонали изображения помноженной на _distDiagIm_ * (1 + _probDiagIm_).
- - Последний вариант задает расстояние относительно диагонали обрамляющего прямоугольника первого объекта. Отношение выполняется, если расстояние между объектами больше диагонали первого объекта, помноженной на _distDiagObj_ * (1 - _probDiagObj_) и меньше диогонали первого объекта, помноженной на _distDiagObj_ * (1 + _probDiagObj_).
-Чтобы указать тип, требуется указать только те параметры, что соответсвуют данному типу.
+The ratio allows you to set the distance in the image between the centers of objects.
+The attitude can work in three modes.
+- The first mode, when the distance between objects is set directly in pixels. Two objects satisfy the relationship when the distance between them is less than _pxDistHigh_ and greater than _pxDistLow_.
+ - The second option, when the distance is set in relation to the diagonal of the image. The relation is fulfilled if the distance between objects is greater than the diagonal of the image multiplied by _distDiagIm_ * (1 - _probDiagIm_) and less than the diagonal of the image multiplied by _distDiagIm_ * (1 + _probDiagIm_).
+ - The last option sets the distance relative to the diagonal of the bounding rectangle of the first object. The relationship is satisfied if the distance between objects is greater than the diagonal of the first object multiplied by _distDiagObj_ * (1 - _probDiagObj_) and less than the diagonal of the first object multiplied by _distDiagObj_ * (1 + _probDiagObj_).
+To specify a type, you need to specify only those parameters that correspond to this type.
 
-## 1. XML-описание
-### 1.1. Общие параметры
- - __Name__ (string, must be set) Уникальное имя отношения.
- - __Type__ (string, must be ImageRange) Тип отношения.
-### 1.2. Особые параметры
- - __pxDistHigh__ (int, обязан быть указан для первого режима) Минимальный порог расстояния в пикселях.
- - __pxDistLow__ (int, обязан быть указан для первого режима) Максимальный порог расстояния в пикселях.
- - __distDiagIm__ (double, обязан быть указан для второго режима) Расстояние в размерах диагонали изображения. Очивидно, что для детектирования имеет смысл только значения миньшие единицы.
- - __probDiagIm__ (double, обязан быть указан для второго режима) Допуск для второго режима, см. описание выше.
- - __distDiagObj__ (double, обязан быть указан для третьего режима) Расстояние в размерах диагонали первого объекта.
- - __probDiagObj__ (double, обязан быть указан для третьего режима) Допуск для третьего режима, см. описание выше.
+## 1. XML-desciption
+### 1.1. Common parameters
+ - __Name__ (string, must be set) unique relationship name
+ - __Type__ (string, must be ImageRange) relationship type
+### 1.2. Special parameters
+ - __pxDistHigh__ (int, must be specified for the first mode) Minimum distance threshold in pixels.
+ - __pxDistLow__ (int, must be specified for the first mode) Maximum distance threshold in pixels.
+ - __distDiagIm__ (double, must be specified for the second mode) Distance in the dimensions of the diagonal of the image. Obviously, only values smaller than 1 make sense for detection.
+ - __probDiagIm__ (double, must be specified for the second mode) Tolerance for the second mode, see description above.
+ - __distDiagObj__ (double, must be specified for the third mode) The distance in the dimensions of the diagonal of the first object.
+ - __probDiagObj__ (double, must be specified for the third mode) Tolerance for the third mode, see description above.
 
-### 1.3. Пример
+### 1.3. Example
 ```xml
 ```
