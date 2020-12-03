@@ -1,34 +1,35 @@
 # Hough Attribute 
-Признак, реализующий распознавание преобразованием Хафа. На данный момент реализовано распознавание [линии](https://docs.opencv.org/2.4/doc/tutorials/imgproc/imgtrans/hough_lines/hough_lines.html) и [окружности](https://docs.opencv.org/2.4/doc/tutorials/imgproc/imgtrans/hough_circle/hough_circle.html).
-| Режимы | Оценка точности | 3D-перенос | 3D-поворот | Определение контура | Доп. информация |
+An attribute that implements recognition by the Hough transform. At the moment recognition of [line](https://docs.opencv.org/2.4/doc/tutorials/imgproc/imgtrans/hough_lines/hough_lines.html) and [circle](https://docs.opencv.org/2.4/doc/tutorials/imgproc/imgtrans/hough_circle/hough_circle.html).
+| Modes | Accuracy assessment | 3D-translation | 3D-rotation | Contour extraction | Additional info |
 | ------ | ------ | ------ | ------ | ------ | ------ |
 | D | - | ❌ | ❌ | ❌ | - |
-## 1. Режим
-### 1.1. Детектирование (Detect)
-Находит области с линиями или окружностями.
-### 1.2. Проверка (Check)
-Не реализовано.
-### 1.3. Извлечение (Extract)
-Не реализовано
 
-## 2. XML-описание
-### 2.1. Общие параметры
-*  __Name__ (string, must be set) уникальное имя признака
-*  __Type__ (string, must be "Hough") тип признака
-*  __Weight__ (double, default: 1) вес признака
-*  __Probability__ (double, default: 0.75) допустимая точность детектирования, не используется в данном признаке
-*  __Contour__ (bool, default: true) Не используется для данного признака
-### 2.2. Особые параметры
-*  __HoughType__ (int, default: 0) Тип преобразования Хафа, 0 для распознавания окружностей и 1 для линий. 
-*  __dp__ (double, default: 1) Особые параметры настройки распознавания окружностей. См ниже.
-*  __md__ (double, default: 10) Особые параметры настройки распознавания окружностей. См ниже.
-*  __p1__ (double, default: 200) Особые параметры настройки распознавания окружностей. См ниже.
-*  __p2__ (double, default: 100) Особые параметры настройки распознавания окружностей. См ниже.
-*  __mr__ (double, default: 0) Особые параметры настройки распознавания окружностей. См ниже.
-*  __Mr__ (double, default: 0) Особые параметры настройки распознавания окружностей. См ниже.
+## 1. Modes
+### 1.1. Detect
+Finds areas with lines or circles.
+### 1.2. Check
+Not implemented
+### 1.3. Extract
+Not implemented
 
-Для получения особых параметров распознавания окружности рекомендуется воспользоваться утилитой [hough_circle_params_collector](hough_circle_params_collector).
-### 2.3. Пример
+## 2. XML-description
+### 2.1. Common parameters
+*  __Name__ (string, must be set) attribute unique name
+*  __Type__ (string, must be "Hough") attribute type
+*  __Weight__ (double, default: 1) attribute weight
+*  __Probability__ (double, default: 0.75) not used in that attribute
+*  __Contour__ (bool, default: true) not used in that attribute
+### 2.2. Special parameters
+*  __HoughType__ (int, default: 0) Hough transform type, 0 for circles and 1 for lines.
+*  __dp__ (double, default: 1) Special settings for circle recognition. See below.
+*  __md__ (double, default: 10) Special settings for circle recognition. See below.
+*  __p1__ (double, default: 200) Special settings for circle recognition. See below.
+*  __p2__ (double, default: 100) Special settings for circle recognition. See below.
+*  __mr__ (double, default: 0) Special settings for circle recognition. See below.
+*  __Mr__ (double, default: 0) Special settings for circle recognition. See below.
+
+To obtain special parameters for circle recognition, it is recommended to use the utility [hough_circle_params_collector](hough_circle_params_collector).
+### 2.3. Example
 ```xml
 <AttributeLib>
 
@@ -47,6 +48,6 @@
 ![hough good example](images/ExamplesAttributes/Hough1.png "hough good example")
 ![hough bad example](images/ExamplesAttributes/Hough2.png "hough bad example")
 
-К сожалению преобразование Хафа трудно настроить так, чтобы оно не выдавало ложных срабатываний. 
-### 2.4. Утилиты извлечения параметров
- - [Утилита извлечения параметров окружностей.](hough_circle_params_collector)
+Unfortunately, the Hough transform is difficult to tweak so that it does not give false positives.
+### 2.4. Parameter extraction utilities
+ - [Circle parameter extraction utility](hough_circle_params_collector)
