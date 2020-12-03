@@ -1,26 +1,26 @@
 # Haar Cascade
-Данный признак реализует распознавание [каскадами Хаара](https://docs.opencv.org/3.4/db/d28/tutorial_cascade_classifier.html). OpenCV содержит ряд уже обученных [каскадов](https://github.com/opencv/opencv/tree/master/data/haarcascades), а также предоставляет утилиты для их [обучения](https://docs.opencv.org/master/dc/d88/tutorial_traincascade.html).
-| Режимы | Оценка точности | 3D-перенос | 3D-поворот | Определение контура | Доп. информация |
+This attribute implements recognition by Haar [cascades](https://docs.opencv.org/3.4/db/d28/tutorial_cascade_classifier.html). OpenCV contains a number of already trained [cascades](https://github.com/opencv/opencv/tree/master/data/haarcascades), and also provides utilities to [train](https://docs.opencv.org/ master / dc / d88 / tutorial_traincascade.html) them.
+| Modes | Accuracy assessment | 3D-translation | 3D-rotation | Contour extraction | Additional info |
 | ------ | ------ | ------ | ------ | ------ | ------ |
 | D | - | ❌ | ❌ | ❌ | - |
-## 1. Режимы
-### 1.1. Распознавание (Detect)
-Находит области, определенные с помощью каскадов Хаара.
+## 1. Modes
+### 1.1. Detect
+Finds areas identified with Haar cascades.
 ### 1.2. Проверка (Check)
-Не реализовано.
+Not implemented
 ### 1.3. Извлечение (Extract)
-Не реализовано
+Not implemented
 
-## 2. XML-описание
-### 2.1. Основные параметры
-*  __Name__ (string, must be set) уникальное имя признака
-*  __Type__ (string, must be "HaarCascade") тип признака
-*  __Weight__ (double, default: 1) вес признака
-*  __Probability__ (double, default: 0.75) допустимая точность детектирования, для данного признака не используется
-*  __Contour__ (bool, default: true) Не используется для данного признака
-### 2.2. Особые параметры
-*  __Cascade__ (must be implemented) Путь к  XML-файлу, содержащую каскад. Если путь начинается с '/', то он считается глобальным, если нет, то локальным от места расположения базы объектов.
-### 2.3. Пример
+## 2. XML-description
+### 2.1. Common parameters
+*  __Name__ (string, must be set) attribute unique name
+*  __Type__ (string, must be "HaarCascade") attribute type
+*  __Weight__ (double, default: 1) attribute weight
+*  __Probability__ (double, default: 0.75) not used in this attribute
+*  __Contour__ (bool, default: true) not used in this attribute
+### 2.2. Special parameters
+*  __Cascade__ (must be provided) The path to the XML file containing the cascade. If the path starts with '/', then it is considered global, if not, then local from the location of the object base.
+### 2.3. Example
 ```xml
 <AttributeLib>
     
