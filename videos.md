@@ -1,46 +1,46 @@
-# Сопровождающие видео
-Для размещения видео по данному пакету был создан канал на [youtube](https://youtube.com/channel/UCrZtFXAhxJIyk-T3d9-GLhw).
+# Supported videos
+To post videos on this package, a channel was created on [youtube](https://youtube.com/channel/UCrZtFXAhxJIyk-T3d9-GLhw).
 
-Видео разибты по плейлистам
-- Презентации
-- Демонстрации
-- Руководства
+Videos divided by playlists
+- Presentations
+- Demonstrations
+- Guides
 
-# 1. Презентации
-Видео общего характера, рассказывающие о пакете в целом.
+# 1. Presentations
+General videos describing the package as a whole.
 
-## 1.1. Презентация MVP на конкурс пакетов сообщества ROS Russia
-Видео с демонстрацией возможностей пакета, на ранней стадии разработки.
+## 1.1. MVP presentation for the ROS Russia Community Packages Contest
+A video demonstrating the capabilities of the package, at an early stage of development.
 
-[![демонстрационное видео возможностей пакета](images/MVP_video_prewiev.png "демонстрационное видео возможностей пакета")](https://youtu.be/zAerSnBkyfY)
+[![demo video of package features](images/MVP_video_prewiev.png "demo video of package features")](https://youtu.be/zAerSnBkyfY)
 
-# 2. Демонстрации 
-Демонстрации возможностей пакета на реальных задачах.
+# 2. Demonstrations
+Demonstration of the package's capabilities on real tasks.
 
-## 2.1. Сравнение методов [трекинга](tracking)
-Сравнение методов OpenCV трекинга в использовании совместно с нейронной сетью MobileNet в движении робота.
+## 2.1. Comparison of [tracking](tracking) methods
+Comparison of OpenCV tracking methods used in conjunction with the MobileNet neural network in the movement of the robot.
 
 [![OpenCV tracking algorithms comparison in motion](images/Tracking/VideoPreview.png)](https://youtu.be/1ddIfFUoSWo)
 
-# 3. Руководства по использованию
-Видео, рассказывающие как пользоваться пакетом.
+# 3. Usage Guides
+Videos explaining how to use the package.
 
 ## 3.1. SetSimpleObject Service
-Демонстрация работы [сервиса](ros_srv), позволяющего удалять\добавлять объекты в очередь распознавания.
+Demonstration of work [service](ros_srv), allowing to remove\add objects to the recognition queue.
 
 [![Service Example](images/MainNode/ServiceVideoPreview.png "Service video tutorial")](https://youtu.be/u1FxJi0DY4U)
 
-## 3.2. [Утилита](hsv_color_params_collector) извлечение параметров [пороговой цветовой фильтрации](HSVcolor)
-Утилита позволяет определить параметры признака пороговой цветовой фильтрации на тест-объекте.
+## 3.2. [Utility](hsv_color_params_collector) Retrieve [Threshold Color Filtering](HSVcolor) Parameters 
+The utility allows you to define the parameters of the threshold color filtering attribute on the test object.
 
 [![hsv utility tutorial](images/Utilities/hsv_video_preview.png)](https://youtu.be/8nOWRzKym-A)
 
-## 3.3. [Утилита](hist_color_params_collector_contour) извлечение параметров [гистограммной цветовой фильтрации](HistColor) путем указания контура
-Утилита позволяет определить параметры признака гистограмной цветовой фильтрации на тест-объекте, путем обозначения контура инетерсуемого объекта.
+## 3.3. [Utility](hist_color_params_collector_contour) Retrieve [Histogram Color Filtering](HistColor) parameters by specifying a contour
+The utility allows you to determine the parameters of the histogram color filtering attribute on the test object, by designating the contour of the object in question.
 
 [![hsv utility tutorial](images/Utilities/hist_contour_video_preview.png)](https://youtu.be/zFlWisN7gGs)
 
-## 3.4. [Утилита](hist_color_params_collector_point) извлечение параметров [гистограммной цветовой фильтрации](HistColor) путем указания точки
-Утилита позволяет определить параметры признака гистограмной цветовой фильтрации на тест-объекте, путем указания цвета и порогов его распространения.
+## 3.4. [Utility](hist_color_params_collector_point) retrieve [histogram color filtering] HistColor) parameters by specifying a point
+The utility allows you to define the parameters of the histogram color filtering feature on the test object by specifying the color and thresholds of its propagation.
 
 [![hsv utility tutorial](images/Utilities/hist_point_video_preview.png)](https://youtu.be/ZlkAUwtbHOE)
