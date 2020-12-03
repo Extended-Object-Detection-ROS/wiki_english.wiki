@@ -1,28 +1,28 @@
 # BasicMotion
-Признак детектирует движение путем сравнения двух последующих кадров. Подходит только для стационарного наблюдения.
-| Режимы | Оценка точности | 3D-перенос | 3D-поворот | Определение контура | Доп. информация |
+The feature detects motion by comparing two subsequent frames. Suitable for stationary surveillance only.
+| Modes | Accuracy assessment | 3D-translation | 3D-rotation | Contour extraction | Additional info |
 | ------ | ------ | ------ | ------ | ------ | ------ |
 | D | - | ❌ | ❌ | ✔ | - |
-## 1. Режимы
-### 1.1. Распознавание (Detect)
-Определяет на изображении области, различающиеся между последующими кадрами.
-### 1.2. Проверка (Check)
-Не реализовано
-### 1.3. Извлечение (Extract)
-Не реализовано
+## 1. Modes
+### 1.1. Detect
+Defines areas in the image that differ between subsequent frames.
+### 1.2. Check
+Not implemented
+### 1.3. Extract
+Not implemented
 
-## 2. XML-описание
-### 2.1. Общие параметры
-*  __Name__ (string, must be set) уникальное имя признака
-*  __Type__ (string, must be "BasicMotion") тип признака
-*  __Weight__ (double, default: 1) вес признака
-*  __Probability__ (double, default: 0.75) допустимая точность детектирования, не используется
-*  __Contour__ (bool, default: true) Возвращает контур признака если true.
+## 2. XML-description
+### 2.1. Common parameters
+*  __Name__ (string, must be set) attribute unique name
+*  __Type__ (string, must be "BasicMotion") attribute type
+*  __Weight__ (double, default: 1) attribute weight
+*  __Probability__ (double, default: 0.75) not ised in that attribute
+*  __Contour__ (bool, default: true) Returns the contour of the attribute if true.
 
-### 2.2. Особые параметры
-отсутствуют
+### 2.2. Special parameters
+None
 
-### 2.3. Пример
+### 2.3. Example
 ```xml
 <AttributeLib>
     
