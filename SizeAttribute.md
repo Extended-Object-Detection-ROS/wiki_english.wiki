@@ -1,29 +1,29 @@
 # Size 
-Данный признак проверяет удовлетворение объекта параметрам размера на изображении.
-| Режимы | Оценка точности | 3D-перенос | 3D-поворот | Определение контура | Доп. информация |
+This attribute checks if the object meets the size parameters in the image.
+| Modes | Accuracy assessment | 3D-translation | 3D-rotation | Contour extraction | Additional info |
 | ------ | ------ | ------ | ------ | ------ | ------ |
 | - | C | ❌ | ❌ | ❌ | - |
-## 1. Режимы
-### 1.1. Детектирование (Detect)
-Не реализован.
-### 1.2. Проверка (Check)
-Проверяет, что площадь объекта превышает (_MinAreaPc_ * image area) и меньше чем (_MaxAreaPc_ * image area).
-### 1.3. Извлечение (Extract)
-Не реализовано
+## 1. Modes
+### 1.1. Detect
+Not implemented
+### 1.2. Check
+Checks that the object's area is greater than (_MinAreaPc_ * image area) and less than (_MaxAreaPc_ * image area).
+### 1.3. Extract
+Not implemented
 
-## 2. XML-описание
-### 2.1. Основные параметры
-*  __Name__ (string, must be set) уникальное имя признака
-*  __Type__ (must be "Size") тип признака
-*  __Weight__ (default: 1) вес признака
-*  __Probability__ (double, default: 0.75) допустимая точность детектирования, не используется в данном признаке
-*  __Contour__ (bool, default: true) Не используется для данного признака
-### 2.2. особые параметры
-*  __MinAreaPc__ (default: 0) Минимальный порог отношения площади объекта к площади изображения.
-*  __MaxAreaPc__ (default: 100) Максимальный порог отношения площади объекта к площади изображения.
+## 2. XML-description
+### 2.1. Common parameters
+*  __Name__ (string, must be set) attribute unique name
+*  __Type__ (string, must be "Size") attribute type
+*  __Weight__ (double, default: 1) attribute weight
+*  __Probability__ (double, default: 0.75) not used for this aatibute
+*  __Contour__ (bool, default: true) not used for this aatibute
+### 2.2. Special parameters
+*  __MinAreaPc__ (default: 0) The minimum threshold in percents for the ratio of object area to image area.
+*  __MaxAreaPc__ (default: 100) The maximum threshold in percents for the ratio of object area to image area.
 
-### 2.3. Пример
-Пример также содержит описание признака [детектирования по цвету](HistColor), т.к. признак размера должен работать в паре с признаком в режиме детектирвоания. 
+### 2.3. Example
+The example also contains a description of the [color detection](HistColor) attribute, since the size attribute should be paired with attribute in the detection mode.
 ```xml
 <AttributeLib>
     
@@ -43,4 +43,4 @@
 </SimpleObjectBase>
 ```
 ![size example](images/ExamplesAttributes/Size.png "size example")
-В [примере](HistColor#23-Пример) признака гистограмной фильтрации можно посмотреть, что без признака размера на изображении присутсвуют нежелательные срабатывания.
+In the [example](HistColor#23-Example) of the histogram filtering attribute, you can see that without the size attribute, unwanted triggers are present in the image.
