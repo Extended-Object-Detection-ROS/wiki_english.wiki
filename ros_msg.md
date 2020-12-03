@@ -1,110 +1,108 @@
-# ROS сообщения пакета
-Сообщения ниже разработаны для удобного хранения и анализа информации, полученной от системы распознавания. 
+# ROS messages
+The messages below are designed for convenient storage and analysis of information received from the recognition system.
 ## 1. ImagePoint
 __File:__ msg/ImagePoint.msg
 
-**Описание сообщения** 
+**Message Description**
 ```bash
-int32 x         # x значение пикселя
-int32 y         # y значение пикселя
+int32 x         # x pixel value
+int32 y         # y pixel value
 ```
-Сообщение хранит положение точки (координаты пикселя) на изображении
+The message stores the position of the point (pixel coordinates) in the image
 
 ## 2. Rect
 __File:__ msg/Rect.msg
 
-**Описание сообщения** 
+**Message Description**
 ```bash
-extended_object_detection/ImagePoint left_bottom      # координаты нижнего левого угла
-extended_object_detection/ImagePoint rigth_up         # координаты верхнего правого угла
-geometry_msgs/Vector3[] cornerTranslates    # перенос (translate) в точки прямоугольника, от нижнего левого угла и по часовой стрелке, если z значение равно 1, то, это означает что расстояние до объекта не известно
+extended_object_detection/ImagePoint left_bottom      # coordinates of the lower left corner
+extended_object_detection/ImagePoint rigth_up         # top-right coordinates
+geometry_msgs/Vector3[] cornerTranslates    # translation to the points of the rectangle, from the lower left corner and clockwise, if the z value is 1, then this means that the distance to the object is not known
 ```
-Это сообщение хранит стандартное описание распознанного объекта в виде обрамляющего прямоугольника на изображении. Также содержит переносы до углов этого прямоугольника в трехмерные координаты.
+This message stores the standard description of the recognized object in the form of a bordering rectangle in the image. Also contains translations to the corners of this rectangle in 3D coordinates.
 
 ## 3. ExctractedInfo
 __File:__ msg/ExctractedInfo.msg
-**Описание сообщения** 
+**Message Description** 
 ```bash
-int32 sub_id     # внутренний идентификатор объекта
-string text      # текстовая информация, извлекаемая из объекта
+int32 sub_id     # internal object identifier
+string text      # text information extracted from the object
 ```
-
-Данное сообщение для информации, которая может получаться от распознаваемого объекта, например поле sub_id может хранить идетификатор ArUco-маркера или объекта, распознаваемого CNN. Поле text например может хранить информацию, кодируемую QR-кодом или лейбл объекта, распознавамого CNN. 
+This message is for information that can be obtained from a recognizable object, for example, the sub_id field can store an ArUco marker or an object recognized by the CNN. The text field, for example, can store information encoded by a QR code or the label of an object recognized by CNN.
 
 ## 4. Contour
 __File:__ msg/Contour.msg
-**Описание сообщения** 
+**Message Description**
 ```bash
-extended_object_detection/ImagePoint[] image_points       # точки контура на изображении
-geometry_msgs/Vector3[] contourTranslates                 # точки контура, спроецированные в трехмерное пространство, z==1 означает что истинное растояние не известно
+extended_object_detection/ImagePoint[] image_points       # contour points in the image
+geometry_msgs/Vector3[] contourTranslates                 # contour points projected into 3D space, z == 1 means that the true distance is not known
 ```
-Сообщение хранит информацию о контуре объекта.
+The message stores information about the outline of an object.
 
 ## 5. Track
 __File:__ msg/Track.msg
 
-**Описание сообщения** 
+**Message Description**
 ```bash
-uint8 DETECTED = 0  # Текущий объект распознан детектором
-uint8 TRACKED = 1   # Текущий объект получен с помощью OpenCV трекера
-uint8 LOST = 2      # Объект был потерян, информация в сообщении принадлежит последнему результату
+uint8 DETECTED = 0  # The current object is recognized by the detector
+uint8 TRACKED = 1   # The current object was received using the OpenCV tracker
+uint8 LOST = 2      # The object was lost, the information in the message belongs to the last result
 
-int32 id            # уникальный для данного типа объекта номер трека
-uint8 status        # статус, описанный выше
+int32 id            # track number unique for this type of object
+uint8 status        # the status described above
 ```
+This message describes a track when [tracking] is connected to an object.
 
-Данное сообщение описывает трек, когда [трекинг](tracking) подключен к объекту.
 ## 6. SimpleObject
 __File:__ msg/SimpleObject.msg
 
-**Описание сообщения** 
+**Message Description**
 ```bash
-int32 type_id                               # идентификатор объекта, согласно базе объектов
-string type_name                            # имя объекта, согласно базе объектов
-float64 score                               #  коэффициент уверенности
-extended_object_detection/ExtractedInfo[] extracted_info # информация, хранимая объектом
+int32 type_id                               # object identifier, according to the object database
+string type_name                            # object name, according to the object base
+float64 score                               # confidence factor 
+extended_object_detection/ExtractedInfo[] extracted_info # information stored by an object
 
-geometry_msgs/Transform transform           # положение объекта на изображении и в трехмерных координатах
-extended_object_detection/Rect rect         # положение обрамляющего прямоугольника на изображении и в трехмерных координатах
-extended_object_detection/Contour contour   # информация о контуре
+geometry_msgs/Transform transform           # the position of the object in the image and in 3D coordinates
+extended_object_detection/Rect rect         # the position of the bordering rectangle in the image and in 3D coordinates
+extended_object_detection/Contour contour   # contour information
 
 # tracking
-extended_object_detection/Track track       # информация о треке
+extended_object_detection/Track track       # track information
 ```
-Это сообщение содержит информацию о простом объекте.
-**Обратите внимание** что во всех векторах переноса (translates), z==1 означает, что точное расстояние до объекта не известно.
+This message contains information about a Simple Object.
+**Note** that in all translates, z == 1 means that the exact distance to the object is not known.
 
 ## 7. SimpleObjectArray
 __File:__ msg/SimpleObjectArray.msg
 
-**Описание сообщения** 
+**Message Description**
 ```bash
 std_msgs/Header header
 extended_object_detection/SimpleObject[] objects
 ```
-Информация о наборе простых объектов.
+Information about a set of Simple Objects.
 
 ## 8. ComplexObject
 __File:__ msg/ComplexObject
 
-**Описание сообщения** 
+**Message Description**
 ```bash
-int32 type_id                                       # идентификатор сложного объекта, согласно базе
-string type_name                                    # имя сложного объекта, согласно базе
+int32 type_id                                       # complex object identifier, according to the base
+string type_name                                    # the name of the complex object, according to the base
 
-float64 score                                       # коэффициент уверенности
-extended_object_detection/Rect rect                 # положение объекта на изображении и в трехмерном пространстве
-geometry_msgs/Transform transform                   # преобразование в центр объекта, у переноса z==1 означает, что расстояние не известно
-extended_object_detection/SimpleObject[] objects    # набор компонент простых объектов
+float64 score                                       # confidence factor
+extended_object_detection/Rect rect                 # the position of the object in the image and in 3D space
+geometry_msgs/Transform transform                   # transform to the center of the object, the translation z == 1 means that the distance is not known
+extended_object_detection/SimpleObject[] objects    # a set of simple object components
 ```
-
-Сообщение, описывающее сложный объект.
+A message describing a Complex Object.
 ## 9. ComplexObjectArray
 __File:__ msg/ComplexObjectArray.msg
 
-**Описание сообщения** 
+**Message Description**
 ```bash
 std_msgs/Header header
 extended_object_detection/ComplexObject[] complex_objects
 ```
-
+Information about a set of Complex Objects.
