@@ -1,29 +1,28 @@
 # Qr
-Признак, распознающий QR-коды средствами OpenCV. __Вместо него рекомендуется использовать [QrZbarDetector](QrZbarDetector), т.к. данный способен обнаружить только один код на изображении (в случае нескольких кодов на изображении работа не предсказуема), плохо работает с повторами и искажениями. 
-
-**Не работает с OpenCV 3.2.0 (default in Melodic)**
-| Режимы | Оценка точности | 3D-перенос | 3D-поворот | Определение контура | Доп. информация |
+An attribute that recognizes QR codes using OpenCV. __It is recommended to use [QrZbarDetector](QrZbarDetector) instead, because this one is able to detect only one code in the image (in the case of several codes in the image, the work is not predictable), does not work well with repetitions and distortions. 
+**Don't work with OpenCV 3.2.0 (default in Melodic)**
+| Modes | Accuracy assessment | 3D-translation | 3D-rotation | Contour extraction | Additional info |
 | ------ | ------ | ------ | ------ | ------ | ------ |
-| D | - | ❌ | ❌ | ✔ | Закодированная информация |
-## 1. Режимы
-### 1.1. Распознавание (Detect)
-Возвращает области с QR-кодом. Способен распознать только один код на изображении.
-### 1.2. Проверка (Check)
-Не реализовано
-### 1.3. Извлечение (Extract)
-Не реализовано
+| D | - | ❌ | ❌ | ✔ | Info in code|
+## 1. Modes
+### 1.1. Detect
+Returns areas with a QR code. Able to recognize only one code in the image.
+### 1.2. Check
+Not implemented
+### 1.3. Extract
+Not implemented
 
-## 2. XML-описание
-### 2.1. Общие параметры
-*  __Name__ (string, must be set) уникальное имя признака
-*  __Type__ (string, must be "Qr") тип признака
-*  __Weight__ (double, default: 1) вес признака
-* __Probability__ (double, 0.75) допустимая вероятность распознавания, не используется
-*  __Contour__ (bool, default: true) Возвращает контур признака если true.
-### 2.2. Особые параметры
-отсутствуют
+## 2. XML-description
+### 2.1. Common parameters
+*  __Name__ (string, must be set) attribute unique name
+*  __Type__ (string, must be "HSVColor") attribute type
+*  __Weight__ (double, default: 1) attribute weight
+*  __Probability__ (double, default: 0.75) not used in this attribute
+*  __Contour__ (bool, default: true) returns the contour of the attribute if true
+### 2.2. Special parameters
+None
 
-### 2.3. Пример
+### 2.3. Example
 ```xml
 <?xml version="1.0" ?>
 
