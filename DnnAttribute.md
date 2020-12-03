@@ -1,35 +1,35 @@
 # DNN Attribute
-Признак, распознающий образы при помощи [dnn модуля из OpenCV](https://docs.opencv.org/master/d6/d0f/group__dnn.html).
-**Минимальная версия OpenCV: 3.4.1 (в то время как ROS Melodic идет с 3.2.0, рекомендуется использовать Noetic)**
-Для использования сетей из других фреймворков в этом модуле не требуется их установка.
-| Режимы | Оценка точности | 3D-перенос | 3D-поворот | Определение контура | Доп. информация |
+An attribute that recognizes images using the [dnn module from OpenCV](https://docs.opencv.org/master/d6/d0f/group__dnn.html).
+** Minimum OpenCV version: 3.4.1 (while ROS Melodic comes with 3.2.0, Noetic is recommended) **
+To use networks from other frameworks in this module, you do not need to install them.
+| Modes | Accuracy assessment | 3D-translation | 3D-rotation | Contour extraction | Additional info |
 | ------ | ------ | ------ | ------ | ------ | ------ |
-| D | D | ❌ | ❌ | - | ID и имя объекта в сети |
-## 1. Режимы
-### 1.1. Распознавание (Detect)
-Возвращает области с объектами, распознанные СНН, и имеющие вероятность не ниже чем Probability.
-### 1.2. Проверка (Check)
-Не реализовано
-### 1.3. Извлечение (Extract)
-Не реализовано
+| D | D | ❌ | ❌ | - | ID and name in CNN |
+## 1. Modes
+### 1.1. Detect
+Returns areas with objects recognized by CNN and having a probability not lower than _Probability_.
+### 1.2. Check
+Not implemented
+### 1.3. Extract
+Not implemented
 
-## 2. XML-описание
-### 2.1. Общие параметры
-*  __Name__ (string, must be set) уникальное имя признака
-*  __Type__ (string, must be "Dnn") тип признака
-*  __Weight__ (double, default: 1) вес признака
-* __Probability__ (double, 0.75) допустимая вероятность распознавания
-*  __Contour__ (bool, default: true) Не используется для данного признака
-### 2.2. Особые параметры
-*  __framework__ (string, must be set) Фреймворк, доступные варианты: _darknet_, _tensorflow_.
-*  __weights__ (string, must be set) Путь к файлу весов. См. таблицу ниже для дополнительной информации.
-* __config__ (string, must be set) Путь к файлу конфигурации. См. таблицу ниже для дополнительной информации.
-* __labels__ (string, default: "") Путь к файлу с именами меток. необязательный параметр, нужен только если треубется фиксировать имя объекта в сети.
-* __inputWidth__ (int, default: 300) Ширина входного изображения на сеть. TODO: extract automatically from config
-* __inputHeight__ (int, default: 300) Высота входного изображения на сеть. TODO: extract automatically from config
-* __obj_id__ (int, default: -1) Идентификатор объекта для распознавания, если -1 то возвращаются все объекты сети.
+## 2. XML-description
+### 2.1. Common parameters
+*  __Name__ (string, must be set) attribute unique name
+*  __Type__ (string, must be "Dnn") attribute type
+*  __Weight__ (double, default: 1) attribute weight
+*  __Probability__ (double, default: 0.75) acceptable detection accuracy, used in Detect mode.
+*  __Contour__ (bool, default: true) Returns the contour of the attribute if true.
+### 2.2. Special parameters
+*  __framework__ (string, must be set) Framework options available: _darknet_, _tensorflow_.
+*  __weights__ (string, must be set) The path to the scale file. See the table below for more information.
+* __config__ (string, must be set) The path to the configuration file. See the table below for more information.
+* __labels__ (string, default: "") The path to the file with the names of the labels. Optional parameter, needed only if you need to fix the name of the object on the network.
+* __inputWidth__ (int, default: 300) The width of the input image to the network. TODO: extract automatically from config
+* __inputHeight__ (int, default: 300) The height of the input image to the network. TODO: extract automatically from config
+* __obj_id__ (int, default: -1) Object identifier for recognition, if -1 then all network objects are returned.
 
-### 2.3. Пример
+### 2.3. Example
 ```xml
 <?xml version="1.0" ?>
 
@@ -48,9 +48,9 @@
 </SimpleObjectBase>
 ```
 ![dnn example](images/ExamplesAttributes/Dnn.png "dnn example")
-Как можно видеть в примере, за названием признака указывается в фигурных и круглых скобках id и имя образа в сети. Файлы для данного примера приложены к пакету.
+As you can see in the example, the name of the attribute is followed by the id and the name of the image on the network in curly and parentheses. The files for this example are included with the package.
 
-### 3. Поддерживаемые фреймворки
+### 3. Supported frameworks
 | Framework  | Weight File  | Config File  | Label File |
 |---|---|---|---|
 | DarkNet  | [.weight file](https://pjreddie.com/darknet/yolo/)  | [.cfg file](https://github.com/pjreddie/darknet/tree/master/cfg)  |  |
