@@ -1,31 +1,31 @@
 # LogicAnd
-Псевдо-признак, позволяющий объединить два признака логическим И. В таком случае возвращаются объекты, у которых оба признака, дали результат в одной области. Фактически это дублирование общей парадигмы распознавания данного решения, однако является полезным в некоторых случаях.
-| Режимы | Оценка точности | 3D-перенос | 3D-поворот | Определение контура | Доп. информация |
+A pseudo-attribute that allows you to combine two attributes by logical AND. In this case, objects are returned for which both attributes gave a result in the same area. In fact, this is a duplication of the general recognition paradigm of this solution, but it is useful in some cases.
+| Modes | Accuracy assessment | 3D-translation | 3D-rotation | Contour extraction | Additional info |
 | ------ | ------ | ------ | ------ | ------ | ------ |
-| DС | Унаследовано | Унаследовано  | Унаследовано  | Унаследовано  | Унаследовано  |
+| DС | Inherited | Inherited | Inherited | Inherited | Inherited |
 
-## 1. Режимы
-### 1.1. Распознавание (Detect)
-Возвращает области, в которых два признака, объединенные данным, одновременно дали положительный результат. При этом прямоугольники имеющие IOU выше заданного порога, объединяются в один.
+## 1. Modes
+### 1.1. Detect
+Returns the areas in which two attributes, combined with data, tested positive at the same time. In this case, the rectangles with IOU above the specified threshold are combined into one.
 ![logic and](images/ExamplesAttributes/LogicAnd.png)
-### 1.2. Проверка (Check)
-Проверяет на удовлетворение области сразу обоим признакам. 
-### 1.3. Извлечение (Extract)
-Не реализовано
+### 1.2. Check
+Checks for satisfaction of the area at once for both signs.
+### 1.3. Extract
+Not implemented
 
-## 2. XML-описание
-### 2.1. Общие параметры
-*  __Name__ (string, must be set) уникальное имя признака
-*  __Type__ (string, must be "LogicAnd") тип признака
-*  __Weight__ (double, default: 1) вес признака
-*  __Probability__ (double, 0.75) допустимая вероятность распознавания
-*  __Contour__ (bool, default: true) Не используется для данного признака
+## 2. XML-description
+### 2.1. Common parameters
+*  __Name__ (string, must be set) attribute unique name
+*  __Type__ (string, must be "LogicAnd") attribute type
+*  __Weight__ (double, default: 1) attribute weight
+*  __Probability__ (double, default: 0.75) not used in this attribute
+*  __Contour__ (bool, default: true) not used in this attribute
 ### 2.2. Особые параметры
-*  __A__ (string, must be set) Первый признак для объединения, должен быть объявлен в теге AttributeLib, выше данного.
-*  __B__ (string, must be set) Второй признак для объединения, должен быть объявлен в теге AttributeLib, выше данного.
-* __iou__ (double, must be set) Порог пересечения над объедением, которому должны удовлетворять признаки для объединения.
+*  __A__ (string, must be set) The first attribute to combine must be declared in the AttributeLib tag above this one.
+*  __B__ (string, must be set) The second attribute to combine must be declared in the AttributeLib tag above this one.
+* __iou__ (double, must be set) The IOU threshold, which the characteristics must satisfy for the union.
 
-### 2.3. Пример
+### 2.3. Example
 ```xml
 <?xml version="1.0" ?>
 
