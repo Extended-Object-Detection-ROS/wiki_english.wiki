@@ -1,14 +1,14 @@
 # 3DRange 
-Отношение позволяет задать расстояние в трехмерном пространстве между центрами объектов в метрах. Для того, чтобы данное отношение использовать, в объектах должны присутствовать признаки, определяющие 3d-положение объекта (только положение, ориентация не важна).
+The ratio allows you to set the distance in 3D space between the centers of objects in meters. In order to use this relation, the objects must have attributes that determine the 3d-position of the object (only position, orientation is not important).
 
-## 1. XML-описание
-### 1.1. Общие параметры
- - __Name__ (string, must be set) Уникальное имя отношения.
- - __Type__ (string, must be 3DRange) Тип отношения.
+## 1. XML-description
+### 1.1. Common parameters
+ - __Name__ (string, must be set) unique relationship name
+ - __Type__ (string, must be 3DRange) relationship type
 ### 1.2. Особые параметры
- - __distLow__ (double, default 0) Минимальный порог расстояния в метрах.
- - __distHigh__ (double, default 0) Максимальный порог расстояния в метрах.
+ - __distLow__ (double, default 0) Minimum distance threshold in meters.
+ - __distHigh__ (double, default 0) Maximum distance threshold in meters.
 
-### 1.3. Пример
+### 1.3. Example
 ```xml
 ```
