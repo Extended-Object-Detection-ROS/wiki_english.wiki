@@ -1,13 +1,13 @@
 # LogicNot 
-Псевдо-отношение, позволяющиее отрицать другое отношение
+A pseudo-attitude allowing one to deny another attitude
 
-## 1. XML-описание
-### 1.1. Общие параметры
- - __Name__ (string, must be set) Уникальное имя отношения.
- - __Type__ (string, must be LogicNot) Тип отношения.
-### 1.2. Особые параметры
- - __A__ (string, обязан быть указан) Имя в базе объектов отрицаемого отношения.
+## 1. XML-description
+### 1.1. Common parameters
+ - __Name__ (string, must be set) unique relationship name
+ - __Type__ (string, must be LogicNot) relationship type
+### 1.2. Special parameters
+ - __A__ (string, must be set) The name in the object base of the denied relationship.
 
-### 1.3. Пример
+### 1.3. Example
 ```xml
 ```
