@@ -1,5 +1,5 @@
 # Histogram Color 
-An attribute that allows you to identify an object by color using histogram filtering. The theory of histogram filtering can be viewed [here](https://docs.opencv.org/master/d1/db7/tutorial_py_histogram_begins.html) and [here](https://docs.opencv.org/3.4/d8/dbc/ tutorial_histogram_calculation.html).
+An attribute that allows you to identify an object by color using histogram filtering. The theory of histogram filtering can be viewed [here](https://docs.opencv.org/master/d1/db7/tutorial_py_histogram_begins.html) and [here](https://docs.opencv.org/3.4/d8/dbc/tutorial_histogram_calculation.html).
 | Modes | Accuracy assessment | 3D-translation | 3D-rotation | Contour extraction | Additional info |
 | ------ | ------ | ------ | ------ | ------ | ------ |
 | DC | C | ❌ | ❌ | ✔ | - |
