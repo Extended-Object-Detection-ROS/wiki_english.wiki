@@ -1,30 +1,30 @@
 # LogicOr
-Псевдо-признак, позволяющий объединить два признака логическим ИЛИ. В таком случае возвращаются объекты, у которых хотя бы один признаков, дал результат в одной области. Если два признака в области одновременно совпали, то их результат объединяется.
-| Режимы | Оценка точности | 3D-перенос | 3D-поворот | Определение контура | Доп. информация |
+A pseudo-attribute that allows you to combine two attributes with a logical OR. In this case, objects are returned that have at least one attribute that gave a result in one area. If two attributes in the area coincide at the same time, then their result is combined.
+| Modes | Accuracy assessment | 3D-translation | 3D-rotation | Contour extraction | Additional info |
 | ------ | ------ | ------ | ------ | ------ | ------ |
-| DС | Унаследовано | Унаследовано  | Унаследовано  | Унаследовано  | Унаследовано  |
-## 1. Режимы
-### 1.1. Распознавание (Detect)
-Возвращает области, в которых один или сразу оба признака дали положительный результат. При этом прямоугольники, лежащие  в одной области (имеющие высокий IOU) объединяются.
+| DС | Inherited | Inherited | Inherited | Inherited | Inherited |
+## 1. Modes
+### 1.1. Detect
+Returns the areas in which one or both of the attributes tested positive. In this case, rectangles lying in the same area (having a high IOU) are combined.
 ![logic or](images/ExamplesAttributes/LogicOr.png)
 ### 1.2. Check
-Проверят, чтобы область удовлетворяла хотя бы одному признаку.
-### 1.3. Извлечение (Extract)
-Не реализовано
+Checks that the area meets at least one attribute.
+### 1.3. Extract
+Not implemented
 
-## 2. XML-описание
-### 2.1. Общие параметры
-*  __Name__ (string, must be set) уникальное имя признака
-*  __Type__ (string, must be "LogicOr") тип признака
-*  __Weight__ (double, default: 1) вес признака
-*  __Probability__ (double, 0.75) допустимая вероятность распознавания
-*  __Contour__ (bool, default: true) Не используется для данного признака
-### 2.2. Особые параметры
-*  __A__ (string, must be set) Первый признак, должен быть объявлен в теге AttributeLib, выше данного.
-*  __B__ (string, must be set) Второй признак, должен быть объявлен в теге AttributeLib, выше данного.
-* __iou__ (double, must be set) Порог пересечения над объедением, которому должны удовлетворять признаки для объединения.
+## 2. XML-description
+### 2.1. Common parameters
+*  __Name__ (string, must be set) attribute unique name
+*  __Type__ (string, must be "LogicOr") attribute type
+*  __Weight__ (double, default: 1) attribute weight
+*  __Probability__ (double, default: 0.75) not used in this attribute
+*  __Contour__ (bool, default: true) not used in this attribute
+### 2.2. Special parameters
+*  __A__ (string, must be set) The first attribute must be declared in the AttributeLib tag above this one.
+*  __B__ (string, must be set) The second attribute must be declared in the AttributeLib tag above this one.
+* __iou__ (double, must be set) The threshold of IOU, which the characteristics must satisfy for the union.
 
-### 2.3. Пример
+### 2.3. Example
 ```xml
 <?xml version="1.0" ?>
 
