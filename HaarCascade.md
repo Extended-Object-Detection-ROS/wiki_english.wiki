@@ -1,5 +1,5 @@
 # Haar Cascade
-This attribute implements recognition by Haar [cascades](https://docs.opencv.org/3.4/db/d28/tutorial_cascade_classifier.html). OpenCV contains a number of already trained [cascades](https://github.com/opencv/opencv/tree/master/data/haarcascades), and also provides utilities to [train](https://docs.opencv.org/ master / dc / d88 / tutorial_traincascade.html) them.
+This attribute implements recognition by Haar [cascades](https://docs.opencv.org/3.4/db/d28/tutorial_cascade_classifier.html). OpenCV contains a number of already trained [cascades](https://github.com/opencv/opencv/tree/master/data/haarcascades), and also provides utilities to [train](https://docs.opencv.org/master/dc/d88/tutorial_traincascade.html) them.
 | Modes | Accuracy assessment | 3D-translation | 3D-rotation | Contour extraction | Additional info |
 | ------ | ------ | ------ | ------ | ------ | ------ |
 | D | - | ❌ | ❌ | ❌ | - |
