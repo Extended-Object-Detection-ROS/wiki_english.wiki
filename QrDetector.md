@@ -15,7 +15,7 @@ Not implemented
 ## 2. XML-description
 ### 2.1. Common parameters
 *  __Name__ (string, must be set) attribute unique name
-*  __Type__ (string, must be "HSVColor") attribute type
+*  __Type__ (string, must be "Qr") attribute type
 *  __Weight__ (double, default: 1) attribute weight
 *  __Probability__ (double, default: 0.75) not used in this attribute
 *  __Contour__ (bool, default: true) returns the contour of the attribute if true
