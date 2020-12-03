@@ -1,27 +1,27 @@
-# Сервисы
+# Services
 ## 1. SetSimpleObjects
 __File:__ srv/SetSimpleObjects.srv
 
-**Описание сервиса** 
+**Service description** 
 ```sh
-# Лист изменений, содержащий идентификаторы объектов согласно базе объектов
-# Для добавления объекта добавьте его идентификатор в список
-# Для удаления объекта добавьте его идентификатор в список со знаком минус
+# Change sheet containing object identifiers according to the object base
+# To add an object, add its identifier to the list
+# To remove an object, add its identifier to the list with a minus sign
 int64[] changes
 
-# Если true, то удаляет из списка все объекты (узел ничего не распознает)
+# If true, then removes all objects from the list (the node does not detect anything)
 bool remove_all
 
-# Если true, то добавляет все объекты из базы в список распознавания 
+# If true, then adds all objects from the database to the recognition list
 bool add_all
 
-# Если remove_all и add_all оба true то ничего не происходит
+# If remove_all and add_all are both true then nothing happens
 ---
-# Лист объектов для распознавания после изменений
+# Object sheet for recognition after changes
 int64[] result
 ```
-Позволяет добавлять и удалять объекты в список распознавания узла [extended_object_detection_node](extended_object_detection_node).
+Allows you to add and remove objects to the node recognition list [extended_object_detection_node](extended_object_detection_node).
 
-**Видео-руководство по использованию сервиса**
+**Video tutorial on using the service**
 
 [![Service Example](images/MainNode/ServiceVideoPreview.png "Service video tutorial")](https://youtu.be/u1FxJi0DY4U)
