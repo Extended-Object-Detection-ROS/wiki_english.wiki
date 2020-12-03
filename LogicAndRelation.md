@@ -1,16 +1,15 @@
 # LogicAnd 
-Псевдо-отношение, позволяющиее объединить логическим И два других отношения.
+A pseudo-relationship that allows you to combine logical AND two other relationships.
 
-## 1. XML-описание
-### 1.1. Общие параметры
- - __Name__ (string, must be set) Уникальное имя отношения.
- - __Type__ (string, must be LogicAnd) Тип отношения.
+## 1. XML-description
+### 1.1. Common parameters
+ - __Name__ (string, must be set) unique relationship name
+ - __Type__ (string, must be LogicAnd) relationship type
 ### 1.2. Особые параметры
- - __A__ (string, обязан быть указан) Имя в базе объектов первого отношения.
- - __B__ (string, обязан быть указан) Имя в базе объектов второго отношения.
+ - __A__ (string, must be set) The name in the object base of the first relation.
+ - __B__ (string, must be set) The name in the object base of the second relation.
 
-
-### 1.3. Пример
+### 1.3. Example
 ```xml
 <?xml version="1.0" ?>
 
