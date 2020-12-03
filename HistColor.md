@@ -1,27 +1,29 @@
 # Histogram Color 
-Признак, позволяющий определить объект по цвету, с использованием гистограммной фильтрации. Теорию гистограмной фильтрации можно посмотреть [тут](https://docs.opencv.org/master/d1/db7/tutorial_py_histogram_begins.html) и [тут](https://docs.opencv.org/3.4/d8/dbc/tutorial_histogram_calculation.html).
-| Режимы | Оценка точности | 3D-перенос | 3D-поворот | Определение контура | Доп. информация |
+An attribute that allows you to identify an object by color using histogram filtering. The theory of histogram filtering can be viewed [here](https://docs.opencv.org/master/d1/db7/tutorial_py_histogram_begins.html) and [here](https://docs.opencv.org/3.4/d8/dbc/ tutorial_histogram_calculation.html).
+| Modes | Accuracy assessment | 3D-translation | 3D-rotation | Contour extraction | Additional info |
 | ------ | ------ | ------ | ------ | ------ | ------ |
 | DC | C | ❌ | ❌ | ✔ | - |
-## 1. Режимы
-### 1.1. Распознавание (Detect)
-Ищет связные области указанного цвета.
-### 1.2. Проверка (Check)
-Проверяет, удовлетворяет ли заданный процент пикселей объекта заданным параметрам. 
-### 1.3. Извлечение (Extract)
-Не реализовано
 
-## 2. XML-описание
-### 2.1. Основные параметры
-*  __Name__ (string, must be set) уникальное имя признака
-*  __Type__ (string, must be "HistColor") тип признака
-*  __Weight__ (double, default: 1) вес признака 
-*  __Probability__ (double, default: 0.75) допустимая точность детектирования, используется в режиме Check
-*  __Contour__ (bool, default: true) Возвращает контур признака если true.
-### 2.2. Особые параметры
-*  __Histogram__ (must be provided) Путь к .yaml файлу с гистограммой. Если путь начинается с '/', то он считается глобальным, если нет, то локальным от места расположения базы объектов.
+## 1. Modes
+### 1.1. Detect
+Searches for connected regions of the specified color.
+### 1.2. Check
+Checks if the specified percentage of object pixels meet the specified parameters.
+### 1.3. Extract
+Not implemented
 
-### 2.3. Пример
+
+## 2. XML-description
+### 2.1. Common parameters
+*  __Name__ (string, must be set) attribute unique name
+*  __Type__ (string, must be "HistColor") attribute type
+*  __Weight__ (double, default: 1) attribute weight
+*  __Probability__ (double, default: 0.75) acceptable detection accuracy, used in Check mode.
+*  __Contour__ (bool, default: true) Returns the contour of the attribute if true.
+### 2.2. Special parameters
+*  __Histogram__ (must be provided) Path to .yaml file with histogram. If the path starts with '/', then it is considered global, if not, then local from the location of the object base.
+
+### 2.3. Example
 ```xml
 <AttributeLib>
     
@@ -39,9 +41,9 @@
 ```
 ![hist color example](images/ExamplesAttributes/HistColor.png "Hist color example")
 
-Как можно видеть, при цветовой фильтрации могут присутствовать маленькие области, подходящие по цвету и заданным параметрам. Чтобы их отфильтровать рекомендуется использовать [признак размера на изображении](SizeAttribute)
-### 2.4. Утилиты извлечения параметров
- - [Извлечение параметров методом точечного указания цвета](hist_color_params_collector_point)
- - [Извлечение параметров методом указания контура](hist_color_params_collector_contour)
+As you can see, with color filtering, there may be small areas that match the color and the specified parameters. To filter them out, it is recommended to use [size attribute on the image](SizeAttribute)
+### 2.4. Parameter extraction utilities
+ - [Retrieving parameters using the color dot method](hist_color_params_collector_point)
+ - [Retrieving parameters by specifying the contour](hist_color_params_collector_contour)
 
 
