@@ -23,5 +23,6 @@ int64[] result
 Allows you to add and remove objects to the node recognition list [extended_object_detection_node](extended_object_detection_node).
 
 **Video tutorial on using the service**
-
+ - Language: russian
+ - Subtitles: no
 [![Service Example](images/MainNode/ServiceVideoPreview.png "Service video tutorial")](https://youtu.be/u1FxJi0DY4U)
