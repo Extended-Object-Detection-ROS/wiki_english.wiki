@@ -1,37 +1,37 @@
 # Blobs
-Признак, детектирующий пятна средствами [OpenCV](https://docs.opencv.org/4.2.0/d0/d7a/classcv_1_1SimpleBlobDetector.html).
-| Режимы | Оценка точности | 3D-перенос | 3D-поворот | Определение контура | Доп. информация |
+Sign that detects blobs by [OpenCV](https://docs.opencv.org/4.2.0/d0/d7a/classcv_1_1SimpleBlobDetector.html).
+| Modes | Accuracy assessment | 3D-translation | 3D-rotation | Contour extraction | Additional info |
 | ------ | ------ | ------ | ------ | ------ | ------ |
 | D | -| ❌ | ❌ | ❌ | - |
-## 1. Режимы
-### 1.1. Распознавание (Detect)
-Обнаруживает пятна с указанными параметрами.
-### 1.2. Проверка (Check)
-Не реализовано
-### 1.3. Извлечение (Extract)
-Не реализовано
+## 1. Modes
+### 1.1. Detect
+Detects blobs with specified parameters.
+### 1.2. Check
+Not implemented
+### 1.3. Extract
+Not implemented
 
-## 2. XML-описание
-### 2.1. Общие параметры
-*  __Name__ (string, must be set) уникальное имя признака
-*  __Type__ (must be "Blob") тип признака
-*  __Weight__ (default: 1) вес признака
-*  __Probability__ (double, default: 0.75) допустимая точность распознавания, не используется.
-*  __Contour__ (bool, default: true) Не используется для данного признака
-### 2.2. Особые параметры
-*  __minThreshold__ (int, default: 10) Нижний порог насыщенности между пятнами.
-*  __maxThreshold__ (int, default: 200) Верхний порог насыщенности между пятнами. 
-*  __blobColor__ (int, default: 0) Может быть 0 или 255. 0 - для темных пятен, 255 - для светлых.
-*  __minArea__ (int, default: 1500) Минимальный размер пятна.
-*  __minCircularity__ (double, default: 0.1) Минимальный порог гладкости контура.
-*  __minConvexity__ (double, default: 0.87) Минимальный порог "рваности" контура.
-*  __minInertiaRatio__ (double, default: 0.01) Минимальный порог "размытости" пятна.
+## 2. XML-description
+### 2.1. Common parameters
+*  __Name__ (string, must be set) attribute unique name
+*  __Type__ (string, must be "Blob") attribute type
+*  __Weight__ (double, default: 1) attribute weight
+*  __Probability__ (double, default: 0.75) not used in this attribute
+*  __Contour__ (bool, default: true) not used in this attribute
+### 2.2. Special parameters
+*  __minThreshold__ (int, default: 10) The lower threshold of saturation between spots.
+*  __maxThreshold__ (int, default: 200) The upper threshold of saturation between spots.
+*  __blobColor__ (int, default: 0) Can be 0 or 255. 0 - for dark spots, 255 - for light spots.
+*  __minArea__ (int, default: 1500) Minimum blob size.
+*  __minCircularity__ (double, default: 0.1) The minimum threshold for the smoothness of the contour.
+*  __minConvexity__ (double, default: 0.87) The minimum threshold of "raggedness" of the contour.
+*  __minInertiaRatio__ (double, default: 0.01) The minimum threshold of inertia.
 
-Хорошее описание параметров приведено [в этой статье](https://www.learnopencv.com/blob-detection-using-opencv-python-c/), ниже приведен рисунок из неё.
+A good description of the parameters is given in this [article](https://www.learnopencv.com/blob-detection-using-opencv-python-c/), below is a picture from it.
 <img src="https://www.learnopencv.com/wp-content/uploads/2015/02/BlobTest.jpg">
 
 
-### 2.3. Пример
+### 2.3. Example
 ```xml
 <?xml version="1.0" ?>
 
@@ -50,8 +50,8 @@
 </SimpleObjectBase>
 ```
 ![blob attribute examples](images/ExamplesAttributes/Blob.png)
-### 2.4. Утилита определения параметров
- - Для подборки лучших параметров на онлайн видео рекомендуется воспользоваться приложенной к пакету [утилитой](blob_params_collector)
+### 2.4. Parameter Definition Utility
+  - For a selection of the best parameters for online video, it is recommended to use the [utility](blob_params_collector) attached to the package.
 
 
 
