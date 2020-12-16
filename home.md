@@ -36,6 +36,8 @@ The package provides a full-fledged ROS interface that allows you to use it in r
 
 3.5. [Tensorflow API](tensorflow_install) (optional)(wip)
 
+3.6. [Dlib](dlib_install) (optional)
+
 ### 4. Usage Guides
 
 4.1. [Test launch (camera and kinect)](test_launch)
@@ -49,3 +51,13 @@ The package provides a full-fledged ROS interface that allows you to use it in r
 5.1. [Error description](error_list)
 
 5.2. [Feedback](feedback_error)
+
+
+### 6. Developing
+
+6.1. [TO DO list](to_do_list)
+
+6.2. Adding own attributes guide (wip)
+
+6.3. Adding own relationships guide (wip)
+

@@ -28,6 +28,7 @@ Not implemented
 *  __sample_image__ (string, must be provided) The path to the image of the desired object. If the path starts with '/', then it is considered global, if not, then local from the location of the object base.
 *  __height__ (double, default: 0) The path to the image of the desired object. If the path starts with '/', then it is considered global, if not, then local from the location of the object base.
 ### 2.3. Example
+
 ```xml
 <AttributeLib>
     

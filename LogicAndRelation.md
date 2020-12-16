@@ -5,7 +5,7 @@ A pseudo-relationship that allows you to combine logical AND two other relations
 ### 1.1. Common parameters
  - __Name__ (string, must be set) unique relationship name
  - __Type__ (string, must be LogicAnd) relationship type
-### 1.2. Особые параметры
+### 1.2. Special parameters
  - __A__ (string, must be set) The name in the object base of the first relation.
  - __B__ (string, must be set) The name in the object base of the second relation.
 

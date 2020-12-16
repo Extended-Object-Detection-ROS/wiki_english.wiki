@@ -3,6 +3,7 @@ Indicator for checking the aspect ratio of the object.
 | Modes | Accuracy assessment | 3D-translation | 3D-rotation | Contour extraction | Additional info |
 | ------ | ------ | ------ | ------ | ------ | ------ |
 | C | - | ❌ | ❌ | ❌ | - |
+
 ## 1. Modes
 ### 1.1. Detect
 Not implemeted

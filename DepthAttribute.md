@@ -3,6 +3,7 @@ A pseudo-attribute that determines the distance to the object from the map by it
 | Modes | Accuracy assessment | 3D-translation | 3D-rotation | Contour extraction | Additional info |
 | ------ | ------ | ------ | ------ | ------ | ------ |
 | E | - | ✔ | ❌ | - | - |
+
 ## 1. Modes
 ### 1.1. Detect
 Not implemented

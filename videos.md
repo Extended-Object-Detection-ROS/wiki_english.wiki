@@ -9,20 +9,24 @@ Videos divided by playlists
 # 1. Presentations
 General videos describing the package as a whole.
 
+
 ## 1.1. MVP presentation for the ROS Russia Community Packages Contest
 A video demonstrating the capabilities of the package, at an early stage of development.
 - **Language:** Russian
 - **Subtitles:** no
+
 
 [![demo video of package features](images/MVP_video_prewiev.png "demo video of package features")](https://youtu.be/zAerSnBkyfY)
 
 # 2. Demonstrations
 Demonstration of the package's capabilities on real tasks.
 
+
 ## 2.1. Comparison of [tracking](tracking) methods
 Comparison of OpenCV tracking methods used in conjunction with the MobileNet neural network in the movement of the robot.
 - **Language:** no
 - **Subtitles:** no
+
 
 [![OpenCV tracking algorithms comparison in motion](images/Tracking/VideoPreview.png)](https://youtu.be/1ddIfFUoSWo)
 
@@ -30,6 +34,7 @@ Comparison of OpenCV tracking methods used in conjunction with the MobileNet neu
 Videos explaining how to use the package.
 
 ## 3.1. SetSimpleObject Service
+
 Demonstration of work [service](ros_srv), allowing to remove\add objects to the recognition queue.
 - **Language:** Russian
 - **Subtitles:** no
@@ -54,5 +59,6 @@ The utility allows you to determine the parameters of the histogram color filter
 The utility allows you to define the parameters of the histogram color filtering attribute on the test object by specifying the color and thresholds of its propagation.
 - **Language:** Russian
 - **Subtitles:** no
+
 
 [![hsv utility tutorial](images/Utilities/hist_point_video_preview.png)](https://youtu.be/ZlkAUwtbHOE)

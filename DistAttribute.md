@@ -3,6 +3,7 @@ Attribute for checking the distance to the object. For use, it is required that 
 | Modes | Accuracy assessment | 3D-translation | 3D-rotation | Contour extraction | Additional info |
 | ------ | ------ | ------ | ------ | ------ | ------ |
 | C | - | ❌ | ❌ | ❌ | - |
+
 ## 1. Modes
 ### 1.1. Detect
 Not implemented

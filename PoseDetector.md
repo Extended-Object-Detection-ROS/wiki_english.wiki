@@ -3,6 +3,7 @@ This feature allows you to set restrictions on the position of an object in the 
 | Modes | Accuracy assessment | 3D-translation | 3D-rotation | Contour extraction | Additional info |
 | ------ | ------ | ------ | ------ | ------ | ------ |
 | C | - | ❌ | ❌ | - | - |
+
 ## 1. Modes
 ### 1.1. Detect
 Not implemented
@@ -27,6 +28,7 @@ Not implemented
 
 ### 2.3. Example
 An example of use in conjunction with the [color] (HistColor) attribute. This configuration of the attribute allows detecting only in the lower half of the image.
+
 ```xml
 <?xml version="1.0" ?>
 

@@ -28,7 +28,9 @@ __File:__ msg/ExctractedInfo.msg
 int32 sub_id     # internal object identifier
 string text      # text information extracted from the object
 ```
+
 This message is for information that can be obtained from a recognizable object, for example, the sub_id field can store an ArUco marker or an object recognized by the CNN. The text field, for example, can store information encoded by a QR code or the label of an object recognized by CNN.
+
 
 ## 4. Contour
 __File:__ msg/Contour.msg

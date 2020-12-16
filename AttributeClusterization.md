@@ -7,6 +7,7 @@ You can add clustering to an attribute by writing a description of the method in
         <Clusterization Type="FOREL" R="100" eps="10"/>
 </Attribute>
 ```
+
 The Clusterization tag contains the Type parameter, which is responsible for the clustering method. Currently available:
  - __FOREL__ () An algorithm for clustering objects in places of their greatest concentration. Has parameters:
    - __R__ (double, default: 0) Cluster radius.

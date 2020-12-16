@@ -24,6 +24,7 @@ Not implemented
 
 ### 2.3. Example
 The example also contains a description of the [color detection](HistColor) attribute, since the size attribute should be paired with attribute in the detection mode.
+
 ```xml
 <AttributeLib>
     
@@ -43,4 +44,7 @@ The example also contains a description of the [color detection](HistColor) attr
 </SimpleObjectBase>
 ```
 ![size example](images/ExamplesAttributes/Size.png "size example")
-In the [example](HistColor#23-Example) of the histogram filtering attribute, you can see that without the size attribute, unwanted triggers are present in the image.
+
+In the [example](HistColor#23-Example) of the histogram filtering attribute, you can see that without the size attribute, unwanted noises are present in the image.
+
+

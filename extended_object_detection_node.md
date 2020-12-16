@@ -36,7 +36,7 @@ The following information is available for recognized Simple Objects in the imag
 1. Bounding rect
 2. Text info (from up to bottom)
  - ID of the object in the object base, the name of the object in the object base and the total confidence coefficient, indicated in square brackets
- - The list of Attributes of this object, including: attribute mode ("+" - recognition, "-" - check - [see the section Recognizing Simple Objects] (simpleobject_detection)), attribute name, attribute confidence factor in square brackets, numerical extra extracted information in curly brackets*, text extra extracted information in round brackets*.
+ - The list of Attributes of this object, including: attribute mode ("+" - recognition, "-" - check, ">" - extract - [see the section Recognizing Simple Objects] (simpleobject_detection)), attribute name, attribute confidence factor in square brackets, numerical extra extracted information in curly brackets*, text extra extracted information in round brackets*.
 3. Object contour, if at least one of the features supports its extraction.
 
 All elements drawn with green color.
