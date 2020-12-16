@@ -1,34 +1,34 @@
 # FaceDlib
-Признак детектирования лица, с возможностью идентификации. Используется библиотека [dlib](http://dlib.net/). Для использования требуется её [установка](dlib_install).
-| Режимы | Оценка точности | 3D-перенос | 3D-поворот | Определение контура | Доп. информация |
+Face detection and identification attribute. [Dlib](http://dlib.net/) is used and its [install](dlib_install) is required.
+| Modes | Accuracy assessment | 3D-translation | 3D-rotation | Contour extraction | Additional info |
 | ------ | ------ | ------ | ------ | ------ | ------ |
-| DE | DE | ❌ | ❌ | ❌ | Лейбл лица |
-## 1. Режимы
-### 1.1. Детектирование (Detect)
-Определяет лица на изображении средствами dlib. Если предоставлена база с лицами, предиткор формы и модель идентификации, то сразу способен выполнеть идентификацию лица.
-### 1.2. Проверка (Check)
-Не реализовано.
-### 1.3. Извлечение (Extract)
-Сравнивает распознанное лицо с предоставленной базой лиц находя максимально похожее лицо, расстояние между векторами которых менее _1-Probability_. Идентификация доступна в отдельном режиме, если требуется использовать другой детектор лиц.
+| DE | DE | ❌ | ❌ | ❌ | Face labels |
+## 1. Modes
+### 1.1. Detect
+Defines faces in an image using dlib. If a base with faces, a form prefix and an identification model are provided, then it is immediately able to perform face identification.
+### 1.2. Check
+Not implemented.
+### 1.3. Extract
+Compares the detected face with the provided base of faces, finding the most similar face, the distance between vectors of which is less than _1-Probability_. Identification is available in a separate mode if you need to use another face detector.
 
-## 2. XML-описание
-### 2.1. Основные параметры
-*  __Name__ (string, must be set) уникальное имя признака
-*  __Type__ (string, must be "FaceDlib") тип признака
-*  __Weight__ (double, default: 1) вес признака
-*  __Probability__ (double, default: 0.75) допустимая точность идентификации, распознанному лицу будет назначен лейбл, только если расстояние между ним и лицом из базы меньше _1-Probability_. Если признак используется только как детектор, то не используется
-*  __Contour__ (bool, default: true) Не используется для данного признака
-### 2.2. Особые параметры
-_Если планируется использовать признак только в режиме детектирования лица, то параметры ниже не требуются_
+## 2. XML-description
+### 2.1. Common parameters
+*  __Name__ (string, must be set) unique attribute name
+*  __Type__ (string, must be "FaceDlib") attribute type
+*  __Weight__ (double, default: 1) attribute weight
+*  __Probability__ (double, default: 0.75) acceptable identification accuracy, a label will be assigned to the detected face only if the distance between it and the face from the base is less than _1-Probability_. If the attribute is used only as a detector, then it is not used
+*  __Contour__ (bool, default: true) Not used in that attribute
+### 2.2. Special parameters
+_If you plan to use the feature only in the face detection mode, then the parameters below are not required_
 
-_Если любой из параметров ниже начинается с символа /, то путь считается глобальным, если нет, то относительным от директории с конфигурационным файлом_
-*  __base_dir_path__ (string, default: "") Путь до директории с лицами. Файлы в директории должны быть в формате .jpeg, .jpg, .png. Имя файла будет соотвествоать возвращаемому лейблу. Если на изображении в базе детектор определяет более одного лица, то они не добавляются в базу. При старте узла создается набор векторов, кодирующих лица, это может быть длительной операцией, поэтому рекомендуется воспользоваться утилитой и заранее подготовить файл, уже с закодированными лицами, который можно передать признаку параметром _base_file_path_.
-*  __base_file_path__ (string, default: "") Путь до файла, уже с посчитанными векторами лиц. Если передан путь к файлу и к директории то используется файл. Создать файл можно при помощи утилиты [face_dlib_descriptors_extractor](face_dlib_descriptors_extractor).
-*  __sp_path__ (string, default: "") Путь к предиктору формы лица, используется, чтобы "нормировать" лицо в фас. Можно скачать с сайта dlib [http://dlib.net/files/shape_predictor_5_face_landmarks.dat.bz2](http://dlib.net/files/shape_predictor_5_face_landmarks.dat.bz2) и разархивировать в нужную папку.
-*  __net_path__ (string, default: "") Путь к обученной модели распознавания лиц, можно скачать с сайта dlib [http://dlib.net/files/dlib_face_recognition_resnet_model_v1.dat.bz2](http://dlib.net/files/dlib_face_recognition_resnet_model_v1.dat.bz2) и разархивировать в нужную папку.
+_If any of the parameters below begins with a /, then the path is considered global, if not, then relative to the directory with the configuration file_
+*  __base_dir_path__ (string, default: "") Path to directory with faces. Files in the directory must be in .jpeg, .jpg, .png format. The filename will match the returned label. If the detector detects more than one face on the image in the database, they are not added to the database. At the start of the node, a set of vectors encoding faces is created, this can be a lengthy operation, therefore it is recommended to use the utility and prepare a file in advance, already with encoded faces, which can be passed to the attribute by the _base_file_path_ parameter.
+*  __base_file_path__ (string, default: "") The path to the file, already with calculated face vectors. If the path to the file and to the directory is passed, then the file is used. You can create a file using the [face_dlib_descriptors_extractor](face_dlib_descriptors_extractor) utility.
+*  __sp_path__ (string, default: "") The path to the face shape predictor, used to "normalize" the face. Can be downloaded from the dlib website [http://dlib.net/files/shape_predictor_5_face_landmarks.dat.bz2](http://dlib.net/files/shape_predictor_5_face_landmarks.dat.bz2) and unziped to the desired folder.
+*  __net_path__ (string, default: "") The path to the trained face recognition model can be downloaded from the dlib website [http://dlib.net/files/dlib_face_recognition_resnet_model_v1.dat.bz2](http://dlib.net/files/dlib_face_recognition_resnet_model_v1.dat.bz2) and unziped to the desired folder.
 
-### 2.3. Пример
-Ниже показано два варианта работы признака, самостоятельный и с [каскадом Хаара](HaarCascade) в качестве детектора лица.
+### 2.3. Examples
+Below are shown two variants of the attribute operation, independent and with the [Haar Cascade](HaarCascade) as a face detector.
 ```xml
 <?xml version="1.0" ?>
 
@@ -55,10 +55,10 @@ _Если любой из параметров ниже начинается с 
 ```
 ![Face dlib example](images/ExamplesAttributes/FaceDlib1.png "Face dlib example")
 ![Face dlib example](images/ExamplesAttributes/FaceDlib2.png "Face dlib example")
-Как можно наблюдать признак добавляет распознанного лица. В случае когда с заданным порогом нет подходящего лица, то добавляется лейбл Unknown и вклад признака становится 0.
-В качестве опорного изображения использовалось следующее с именем __Moscowsky.jpg__ которое было подано с лицами 8 других человек.
+As you can observe, the attribute finds and recognizes face. In the case when there is no suitable person with the specified threshold, then the label Unknown is added and the contribution (score) of the attribute becomes 0.
+The base image with the name __Moscowsky.jpg__ was used as a reference, which was submitted with the faces of 8 other people.
 
 <img src="images/ExamplesAttributes/FaceDlibMoscowsky.jpg" width="500">
 
-## 3. Утилиты извлечения параметров
- - [Утилита извлечения векторов, кодирующих лица](face_dlib_descriptors_extractor)
+## 3. Parameter extraction utilities
+ - [Utility to extract vectors encoding faces](face_dlib_descriptors_extractor)
