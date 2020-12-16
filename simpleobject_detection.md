@@ -69,6 +69,7 @@ Detailed examples of creating a configuration file are given in the descriptions
 | Depth | Extracting disnace to object using depth camera | E | - | ✔ | ❌ | [link](DepthAttribute) |
 | RoughDist | Rough determination of the distance to an object with known geometric characteristics | E | - | ✔ | ❌ | [link](RoughDistAttribute) |
 | Dist | Object distance checking | C | - | ❌ | ❌ | [link](DistAttribute) |
+| FaceDlib | Face detection and identification | DE | DE | ❌ | ❌ | [link](FaceDlibAttribute) |
 
 \* \- D - Detect mode, С - Check mode, E - Extract mode.
 
