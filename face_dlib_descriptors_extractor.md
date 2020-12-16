@@ -1,12 +1,12 @@
-Утилита создания файла с векторами лиц для признака [идентификации лиц](FaceDlibAttribute) средствами библиотеки dlib.
+A utility for creating a file with face vectors for the [face identification](FaceDlibAttribute) attribute using the dlib library.
 
-Формат запуска:
+Launch format:
 ```bash
 rosrun extended_object_detection face_dlib_descriptors_extractor path_to_face_dir path_to_output_file path_to_shape_predictor path_to_recognition_model
 ```
-Для запуска не треуется запущенного _ros master_.
+It does not require running _ros master_.
 
- - __path_to_face_dir__ путь к директории с лицами. Формат изображений должен быть .jpeg, .jpg, .png. Имена изображений будут текстовыми метками для лиц (без расширения файла).
- - __path_to_output_file__ путь, куда будет сохранен файл с векторами, который можно будет подать на вход признака [FaceDlib](FaceDlibAttribute). Формат файла можно выбрать .db.
- - __path_to_shape_predictor__ путь к предиктору формы. Можно скачать с сайта dlib [http://dlib.net/files/shape_predictor_5_face_landmarks.dat.bz2](http://dlib.net/files/shape_predictor_5_face_landmarks.dat.bz2) и разархивировать в нужную папку.
- - __path_to_recognition_model__ путь к обученной модели распознавания лиц, можно скачать с сайта dlib [http://dlib.net/files/dlib_face_recognition_resnet_model_v1.dat.bz2](http://dlib.net/files/dlib_face_recognition_resnet_model_v1.dat.bz2) и разархивировать в нужную папку.
+- __path_to_face_dir__ path to the directory with faces. Image format must be .jpeg, .jpg, .png. Image names will be text labels for faces (no file extension).
+ - __path_to_output_file__ path where the file with vectors will be saved, which can be fed to the input of the [FaceDlib](FaceDlibAttribute) attribute. The file format can be selected .db.
+ - __path_to_shape_predictor__ path to the shape predictor. You can download from the dlib website [http://dlib.net/files/shape_predictor_5_face_landmarks.dat.bz2 ](http://dlib.net/files/shape_predictor_5_face_landmarks.dat.bz2) and unzip it to the desired folder.
+ - __path_to_recognition_model__ the path to the trained face recognition model, can be downloaded from the dlib website [http://dlib.net/files/dlib_face_recognition_resnet_model_v1.dat.bz2 ](http://dlib.net/files/dlib_face_recognition_v1.dat.bz2 ](http://dlib.net/files/dlib_face_recognition_v1.dat.bz2) and unziped to the desired folder.
