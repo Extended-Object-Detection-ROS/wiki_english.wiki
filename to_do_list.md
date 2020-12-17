@@ -17,6 +17,8 @@ Here is a list of features that I would like to see in this package. The author 
  - [ ] Increase in the number of methods for clustering objects.
  - [ ] PCL integration: segmentation of the observed scene into objects; determination of three-dimensional dimensions of the object, segmentation of the floor and walls (?).
  - [ ] May be interesting for some tasks https://www.learnopencv.com/selective-search-for-object-detection-cpp-python/.
+ - [ ] Size filter and maxsize filter.
+
 
 # 3. Tracking
  - [ ] Learn how to run GOTURN.

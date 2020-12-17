@@ -27,6 +27,7 @@ Package main node provides ROS-interface.
  - _~maxContourPoints_ (int, defualt: 10) If it is not equal to -1, then contours with the number of points exceeding this parameter will not be added to messages published by the node.
  - _~selectedOnStartSimple_ (list of ints, default: empty) If empty, then all Simple Objects specified in the database will be recognized. If the first element is -1, then none will be recognized, otherwise only Simple Objects with the specified identifiers will be recognized.
  - _~selectedOnStartComplex_ (list of ints, default: empty) If empty, then all Complex Objects specified in the database will be recognized. If the first element is -1, then none will be recognized, otherwise only Complex Objects with the specified identifiers will be recognized. 
+ - _~rotate_image_180_ (bool, default: false) If true, then flips the input image 180 degrees.
 
 ## 2. Visualization
 ### 2.1. Image
