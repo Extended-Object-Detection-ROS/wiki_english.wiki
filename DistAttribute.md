@@ -26,5 +26,5 @@ Not implemented
 ```xml
 
 ```
-![distance example](images/ExamplesAttributes/Distance.png "Distance example")
+
 
