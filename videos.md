@@ -2,21 +2,28 @@
 To post videos on this package, a channel was created on [youtube](https://youtube.com/channel/UCrZtFXAhxJIyk-T3d9-GLhw).
 
 Videos divided by playlists
-- Presentations
-- Demonstrations
-- Guides
+- [Presentations](https://youtube.com/playlist?list=PL-JPzbaas9ZUdLC-rXjLfIOyA42lEkgTo)
+- [Demonstrations](https://youtube.com/playlist?list=PL-JPzbaas9ZXTsyzFnEXPu26nmENhkmY_)
+- [Guides](https://youtube.com/playlist?list=PL-JPzbaas9ZVh7SWiXGzTHBkF37jikexs)
 
 # 1. Presentations
 General videos describing the package as a whole.
 
 
+
 ## 1.1. MVP presentation for the ROS Russia Community Packages Contest
 A video demonstrating the capabilities of the package, at an early stage of development.
 - **Language:** Russian
-- **Subtitles:** no
-
-
+- **Subtitles:** not yet
 [![demo video of package features](images/MVP_video_prewiev.png "demo video of package features")](https://youtu.be/zAerSnBkyfY)
+
+## 1.2. Package presentation on ROS Meetup 5 dec 2020
+A video demonstrating the capabilities of the package at the time of the final of the open package competition. 
+ - __Language:__ Russian
+ - __Субтитры:__ not yet
+
+[![demo video of package features ](images/MEETUP_video_prewiev.png "demo video of package features ")](https://youtu.be/2qwgAfdnEt0)
+
 
 # 2. Demonstrations
 Demonstration of the package's capabilities on real tasks.

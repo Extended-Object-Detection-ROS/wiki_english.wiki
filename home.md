@@ -8,6 +8,8 @@ The package provides a full-fledged ROS interface that allows you to use it in r
 
 [![demo video of package features (on russian)](images/MVP_video_prewiev.png "demo video of package features")](https://youtu.be/zAerSnBkyfY)
 
+[![demo video of package features (on russian)](images/MEETUP_video_prewiev.png "demo video of package features ")](https://youtu.be/2qwgAfdnEt0)
+
 # Content
 
 ### 1. ROS-interface

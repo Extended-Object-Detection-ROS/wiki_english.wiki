@@ -25,7 +25,11 @@ __2.5. [blob_params_collector](blob_params_collector)__
 
 Allows to define the parameters of the [blob detector](BlobAttribute) attribute .
 
-## 3. Auxiliary nodes
+__2.6. [face_dlib_descriptors_extractor](face_dlib_descriptors_extractor)__
+
+Allows to save parameters of faces to a file for use by [FaceDlib](FaceDLibAttribute) attribute.
+
+## 3. Auxiliary nodesr
 
 __3.1. offline_video__
 

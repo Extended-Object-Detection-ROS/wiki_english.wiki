@@ -25,6 +25,7 @@ Not implemented
 *  __weights__ (string, must be set) The path to the scale file. See the table below for more information.
 * __config__ (string, must be set) The path to the configuration file. See the table below for more information.
 * __labels__ (string, default: "") The path to the file with the names of the labels. Optional parameter, needed only if you need to fix the name of the object on the network.
+* __forceCuda__ (int, default: 0) For some computers (for example, the Jetson series), you need to set 1 to enable network acceleration using CUDA and cuDNN.
 * __inputWidth__ (int, default: 300) The width of the input image to the network. TODO: extract automatically from config
 * __inputHeight__ (int, default: 300) The height of the input image to the network. TODO: extract automatically from config
 * __obj_id__ (int, default: -1) Object identifier for recognition, if -1 then all network objects are returned.

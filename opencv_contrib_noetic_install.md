@@ -28,7 +28,8 @@ mkdir build
 cd build
 ```
 5. Configure
-Watch the parameters, OPENCV_EXTRA_MODULES_PATH must contain the correct path to the modules folder of the opencv_contrib package. You may also want to build with cuda support, then set WITH_CUDA to ON
+Watch the parameters, OPENCV_EXTRA_MODULES_PATH must contain the correct path to the modules folder of the opencv_contrib package. [See for CUDA build (in process)](cuda_opencv).
+
 ```bash
 cmake -D CMAKE_BUILD_TYPE=RELEASE -D CMAKE_INSTALL_PREFIX=/usr/local -D INSTALL_C_EXAMPLES=ON -D INSTALL_PYTHON_EXAMPLES=ON -D WITH_TBB=ON -D WITH_V4L=ON -D OPENCV_EXTRA_MODULES_PATH=~/Libs/opencv_contrib/modules -D OPENCV_ENABLE_NONFREE=ON -D WITH_CUDA=OFF -D BUILD_EXAMPLES=ON ..
 ```

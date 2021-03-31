@@ -4,3 +4,14 @@ Some of the package's greatest strengths require the use of OpenCV version 4.2.0
 If you do decide to go by a complete reshuffle of OpenCV.
 
 TODO
+
+WIP
+For Jetson Xavier
+
+Install OpenCV 4.2.0 with script https://github.com/Extended-Object-Detection-ROS/nano_build_opencv
+Create symlink /usr/include/opencv --> /usr/include/opencv4
+```
+cd /usr/include
+sudo ln -s opencv4/ opencv
+```
+Clone and build updated cv_bridge cv4 cv_bridge https://github.com/Extended-Object-Detection-ROS/cv_bridge_fixed_for_jetson 
