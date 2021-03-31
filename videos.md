@@ -9,12 +9,11 @@ Videos divided by playlists
 # 1. Presentations
 General videos describing the package as a whole.
 
-
-
 ## 1.1. MVP presentation for the ROS Russia Community Packages Contest
 A video demonstrating the capabilities of the package, at an early stage of development.
 - **Language:** Russian
 - **Subtitles:** not yet
+
 [![demo video of package features](images/MVP_video_prewiev.png "demo video of package features")](https://youtu.be/zAerSnBkyfY)
 
 ## 1.2. Package presentation on ROS Meetup 5 dec 2020
