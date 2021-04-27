@@ -3,7 +3,7 @@
 Tracking in this package is an add-on over OpenCV [tracking API](https://docs.opencv.org/3.2.0/d9/df8/group__tracking.html). The main difference lies in the fact that OpenCV tracking is included in the work only when the main object detector has not coped with the task. The rest of the time, the tracking task is concerned with the ratio of objects in subsequent frames.
 
 __This part of the package only works with the version OpenCV 4!__
-### 1.1. Proecss
+### 1.1. Process
 1.  The object detector returns a new set of recognized object instances. If this object is recognized for the first time, then all instances form new tracks.
 2.  If there are already tracks in the system, then the matcher, based on the criterion of maximum intersection over union, matches the object instances to the tracks. Such tracks receive the DETECTED status.
 3.  For those instances of objects that have not received a pair of tracks, they form new tracks, also receiving the DETECTED status.
