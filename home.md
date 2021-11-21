@@ -6,6 +6,7 @@ The package is developed within the "recognition by parts" paradigm, which allow
 In addition to recognizing simple objects, the package allows you to specify their combinations, detecting a complex object, which is a set of simple objects and relationships between them.
 The package provides a full-fledged ROS interface that allows you to use it in robotics tasks.
 
+Some demos and intros to package, but unfortunatly exclusively on russian.
 [![demo video of package features (on russian)](images/MVP_video_prewiev.png "demo video of package features")](https://youtu.be/zAerSnBkyfY)
 [![demo video of package features (on russian)](images/MEETUP_video_prewiev.png "demo video of package features ")](https://youtu.be/2qwgAfdnEt0)
 
