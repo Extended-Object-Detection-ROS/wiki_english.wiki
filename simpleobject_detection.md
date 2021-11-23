@@ -70,6 +70,8 @@ Detailed examples of creating a configuration file are given in the descriptions
 | RoughDist | Rough determination of the distance to an object with known geometric characteristics | E | - | ✔ | ❌ | [link](RoughDistAttribute) |
 | Dist | Object distance checking | C | - | ❌ | ❌ | [link](DistAttribute) |
 | FaceDlib | Face detection and identification | DE | DE | ❌ | ❌ | [link](FaceDlibAttribute) |
+| ExractedInfoId | Checking identifiers in extracted information | C | - | ❌ | ❌ | [link](ExractedInfoId ) |
+| ExractedInfoString| Checking strings in extracted information | C | - | ❌ | ❌ | [link](ExractedInfoString) |
 
 \* \- D - Detect mode, С - Check mode, E - Extract mode.
 

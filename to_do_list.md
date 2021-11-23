@@ -7,7 +7,7 @@ Here is a list of features that I would like to see in this package. The author 
  - [ ] Implementation of a sliding window.
 
 # 2. Attributes and simple objects
- - [ ] A check flag that allows you to set limits on the sub_id of detection signs. This is convenient for unified work with recognition attributes that can produce a large number of different objects (CNN, Aruco).
+ - [x] A check attribute that allows you to set limits on the sub_id of detection signs. This is convenient for unified work with recognition attributes that can produce a large number of different objects (CNN, Aruco).
  - [ ] Integration of masked neural networks.
  - [ ] A detailed study of the issue of connecting tensorflow api, writing a detailed guide to install it.
  - [x] Integration of face recognition (the ratio of the found face to the base of faces) as a attribute of information extraction.
@@ -24,10 +24,10 @@ Here is a list of features that I would like to see in this package. The author 
  - [ ] Learn how to run GOTURN.
  - [ ] Add the ability to configure the object confirmation threshold, ie. an object is considered recognized when it has been recognized steadily for several frames.
  - [ ] Display information about the history of moving the object to the topic.
- - [ ] To develop a special kind of tracking for the soft mode, which allows tracking an object using an incomplete list of recognized features, while maintaining a high confidence coefficient.
+ - [x] To develop a special kind of tracking for the soft mode, which allows tracking an object using an incomplete list of recognized features, while maintaining a high confidence coefficient.
  - [ ] Integrate dlib tracking.
 
 # 4. Relationships and complex objects
- - [ ] Add dimension comparison relations, both in image coordinates and in 3D space.
+ - [x] Add dimension comparison relations, both in image coordinates and in 3D space.
  - [ ] Add comparison relations of object orientation.
- - [ ] Develop a soft mode for recognizing complex objects.
+ - [x] Develop a soft mode for recognizing complex objects.

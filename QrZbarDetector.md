@@ -2,7 +2,7 @@
 Feature that recognizes QR codes using the library [Zbar](http://zbar.sourceforge.net/).
 | Modes | Accuracy assessment | 3D-translation | 3D-rotation | Contour extraction | Additional info |
 | ------ | ------ | ------ | ------ | ------ | ------ |
-| D | - | ✔ | ✔ | ✔ | Info in code |
+| D | - | ✔ | ✔ | ✔ | <Attribute_name>:info |
 ## 1. Modes
 ### 1.1. Detect
 Returns areas with QR codes.

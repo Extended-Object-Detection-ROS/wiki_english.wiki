@@ -3,7 +3,8 @@ An attribute that recognizes Aruko markers. The theory is available [here](https
 
 | Modes | Accuracy assessment | 3D-translation | 3D-rotation | Contour extraction | Additional info |
 | ------ | ------ | ------ | ------ | ------ | ------ |
-| D | - | ✔ | ✔ | Marker quadrangle | ID of marker |
+| D | - | ✔ | ✔ | Marker quadrangle | <Attribute_name>:marker_id |
+
 
 ## 1. Modes
 ### 1.1. Detect
@@ -22,34 +23,39 @@ Not implemented
 *  __Contour__ (bool, default: true) Returns the contour of the attribute if true.
 ### 2.2. Special parameters
 *  __Dict__ (int, default: 0) A value from 0 to 20 corresponding to the [dictionary](https://docs.opencv.org/trunk/d9/d6a/group__aruco.html#gac84398a9ed9dd01306592dd616c2c975). See table [below](ArucoAttribute#24-table-of-supported-dictionaries). If this parameter is outside the limits [0; 20] then it is considered equal to 0 (DICT_4X4_50).
-*  __IDmarker__ (int,, default: -1) The identifier of the marker to be recognized. If set to -1, then all dictionary markers will be recognized.
 *  __Length__ (double, default: 0) The actual length of the marker side in meters. If the value is greater than zero, then 3D-localization of markers is performed.
 ### 2.3. Example
 An example is shown below, indicating a specific marker and any of the vocabulary.
+
 ```xml
 <AttributeLib>
     
-    <Attribute Name="Aruco4-13" Type="Aruco" Dict="0" IDmarker="13" Lenght="0.082"/>
+    <Attribute Name="Aruco4" Type="Aruco" Dict="0" Lenght="0.082"/>
   
-    <Attribute Name="Aruco6" Type="Aruco" Dict="8" IDmarker="-1" Lenght="0.125"/>
+    <Attribute Name="Aruco6" Type="Aruco" Dict="8" Lenght="0.125"/>
+
+    <Attribute Name="ID13" Type="ExtractedInfoID" field="Aruco4:marker_id" allowed="13"/>
 
 </AttributeLib>
 
 <SimpleObjectBase>    
     
-    <SimpleObject Name="Aruco4-13" ID="40">              
-        <Attribute Type="Detect">Aruco4-13</Attribute>            
-    </SimpleObject>  
-    
     <SimpleObject Name="Aruco6" ID="41">              
         <Attribute Type="Detect">Aruco6</Attribute>            
     </SimpleObject>  
-        
+   
+    <SimpleObject Name="Aruco4-13" ID="40">              
+        <Attribute Type="Detect">Aruco4-13</Attribute>   
+        <Attribute Type="Check">ID13</Atribute>        
+    </SimpleObject>         
+
 </SimpleObjectBase>
 ```
 ![aruco example](images/ExamplesAttributes/Aruco.png "aruco example")
+(Image was obtained with previous version of system)
 As you can see in the image above, only the marker with id 13 was recognized from the 4x4 dictionary.
 With the known real dimensions of the marker, the system is able to determine the distance to the object and its rotation.
+
 
 ### 2.4. Table of supported dictionaries
 | No | Dictionary |

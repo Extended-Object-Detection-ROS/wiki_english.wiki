@@ -20,7 +20,9 @@ Not implemented
 *  __Contour__ (bool, default: true) not used in this attribute
 ### 2.2. Special parameters
 *  __Cascade__ (must be provided) The path to the XML file containing the cascade. If the path starts with '/', then it is considered global, if not, then local from the location of the object base.
+* __min_size__ (int, default = 30) minimal size of detected cascade
 ### 2.3. Example
+
 ```xml
 <AttributeLib>
     

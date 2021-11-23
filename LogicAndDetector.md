@@ -24,6 +24,8 @@ Not implemented
 *  __A__ (string, must be set) The first attribute to combine must be declared in the AttributeLib tag above this one.
 *  __B__ (string, must be set) The second attribute to combine must be declared in the AttributeLib tag above this one.
 * __iou__ (double, must be set) The IOU threshold, which the characteristics must satisfy for the union.
+* __second_check__ (int, default: 0) If not 0, than the second attribute is used in Check mode.
+
 
 ### 2.3. Example
 ```xml

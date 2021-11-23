@@ -38,6 +38,8 @@
     * [RoughDist](RoughDistAttribute)
     * [Dist](DistAttribute)
     * [FaceDlib](FaceDlibAttribute)
+    * [ExractedInfoId](ExractedInfoId)  
+    * [ExractedInfoString](ExractedInfoString)
   * [Complex objects](complexobject_detection)
     * __Relations__
     * [ImageRange](ImageRangeRelation)
@@ -49,13 +51,15 @@
     * [SpaceOut](SpaceOutRelation)
     * [SpaceUp](SpaceUpRelation)
     * [SpaceDown](SpaceDownRelation)
-    * [SpaceLeft](SpaceLeftRelation)
-    * [SpaceRight](SpaceRightRelation)
+    * [SpaceLeft](SpaceLeftRelation)    
+    * [SpaceRight](SpaceRightRelation)  
+    * [SizeSame](SizeSameRelation)  
 * Install Guides
   * [Package install](eod_install)
   * [Zbar](zbar_install)
   * [OpenCV contrib for Noetic](opencv_contrib_noetic_install)
   * [Dlib](dlib_install)
+  * [igraph](igraph_install   )
 * Usage Guides
   * [Test launch (cam and kinect)](test_launch)
   * [Test launch on bags](test_bag_launch)

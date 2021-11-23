@@ -4,13 +4,6 @@ A pseudo-attribute, that roughly determines the distance to an object when its w
 | ------ | ------ | ------ | ------ | ------ | ------ |
 | E | - | ✔ | ❌ | - | - |
 
-## 1. Modes
-### 1.1. Detect
-Not implemented
-### 1.2. Check
-Not implemented
-### 1.3. Extract
-Determines the distance to the object and calculates the translation vector in 3D space to the center of the object.
 
 ## 2. XML-description
 ### 2.1. Common parameters

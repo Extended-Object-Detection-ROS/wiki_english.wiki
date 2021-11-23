@@ -52,3 +52,5 @@ Tis stauses are inclided to [ROS messages](ros_msg) of package.
 ### 2.4. Video-examples
 
 [![OpenCV tracking algorithms comparison in motion](images/Tracking/VideoPreview.png)](https://youtu.be/1ddIfFUoSWo)
+
+[![Soft Tracking Example](images/Tracking/SoftTrackingPreview.png)](https://www.youtube.com/watch?v=l_mMM5BcuZQ)

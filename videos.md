@@ -36,6 +36,15 @@ Comparison of OpenCV tracking methods used in conjunction with the MobileNet neu
 
 [![OpenCV tracking algorithms comparison in motion](images/Tracking/VideoPreview.png)](https://youtu.be/1ddIfFUoSWo)
 
+
+## 2.2. Soft tracking example
+soft tracking demo on a example of combination CNN and color filtration.
+ - __Language:__ no
+ - __Subtitles:__ no
+
+[![Soft Tracking Example](images/Tracking/SoftTrackingPreview.png)](https://www.youtube.com/watch?v=l_mMM5BcuZQ)
+
+
 # 3. Usage Guides
 Videos explaining how to use the package.
 

@@ -4,7 +4,7 @@ An attribute that recognizes images using the [dnn module from OpenCV](https://d
 To use networks from other frameworks in this module, you do not need to install them.
 | Modes | Accuracy assessment | 3D-translation | 3D-rotation | Contour extraction | Additional info |
 | ------ | ------ | ------ | ------ | ------ | ------ |
-| D | D | ❌ | ❌ | - | ID and name in CNN |
+| D | D | ❌ | ❌ | - | <Attribute_name>:class_id, <Attribute_name>:class_label |
 ## 1. Modes
 ### 1.1. Detect
 Returns areas with objects recognized by CNN and having a probability not lower than _Probability_.
@@ -28,7 +28,7 @@ Not implemented
 * __forceCuda__ (int, default: 0) For some computers (for example, the Jetson series), you need to set 1 to enable network acceleration using CUDA and cuDNN.
 * __inputWidth__ (int, default: 300) The width of the input image to the network. TODO: extract automatically from config
 * __inputHeight__ (int, default: 300) The height of the input image to the network. TODO: extract automatically from config
-* __obj_id__ (int, default: -1) Object identifier for recognition, if -1 then all network objects are returned.
+
 
 ### 2.3. Example
 ```xml
@@ -36,7 +36,7 @@ Not implemented
 
 <AttributeLib>
 
-    <Attribute Name="COCO_Dnn" Type="Dnn" framework="tensorflow" weights="ssd_mobilenet_v1_coco_2017_11_17/frozen_inference_graph.pb" config="ssd_mobilenet_v1_coco_2017_11_17/config.pbtxt" labels="ssd_mobilenet_v1_coco_2017_11_17/mscoco_label_map.pbtxt" inputWidth="300" inputHeight="300" Probability="0.75" obj_id="-1"/>
+    <Attribute Name="COCO_Dnn" Type="Dnn" framework="tensorflow" weights="ssd_mobilenet_v1_coco_2017_11_17/frozen_inference_graph.pb" config="ssd_mobilenet_v1_coco_2017_11_17/config.pbtxt" labels="ssd_mobilenet_v1_coco_2017_11_17/mscoco_label_map.pbtxt" inputWidth="300" inputHeight="300" Probability="0.75"/>
 
 </AttributeLib>
 
@@ -49,7 +49,7 @@ Not implemented
 </SimpleObjectBase>
 ```
 ![dnn example](images/ExamplesAttributes/Dnn.png "dnn example")
-As you can see in the example, the name of the attribute is followed by the id and the name of the image on the network in curly and parentheses. The files for this example are included with the package.
+
 
 ### 3. Supported frameworks
 | Framework  | Weight File  | Config File  | Label File |

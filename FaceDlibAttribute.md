@@ -2,7 +2,7 @@
 Face detection and identification attribute. [Dlib](http://dlib.net/) is used and its [install](dlib_install) is required.
 | Modes | Accuracy assessment | 3D-translation | 3D-rotation | Contour extraction | Additional info |
 | ------ | ------ | ------ | ------ | ------ | ------ |
-| DE | DE | ❌ | ❌ | ❌ | Face labels |
+| DE | DE | ❌ | ❌ | ❌ | <Attribute_name>:face_label |
 ## 1. Modes
 ### 1.1. Detect
 Defines faces in an image using dlib. If a base with faces, a form prefix and an identification model are provided, then it is immediately able to perform face identification.

@@ -1,5 +1,7 @@
 # Extended Object Detection
 
+[>>> Russian Version](https://github.com/Extended-Object-Detection-ROS/extended_object_detection/wiki)
+
 ![cv_to_ros](images/Cv_to_ROS.png)
 This package is a solution in the field of computer vision, which contains a set of various methods for detecting objects, united by one interface. To use the package, you do not need to dive into the API, all detection settings are available through a single configuration file.
 The package is developed within the "recognition by parts" paradigm, which allows you to specify various attributes of an object, such as image, color, shape, size, etc. These attributes are recognized separately and then aggregated into integral objects.
@@ -39,6 +41,10 @@ Some demos and intros to package, but unfortunatly exclusively on russian.
 3.5. [Tensorflow API](tensorflow_install) (optional)(wip)
 
 3.6. [Dlib](dlib_install) (optional)
+
+3.7. [igraph](igraph_install) (щзешщтфж)
+
+3.8. [Install on Jetson](jetson_install)
 
 ### 4. Usage Guides
 

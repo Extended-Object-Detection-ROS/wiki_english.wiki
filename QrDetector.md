@@ -3,7 +3,7 @@ An attribute that recognizes QR codes using OpenCV. __It is recommended to use [
 **Don't work with OpenCV 3.2.0 (default in Melodic)**
 | Modes | Accuracy assessment | 3D-translation | 3D-rotation | Contour extraction | Additional info |
 | ------ | ------ | ------ | ------ | ------ | ------ |
-| D | - | ❌ | ❌ | ✔ | Info in code|
+| D | - | ❌ | ❌ | ✔ | <Attribute_name>:info |
 ## 1. Modes
 ### 1.1. Detect
 Returns areas with a QR code. Able to recognize only one code in the image.
