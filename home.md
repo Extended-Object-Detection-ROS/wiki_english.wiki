@@ -42,7 +42,7 @@ Some demos and intros to package, but unfortunatly exclusively on russian.
 
 3.6. [Dlib](dlib_install) (optional)
 
-3.7. [igraph](igraph_install) (щзешщтфж)
+3.7. [igraph](igraph_install) (optional)
 
 3.8. [Install on Jetson](jetson_install)
 
