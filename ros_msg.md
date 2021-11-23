@@ -25,8 +25,8 @@ This message stores the standard description of the recognized object in the for
 __File:__ msg/ExctractedInfo.msg
 **Message Description** 
 ```bash
-int32 sub_id     # internal object identifier
-string text      # text information extracted from the object
+string[] keys
+string[] values
 ```
 
 This message is for information that can be obtained from a recognizable object, for example, the sub_id field can store an ArUco marker or an object recognized by the CNN. The text field, for example, can store information encoded by a QR code or the label of an object recognized by CNN.
@@ -63,7 +63,7 @@ __File:__ msg/SimpleObject.msg
 int32 type_id                               # object identifier, according to the object database
 string type_name                            # object name, according to the object base
 float64 score                               # confidence factor 
-extended_object_detection/ExtractedInfo[] extracted_info # information stored by an object
+extended_object_detection/ExtractedInfo extracted_info # information stored by an object
 
 geometry_msgs/Transform transform           # the position of the object in the image and in 3D coordinates
 extended_object_detection/Rect rect         # the position of the bordering rectangle in the image and in 3D coordinates
