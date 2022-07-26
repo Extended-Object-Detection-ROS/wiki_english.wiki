@@ -23,7 +23,7 @@ Not implemented
 *  __Contour__ (bool, default: true) Returns the contour of the attribute if true.
 ### 2.2. Special parameters
 *  __Dict__ (int, default: 0) A value from 0 to 20 corresponding to the [dictionary](https://docs.opencv.org/trunk/d9/d6a/group__aruco.html#gac84398a9ed9dd01306592dd616c2c975). See table [below](ArucoAttribute#24-table-of-supported-dictionaries). If this parameter is outside the limits [0; 20] then it is considered equal to 0 (DICT_4X4_50).
-*  __Length__ (double, default: 0) The actual length of the marker side in meters. If the value is greater than zero, then 3D-localization of markers is performed.
+*  __Lenght__ (double, default: 0) The actual length of the marker side in meters. If the value is greater than zero, then 3D-localization of markers is performed.
 ### 2.3. Example
 An example is shown below, indicating a specific marker and any of the vocabulary.
 
