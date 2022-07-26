@@ -27,3 +27,32 @@ The allowed and forbidden numbers must be separated by spaces, and when separate
 
 ### 2.3. Example
 An example of use together with a attrubute of [Aruco](ArucoAttribute).
+An example is shown below, indicating a specific marker and any of the vocabulary.
+
+```xml
+<AttributeLib>
+    
+    <Attribute Name="Aruco4" Type="Aruco" Dict="0" Lenght="0.082"/>
+  
+    <Attribute Name="Aruco6" Type="Aruco" Dict="8" Lenght="0.125"/>
+
+    <Attribute Name="ID13" Type="ExtractedInfoID" field="Aruco4:marker_id" allowed="13"/>
+
+</AttributeLib>
+
+<SimpleObjectBase>    
+    
+    <SimpleObject Name="Aruco6" ID="41">              
+        <Attribute Type="Detect">Aruco6</Attribute>            
+    </SimpleObject>  
+   
+    <SimpleObject Name="Aruco4-13" ID="40">              
+        <Attribute Type="Detect">Aruco4-13</Attribute>   
+        <Attribute Type="Check">ID13</Atribute>        
+    </SimpleObject>         
+
+</SimpleObjectBase>
+```
+![aruco example](images/ExamplesAttributes/Aruco.png "aruco example")
+(Image was obtained with previous version of system)
+As you can see in the image above, only the marker with id 13 was recognized from the 4x4 dictionary.
