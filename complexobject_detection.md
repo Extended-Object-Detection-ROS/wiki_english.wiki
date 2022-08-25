@@ -41,6 +41,7 @@ As mentioned, relationships are specified in the RelationLib tag. For each relat
 | SpaceLeft | Checks that the center of an object is to the left of the center of another | I | ❌ | [link](SpaceLeftRelation) |
 | SpaceRight | Checks that the center of an object is to the right of the center of another | I | ❌ | [link](SpaceRightRelation) |
 | SizeSame | Checks similarity of area of boxes | I | ✔ | [link](SizeSameRelation) |
+| SameExtractedInfo | Cheks similarity in extracted info | - | ✔ | [link](SameExtractedInfo) |
 
 \* \- It can be either I, which means that the objects are compared in image coordinates, and 3D, which means that the relation operates in three-dimensional space, however, for this option, the objects must have attributes that determine the three-dimensional position.
 
@@ -66,6 +67,7 @@ All complex objects are described inside the ComplexObjectBase tag, and each of 
 
 ### 3.3. Example
 An example of a complex object consisting of simple ones is a PC.
+
 
 ```xml
 <?xml version="1.0" ?>

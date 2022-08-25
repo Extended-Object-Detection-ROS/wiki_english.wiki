@@ -31,6 +31,9 @@ string[] values
 
 This message is for information that can be obtained from a recognizable object, for example, the sub_id field can store an ArUco marker or an object recognized by the CNN. The text field, for example, can store information encoded by a QR code or the label of an object recognized by CNN.
 
+For eg:
+ - For Aruco marker key <Attribute Name>:marker_id and value <ID> will be added.
+ - For CNN keys <Attribute Name>:class_label and <Attribute Name>:class_id and corresponding values will be added.
 
 ## 4. Contour
 __File:__ msg/Contour.msg
@@ -55,11 +58,14 @@ uint8 status        # the status described above
 ```
 This message describes a track when [tracking] is connected to an object.
 
-## 6. SimpleObject
-__File:__ msg/SimpleObject.msg
+## 6. BaseObject
+__File:__ msg/BaseObject.msg
+=======
+
 
 **Message Description**
 ```bash
+
 int32 type_id                               # object identifier, according to the object database
 string type_name                            # object name, according to the object base
 float64 score                               # confidence factor 
@@ -72,8 +78,10 @@ extended_object_detection/Contour contour   # contour information
 # tracking
 extended_object_detection/Track track       # track information
 ```
-This message contains information about a Simple Object.
+
+This message contains information about a common object stuff.
 **Note** that in all translates, z == 1 means that the exact distance to the object is not known.
+
 
 ## 7. SimpleObjectArray
 __File:__ msg/SimpleObjectArray.msg
@@ -81,7 +89,7 @@ __File:__ msg/SimpleObjectArray.msg
 **Message Description**
 ```bash
 std_msgs/Header header
-extended_object_detection/SimpleObject[] objects
+extended_object_detection/BaseObject[] objects
 ```
 Information about a set of Simple Objects.
 
@@ -90,13 +98,10 @@ __File:__ msg/ComplexObject
 
 **Message Description**
 ```bash
-int32 type_id                                       # complex object identifier, according to the base
-string type_name                                    # the name of the complex object, according to the base
 
-float64 score                                       # confidence factor
-extended_object_detection/Rect rect                 # the position of the object in the image and in 3D space
-geometry_msgs/Transform transform                   # transform to the center of the object, the translation z == 1 means that the distance is not known
-extended_object_detection/SimpleObject[] objects    # a set of simple object components
+extended_object_detection/BaseObject complex_object    # aggregated complex object
+extended_object_detection/BaseObject[] simple_objects    # set of simple parts with names in correspondanse to complex object description
+
 ```
 A message describing a Complex Object.
 ## 9. ComplexObjectArray
@@ -105,6 +110,6 @@ __File:__ msg/ComplexObjectArray.msg
 **Message Description**
 ```bash
 std_msgs/Header header
-extended_object_detection/ComplexObject[] complex_objects
+extended_object_detection/ComplexObject[] objects
 ```
 Information about a set of Complex Objects.

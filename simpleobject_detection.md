@@ -72,6 +72,7 @@ Detailed examples of creating a configuration file are given in the descriptions
 | FaceDlib | Face detection and identification | DE | DE | ❌ | ❌ | [link](FaceDlibAttribute) |
 | ExractedInfoId | Checking identifiers in extracted information | C | - | ❌ | ❌ | [link](ExractedInfoId ) |
 | ExractedInfoString| Checking strings in extracted information | C | - | ❌ | ❌ | [link](ExractedInfoString) |
+| UnitTranslation| Unit translation extraction | E | - | ✔ | ❌ | [link](UnitTranslationExtracter) |
 
 \* \- D - Detect mode, С - Check mode, E - Extract mode.
 

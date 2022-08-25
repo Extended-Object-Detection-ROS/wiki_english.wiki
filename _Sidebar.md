@@ -40,6 +40,7 @@
     * [FaceDlib](FaceDlibAttribute)
     * [ExractedInfoId](ExractedInfoId)  
     * [ExractedInfoString](ExractedInfoString)
+    * [UnitTranslation](UnitTranslationExtracter)
   * [Complex objects](complexobject_detection)
     * __Relations__
     * [ImageRange](ImageRangeRelation)
@@ -54,6 +55,7 @@
     * [SpaceLeft](SpaceLeftRelation)    
     * [SpaceRight](SpaceRightRelation)  
     * [SizeSame](SizeSameRelation)  
+    * [SameExtractedInfo](SameExtractedInfo)
 * Install Guides
   * [Package install](eod_install)
   * [Zbar](zbar_install)

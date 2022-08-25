@@ -5,7 +5,6 @@ An attribute that recognizes Aruko markers. The theory is available [here](https
 | ------ | ------ | ------ | ------ | ------ | ------ |
 | D | - | ✔ | ✔ | Marker quadrangle | <Attribute_name>:marker_id |
 
-
 ## 1. Modes
 ### 1.1. Detect
 Defines the areas containing the aruko marker. If camera parameters and real size of the marker are provided, then localizes the marker in space.
@@ -26,6 +25,7 @@ Not implemented
 *  __Lenght__ (double, default: 0) The actual length of the marker side in meters. If the value is greater than zero, then 3D-localization of markers is performed.
 ### 2.3. Example
 An example is shown below, indicating a specific marker and any of the vocabulary.
+
 
 ```xml
 <AttributeLib>

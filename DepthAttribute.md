@@ -10,7 +10,11 @@ Not implemented
 ### 1.2. Check
 Not implemented
 ### 1.3. Extract
-Determines the distance to the object and calculates the translation vector in 3D space to the center of the object.
+Determines the distance to the object and calculates the translation vector in 3D space to the center of the object. Modes:
+ - **0** - Takes median in rect of object
+ - **1** - As **0** but reduce rect twice
+**Modes 0 and 1 works only for registered depth" (see [depth_registration](http://wiki.ros.org/depth_image_proc#depth_image_proc.2Fregister)).
+ - **2** - Recalculates center of object in depth map coordinates, can be used for different sized and unregistered depth maps, but object must have translation calculated, for eg by [UnitTranslation](UnitTranslationExtracter).
 
 ## 2. XML-description
 ### 2.1. Common parameters
@@ -20,10 +24,11 @@ Determines the distance to the object and calculates the translation vector in 3
 *  __Probability__ (double, default: 0.75) not used in this attribute
 *  __Contour__ (bool, default: true) not used in this attribute
 ### 2.2. Special parameters
-*  __depthScale__ (double, default: 0.001) The relationship between the pixel value of the depth camera and the actual unit of measurement.
+*  __mode__ (int, default: 0) Mode see below
 
 ### 2.3. Example
 __Important__ specify DEPTH in the Channel parameter in the object that uses this attribute.
+
 
 ```xml
 <?xml version="1.0" ?>
@@ -32,7 +37,7 @@ __Important__ specify DEPTH in the Channel parameter in the object that uses thi
     
     <Attribute Name="COCO_Dnn" Type="Dnn" framework="tensorflow" weights="ssd_mobilenet_v1_coco_2017_11_17/frozen_inference_graph.pb" config="ssd_mobilenet_v1_coco_2017_11_17/config.pbtxt" labels="ssd_mobilenet_v1_coco_2017_11_17/mscoco_label_map.pbtxt" inputWidth="300" inputHeight="300" Probability="0.75" obj_id="-1"/>
     
-    <Attribute Name="DepthKinect" Type="Depth" depthScale="0.001"/>    
+    <Attribute Name="DepthKinect" Type="Depth" mode="0"/>    
     
 </AttributeLib>
 

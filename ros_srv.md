@@ -1,6 +1,6 @@
 # Services
 ## 1. SetSimpleObjects
-__File:__ srv/SetSimpleObjects.srv
+__File:__ srv/SetObjects.srv
 
 **Service description** 
 ```sh
