@@ -26,7 +26,7 @@ _However, it is worth noting that the commands above do not always correctly ide
 1. Clone main repository in your workspace src folder
 ```bash
 cd ~/catkin_ws/src # path to your workspace src folder
-git clone --recurse-submodules https://github.com/Extended-Object-Detection-ROS/extended_object_detection.git -b r1.1.0
+git clone --recurse-submodules https://github.com/Extended-Object-Detection-ROS/extended_object_detection.git
 ```
 2. (optional) Install additional modules
  - [OpenCV contrib](opencv_contrib_noetic_install) 
