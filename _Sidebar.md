@@ -41,6 +41,7 @@
     * [ExractedInfoId](ExractedInfoId)  
     * [ExractedInfoString](ExractedInfoString)
     * [UnitTranslation](UnitTranslationExtracter)
+    * [SquareObjectDistance](SquareObjectDistance)
   * [Complex objects](complexobject_detection)
     * __Relations__
     * [ImageRange](ImageRangeRelation)
