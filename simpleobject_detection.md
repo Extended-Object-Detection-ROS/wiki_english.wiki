@@ -73,6 +73,7 @@ Detailed examples of creating a configuration file are given in the descriptions
 | ExractedInfoId | Checking identifiers in extracted information | C | - | ❌ | ❌ | [link](ExractedInfoId ) |
 | ExractedInfoString| Checking strings in extracted information | C | - | ❌ | ❌ | [link](ExractedInfoString) |
 | UnitTranslation| Unit translation extraction | E | - | ✔ | ❌ | [link](UnitTranslationExtracter) |
+| SquareObjectDistance | Distance extraction for squared objects | E | - | ✔ | ✔ | [link](SquareObjectDistance) |
 
 \* \- D - Detect mode, С - Check mode, E - Extract mode.
 
