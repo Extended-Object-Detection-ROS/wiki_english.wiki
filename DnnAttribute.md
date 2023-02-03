@@ -4,7 +4,7 @@ An attribute that recognizes images using the [dnn module from OpenCV](https://d
 To use networks from other frameworks in this module, you do not need to install them.
 | Modes | Accuracy assessment | 3D-translation | 3D-rotation | Contour extraction | Additional info |
 | ------ | ------ | ------ | ------ | ------ | ------ |
-| D | D | ❌ | ❌ | - | <Attribute_name>:class_id, <Attribute_name>:class_label |
+| D | D | ❌ | ❌ | Optional | <Attribute_name>:class_id, <Attribute_name>:class_label |
 ## 1. Modes
 ### 1.1. Detect
 Returns areas with objects recognized by CNN and having a probability not lower than _Probability_.
@@ -28,6 +28,8 @@ Not implemented
 * __forceCuda__ (int, default: 0) For some computers (for example, the Jetson series), you need to set 1 to enable network acceleration using CUDA and cuDNN.
 * __inputWidth__ (int, default: 300) The width of the input image to the network. TODO: extract automatically from config
 * __inputHeight__ (int, default: 300) The height of the input image to the network. TODO: extract automatically from config
+* __additional_layers__ (string, default "") Names of additional layers added to output of the net. Basic only the last layer is proceed. Names must be separated with spaces.
+* __maskProbability__ (double, default: 0.75) Separated probability for mask nets.
 
 
 ### 2.3. Example
