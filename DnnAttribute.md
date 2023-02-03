@@ -52,6 +52,12 @@ Not implemented
 ```
 ![dnn example](images/ExamplesAttributes/Dnn.png "dnn example")
 
+How to use net with mask extraction
+```xml
+
+<Attribute Name="MRCNN" Type="Dnn" framework="tensorflow" weights="mask_rcnn_inception_v2_coco_2018_01_28/frozen_inference_graph.pb" config="mask_rcnn_inception_v2_coco_2018_01_28/mask_rcnn_inception_v2_coco_2018_01_28.pbtxt" labels="mask_rcnn_inception_v2_coco_2018_01_28/mscoco_label_map.pbtxt" inputWidth="300" inputHeight="300" Probability="0.3" forceCuda="1" additional_layers="detection_out_final" maskProbability="0.75"/>
+
+```
 
 ### 3. Supported frameworks
 | Framework  | Weight File  | Config File  | Label File |
