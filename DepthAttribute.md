@@ -14,7 +14,8 @@ Determines the distance to the object and calculates the translation vector in 3
  - **0** - Takes median in rect of object
  - **1** - As **0** but reduce rect twice
 **Modes 0 and 1 works only for registered depth" (see [depth_registration](http://wiki.ros.org/depth_image_proc#depth_image_proc.2Fregister)).
- - **2** - Recalculates center of object in depth map coordinates, can be used for different sized and unregistered depth maps, but object must have translation calculated, for eg by [UnitTranslation](UnitTranslationExtracter).
+ - **2** - Recalculates center of object in depth map coordinates, can be used for different sized and unregistered depth maps, but object must have its translation calculated, for eg. by [UnitTranslation](UnitTranslationExtracter).
+ - **3** - Uses contour of object to create mask, inside of which median is calculated.
 
 ## 2. XML-description
 ### 2.1. Common parameters
@@ -24,7 +25,7 @@ Determines the distance to the object and calculates the translation vector in 3
 *  __Probability__ (double, default: 0.75) not used in this attribute
 *  __Contour__ (bool, default: true) not used in this attribute
 ### 2.2. Special parameters
-*  __mode__ (int, default: 0) Mode see below
+*  __mode__ (int, default: 0) Mode of extraction
 
 ### 2.3. Example
 __Important__ specify DEPTH in the Channel parameter in the object that uses this attribute.
