@@ -5,7 +5,7 @@
 ```bash
 mkdir tmp
 cd tmp
-curl -O https://igraph.org/nightly/get/c/igraph-0.7.1.tar.gz
+wget https://github.com/igraph/igraph/releases/download/0.7.1/igraph-0.7.1.tar.gz
 tar -xzf igraph-0.7.1.tar.gz
 rm igraph-0.7.1.tar.gz
 
