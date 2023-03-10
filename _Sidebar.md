@@ -42,6 +42,7 @@
     * [ExractedInfoString](ExractedInfoString)
     * [UnitTranslation](UnitTranslationExtracter)
     * [SquareObjectDistance](SquareObjectDistance)
+    * [TorchYOLOv7Attribute](TorchYOLOv7Attribute)
   * [Complex objects](complexobject_detection)
     * __Relations__
     * [ImageRange](ImageRangeRelation)
