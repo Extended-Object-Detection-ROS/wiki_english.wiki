@@ -8,8 +8,9 @@ Here is a list of features that I would like to see in this package. The author 
 
 # 2. Attributes and simple objects
  - [x] A check attribute that allows you to set limits on the sub_id of detection signs. This is convenient for unified work with recognition attributes that can produce a large number of different objects (CNN, Aruco).
- - [ ] Integration of masked neural networks.
- - [ ] A detailed study of the issue of connecting tensorflow api, writing a detailed guide to install it.
+ - [x] Integration of masked neural networks.
+ - [ ] ~~A detailed study of the issue of connecting tensorflow api, writing a detailed guide to install it.~~
+ - [ ] Torch integration. 
  - [x] Integration of face recognition (the ratio of the found face to the base of faces) as a attribute of information extraction.
  - [ ] Expansion of the number of integrated recognition methods for key points. Writing your own logic over OpenCV that allows method data to find more than one object on the frame. Development of a metric for assessing the quality of recognition using the key point method
  - [ ] Adding attributes working with contours.
