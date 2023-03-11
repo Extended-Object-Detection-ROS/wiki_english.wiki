@@ -46,7 +46,7 @@ Not implemented
 ### 3. Exporting weight for model
 Use `export.py` script from original [repository](https://github.com/WongKinYiu/yolov7#export) like:
 ```bash
-python export.py --weights yolov7-tiny.pt 
+python export.py --weights yolov7-tiny.pt --grid
 ```
 This will create file `yolov7-tiny.torchscript.pt` that can be used.
 
