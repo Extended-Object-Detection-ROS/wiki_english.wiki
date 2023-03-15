@@ -46,34 +46,35 @@ Detailed examples of creating a configuration file are given in the descriptions
 1. __Name__ (string, must be set) The unique name of the attribute to which the simple object description will refer.
 2. __Type__ (string, must be set) The attribute type must be one of the following list.
 
-| Type | Description | Modes* | Possibility to set accuracy* | 3D-pose estimation | Contour exctraction | Link |
+| Type | Description | Modes* | Possibility to set accuracy* | 3D-pose estimation | Contour extraction |
 | ------ | ------ | ------ | ------ | ------ | ------ | ------ |
-| HSVcolor | Threshold color filtering | DC | C | ❌ | ✔ | [link](HSVColor) |
-| HaarCascade | Haar cascade detection | D | - | ❌ | ❌ | [link](HaarCascade) |
-| Size | Checking the size in the image | C | - | ❌ | ❌ | [link](SizeAttribute) |
-| HistColor | Histogram color filtering | DC | C | ❌ | ✔ | [link](HistColor) |
-| Hough | Hough transform detection | D | - | ❌ | ❌ | [link](HoughAttribue) |
-| Dimension | Checking the aspect ratio of objects | C | - | ❌ | ❌ | [link](DimensionAttribute) |
-| BasicMotion | Simple motion detector | D | - | ❌ | ✔ | [link](BasicMotionAttribute) |
-| Aruco | ArUco-marker detector | D | - | ✔ | ✔ | [link](ArucoAttribute) |
-| Feature | Key points method detector | D | - | ✔ | ✔ | [link](FeatureDetector) |
-| Pose | Checking object pose on image | C | - | ❌ | ❌ | [link](PoseDetector) |
-| Tensorflow | Convolutional neural network detection using tensorflow API | D | D | ❌ | ❌ | [link](TfDetector) |
-| DNN | Detection by convolutional neural networks imported into OpenCV | D | D | ❌ | ❌ | [link](DnnAttribute) |
-| QR | Detecting QR codes using OpenCV | D | - | ❌ | ✔ | [link](QrDetector) |
-| QR_Zbar | Detection of QR codes using the Zbar library | D | - | ✔ | ✔ | [link](QrZbarDetector) |
-| LogicAnd | Logical AND over two attributes | DC | - | ❌ | ❌ | [link](LogicAndDetector) |
-| LogicNot | Logical NOT over attribute | DC | - | ❌ | ❌ | [link](LogicNotDetector) |
-| LogicOR | Logical OR over two attributes | DC | - | ❌ | ❌ | [link](LogicOrDetector) |
-| Blob | Blob detector | D | - | ❌ | ❌ | [link](BlobAttribute) |
-| Depth | Extracting disnace to object using depth camera | E | - | ✔ | ❌ | [link](DepthAttribute) |
-| RoughDist | Rough determination of the distance to an object with known geometric characteristics | E | - | ✔ | ❌ | [link](RoughDistAttribute) |
-| Dist | Object distance checking | C | - | ❌ | ❌ | [link](DistAttribute) |
-| FaceDlib | Face detection and identification | DE | DE | ❌ | ❌ | [link](FaceDlibAttribute) |
-| ExractedInfoId | Checking identifiers in extracted information | C | - | ❌ | ❌ | [link](ExractedInfoId ) |
-| ExractedInfoString| Checking strings in extracted information | C | - | ❌ | ❌ | [link](ExractedInfoString) |
-| UnitTranslation| Unit translation extraction | E | - | ✔ | ❌ | [link](UnitTranslationExtracter) |
-| SquareObjectDistance | Distance extraction for squared objects | E | - | ✔ | ✔ | [link](SquareObjectDistance) |
+| [HSVcolor](HSVColor) | Threshold color filtering | DC | C | ❌ | ✔ |
+| [HaarCascade](HaarCascade) | Haar cascade detection | D | - | ❌ | ❌ |
+| [Size](SizeAttribute) | Checking the size in the image | C | - | ❌ | ❌ |
+| [HistColor](HistColor) | Histogram color filtering | DC | C | ❌ | ✔ |
+| [Hough](HoughAttribue) | Hough transform detection | D | - | ❌ | ❌ |
+| [Dimension](DimensionAttribute) | Checking the aspect ratio of objects | C | - | ❌ | ❌ |
+| [BasicMotion](BasicMotionAttribute) | Simple motion detector | D | - | ❌ | ✔ |
+| [Aruco](ArucoAttribute) | ArUco-marker detector | D | - | ✔ | ✔ |
+| [Feature](FeatureDetector) | Key points method detector | D | - | ✔ | ✔ |
+| [Pose](PoseDetector) | Checking object pose on image | C | - | ❌ | ❌ |
+| [DNN](DnnAttribute) | Detection by convolutional neural networks imported into OpenCV | D | D | ❌ | ❌ |
+| [QR](QrDetector) | Detecting QR codes using OpenCV | D | - | ❌ | ✔ |
+| [QR_Zbar](QrZbarDetector) | Detection of QR codes using the Zbar library | D | - | ✔ | ✔ |
+| [LogicAnd](LogicAndDetector) | Logical AND over two attributes | DC | - | ❌ | ❌ |
+| [LogicNot](LogicNotDetector) | Logical NOT over attribute | DC | - | ❌ | ❌ |
+| [LogicOR](LogicOrDetector) | Logical OR over two attributes | DC | - | ❌ | ❌ |
+| [Blob](BlobAttribute) | Blob detector | D | - | ❌ | ❌ |
+| [Depth](DepthAttribute) | Extracting disnace to object using depth camera | E | - | ✔ | ❌ |
+| [RoughDist](RoughDistAttribute) | Rough determination of the distance to an object with known geometric characteristics | E | - | ✔ | ❌ |
+| [Dist](DistAttribute) | Object distance checking | C | - | ❌ | ❌ |
+| [FaceDlib](FaceDlibAttribute) | Face detection and identification | DE | DE | ❌ | ❌ |
+| [ExractedInfoId](ExractedInfoId) | Checking identifiers in extracted information | C | - | ❌ | ❌ |
+| [ExractedInfoString](ExractedInfoString) | Checking strings in extracted information | C | - | ❌ | ❌ |
+| [UnitTranslation](UnitTranslationExtracter) | Unit translation extraction | E | - | ✔ | ❌ |
+| [SquareObjectDistance](SquareObjectDistance) | Distance extraction for squared objects | E | - | ✔ | ✔ |
+| [SquareObjectDistance](SquareObjectDistance) | Distance extraction for squared objects | E | - | ✔ | ✔ |
+| [TorchYOLOv7Attribute](TorchYOLOv7Attribute) | YOLOv7 CNN detector | D | D | ❌ | ❌ |
 
 \* \- D - Detect mode, С - Check mode, E - Extract mode.
 
