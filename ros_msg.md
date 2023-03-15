@@ -113,3 +113,23 @@ std_msgs/Header header
 extended_object_detection/ComplexObject[] objects
 ```
 Information about a set of Complex Objects.
+
+## 10. StatsStream
+__File:__ msg/StatsStream.msg
+
+**Message Description**
+```bash
+string frame_id # frame of RGB-image
+int32 proceeded_frames # number of frame been proceed by detector
+int32 skipped_frames # number of frames been skipped by manual detection rate reducing
+int32 dropped_frames # number of frames been dropped by manual time lag limit
+float64 mean_rate # mean rate of detection in some window
+```
+
+## 11. StatsArray
+__File:__ msg/StatsArray.msg
+
+**Message Description**
+```bash
+extended_object_detection/StatsStream[] streams
+```
