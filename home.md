@@ -38,7 +38,7 @@ Some demos and intros to package, but unfortunatly exclusively on russian.
 
 3.4. [OpenCV 4.2.0 for ROS Melodic and below](opencv4_lower_noetic_install) (optional)(wip)
 
-3.5. [Tensorflow API](tensorflow_install) (optional)(wip)
+3.5. [Libtorch](libtorch_install) (optional)(wip)
 
 3.6. [Dlib](dlib_install) (optional)
 
