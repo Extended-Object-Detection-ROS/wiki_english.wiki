@@ -11,7 +11,7 @@ to
 ```cmake
 set(torch ON)
 ```
-And specify path to unzipped libtorch in line __44__:
+And specify path to unzipped libtorch in line __43__:
 ```torch
 list(APPEND CMAKE_PREFIX_PATH "/home/anton/Lib/libtorch")
 ```
