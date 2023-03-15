@@ -1,5 +1,5 @@
 # extended_object_detection_node
-Package main node provides ROS-interface.
+Package main node provides ROS-interface. Node allows to subscribe on multiple cameras.
 
 
 ## 1. ROS-interface
