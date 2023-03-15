@@ -1,5 +1,5 @@
 # Torch YOLOv7 Attribute
-This attributes uses [YOLOv7](https://github.com/WongKinYiu/yolov7) models for object detection. [Libtorch](https://pytorch.org/cppdocs/installing.html) is used for detecting and have to be installed.
+This attributes uses [YOLOv7](https://github.com/WongKinYiu/yolov7) models for object detection. [Libtorch](https://pytorch.org/cppdocs/installing.html) is used for detecting and have to be [installed](Libtorch_install).
 | Modes | Accuracy assessment | 3D-translation | 3D-rotation | Contour extraction | Additional info |
 | ------ | ------ | ------ | ------ | ------ | ------ |
 | D | D | ❌ | ❌ | Optional | <Attribute_name>:class_id |
