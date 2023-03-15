@@ -26,7 +26,7 @@ As specified in _rgb_image_topics_, _rgb_info_topics_, _depth_image_topics_ and 
  - _~detected_image_#_ ([sensor_msgs/Image](http://docs.ros.org/melodic/api/sensor_msgs/html/msg/Image.html)) One topic for each input RGB-image with detection result, publishes only if _publishImage_ param is true.
  - _~simple_objects_markers_ ([visualization_msgs/MarkerArray](http://docs.ros.org/melodic/api/visualization_msgs/html/msg/MarkerArray.html)) Markers of detected Simple Objects for rviz. Publishes only if _publishMarkers_ parameter is true.
  - _~complex_objects_markers_ ([visualization_msgs/MarkerArray](http://docs.ros.org/melodic/api/visualization_msgs/html/msg/MarkerArray.html)) Markers of detected Complex Objects for rviz. Publishes only if _publishMarkers_ parameter is true.
- - _~stats_ (extended_object_detection/StatsArray) Stats information of number of proceeded, skipped and dropped frames and detection rate.
+ - _~stats_ ([extended_object_detection/StatsArray](ros_msg#11-statsarray)) Stats information of number of proceeded, skipped and dropped frames and detection rate.
 ### 1.4. Services
  - _~set_simple_objects_ ([extended_object_detection/SetObjects](https://github.com/Extended-Object-Detection-ROS/extended_object_detection/wiki/ros_srv#1-setsimpleobjects)) Allows to remove/add Simple Objects from the list of recognized objects during the node running.
  - _~set_complex_objects_ ([extended_object_detection/SetObjects](https://github.com/Extended-Object-Detection-ROS/extended_object_detection/wiki/ros_srv#1-setsimpleobjects)) Allows to remove/add Complex Objects from the list of recognized objects during the node running.
