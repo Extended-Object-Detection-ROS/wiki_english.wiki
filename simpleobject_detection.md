@@ -47,7 +47,7 @@ Detailed examples of creating a configuration file are given in the descriptions
 2. __Type__ (string, must be set) The attribute type must be one of the following list.
 
 | Type | Description | Modes* | Possibility to set accuracy* | 3D-pose estimation | Contour extraction |
-| ------ | ------ | ------ | ------ | ------ | ------ | ------ |
+| ------ | ------ | ------ | ------ | ------ | ------ |
 | [HSVcolor](HSVColor) | Threshold color filtering | DC | C | ❌ | ✔ |
 | [HaarCascade](HaarCascade) | Haar cascade detection | D | - | ❌ | ❌ |
 | [Size](SizeAttribute) | Checking the size in the image | C | - | ❌ | ❌ |
