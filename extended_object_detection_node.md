@@ -3,30 +3,34 @@ Package main node provides ROS-interface.
 
 
 ## 1. ROS-interface
-### 1.1. Subscribed topics
- - _camera/image_raw_ ([sensor_msgs/Image](http://docs.ros.org/melodic/api/sensor_msgs/html/msg/Image.html)) Input RGB-image.
- - _camera/info_ ([sensor_msgs/CameraInfo](http://docs.ros.org/melodic/api/sensor_msgs/html/msg/CameraInfo.html)) Camera calibration params.
- - _depth/image_raw_ ([sensor_msgs/Image](http://docs.ros.org/melodic/api/sensor_msgs/html/msg/Image.html)) Input depth map, subscribes only if param _subscribeDepth_ is true.
- - _depth/info_ ([sensor_msgs/CameraInfo](http://docs.ros.org/melodic/api/sensor_msgs/html/msg/CameraInfo.html)) Camera calibration params of depth camera, subscribes only if _subscribeDepth_ is true.
-### 1.2. Published topics
- - _~simple_objects_ ([object_and_scene_detection/SimpleObjectArray](https://github.com/Extended-Object-Detection-ROS/extended_object_detection/wiki/ros_msg#7-simpleobjectarray)) detected Simple Objects info.
- - _~complex_objects_ ([object_and_scene_detection/ComplexObjectArray](https://github.com/Extended-Object-Detection-ROS/extended_object_detection/wiki/ros_msg#8-complexobjectarray)) detected Complex Objects info.
- - _~detected_image_ ([sensor_msgs/Image](http://docs.ros.org/melodic/api/sensor_msgs/html/msg/Image.html)) Input image with detection result, publishes only if _publishImage_ param is true.
- - _~simple_objects_markers_ ([visualization_msgs/MarkerArray](http://docs.ros.org/melodic/api/visualization_msgs/html/msg/MarkerArray.html)) Markers of detected Simple Objects for rviz. Publishes only if _publishMarkers_ parameter is true.
- - _~complex_objects_markers_ ([visualization_msgs/MarkerArray](http://docs.ros.org/melodic/api/visualization_msgs/html/msg/MarkerArray.html)) Markers of detected Complex Objects for rviz. Publishes only if _publishMarkers_ parameter is true.
-### 1.3. Services
- - _~set_simple_objects_ ([extended_object_detection/SetObjects](https://github.com/Extended-Object-Detection-ROS/extended_object_detection/wiki/ros_srv#1-setsimpleobjects)) Allows to remove/add Simple Objects from the list of recognized objects during the node running.
- - _~set_complex_objects_ ([extended_object_detection/SetObjects](https://github.com/Extended-Object-Detection-ROS/extended_object_detection/wiki/ros_srv#1-setsimpleobjects)) Allows to remove/add Complex Objects from the list of recognized objects during the node running.
-### 1.4. Parameters
+### 1.1. Parameters
  - _~object_base_ (string, default: none) **Must be provided**. Path to XML-file of object base (also know as config file).
+ - _~rgb_image_topics_ (list of strings, default: []) **Must be provided**. Names of input topics with RGB-images. Must contain at least one topic.
+ - _~rgb_info_topics_ (list of strings, default: []) **Must be provided**. Names of input topics with camera information to _rgb_image_topics_ (must be same size). 
+ - _~depth_image_topics_ (list of strings, default: []) Names of input topics with depth-map images (if used). If provided must be same size as _rgb_image_topics_.
+ - _~depth_info_topics_ (list of string, default: []) Names of input topics with camera information of depth-map images. Must be same size as _depth_image_topics_. 
  - _~publish_image_output_ (bool, default: false) If true, then the image with the recognition results will be published in the _~detected_image_ topic.
  - _~rate_limit_sec_ (double, default: 0.1) Limits of detecting rate. Frame will be skipped if time between previous detection and current time is less
  - _~_allowed_lag_sec_ (double, default: 0.0) If time stamp between new frame and current time is less, this frame will be rejected. If ==0 no frames will be rejected.
+ - _~subs_queue_size_ (int, default: 10) Queue size for camera topic synchronization. 
+ - _~stats_window_ (int, default: 10) Window size for detection rate calculation.
  - _~use_actual_time_ (bool, default: false) If true, that all time stamps of detection result will be current time, if false stamp of source frame
- - _~subscribe_depth_ (bool, default: false) If true,then the node will subscribe to depth camera topics, images from which can be transferred to Attributes.
  - _~publish_markers_ (bool, default: false) If true, then the node will publish MarkerArray for rviz.
  - _~selected_on_start_simple_objects_ (list of ints, default: empty) If empty, then all Simple Objects specified in the database will be recognized. If the first element is -1, then none will be recognized, otherwise only Simple Objects with the specified identifiers will be recognized.
  - _~selected_on_start_complex_objects_ (list of ints, default: empty) If empty, then all Complex Objects specified in the database will be recognized. If the first element is -1, then none will be recognized, otherwise only Complex Objects with the specified identifiers will be recognized. 
+### 1.2. Subscribed topics
+As specified in _rgb_image_topics_, _rgb_info_topics_, _depth_image_topics_ and _depth_info_topics_.
+### 1.3. Published topics
+ - _~simple_objects_ ([extended_object_detection/SimpleObjectArray](https://github.com/Extended-Object-Detection-ROS/extended_object_detection/wiki/ros_msg#7-simpleobjectarray)) detected Simple Objects info.
+ - _~complex_objects_ ([extended_object_detection/ComplexObjectArray](https://github.com/Extended-Object-Detection-ROS/extended_object_detection/wiki/ros_msg#8-complexobjectarray)) detected Complex Objects info.
+ - _~detected_image_#_ ([sensor_msgs/Image](http://docs.ros.org/melodic/api/sensor_msgs/html/msg/Image.html)) One topic for each input RGB-image with detection result, publishes only if _publishImage_ param is true.
+ - _~simple_objects_markers_ ([visualization_msgs/MarkerArray](http://docs.ros.org/melodic/api/visualization_msgs/html/msg/MarkerArray.html)) Markers of detected Simple Objects for rviz. Publishes only if _publishMarkers_ parameter is true.
+ - _~complex_objects_markers_ ([visualization_msgs/MarkerArray](http://docs.ros.org/melodic/api/visualization_msgs/html/msg/MarkerArray.html)) Markers of detected Complex Objects for rviz. Publishes only if _publishMarkers_ parameter is true.
+ - _~stats_ (extended_object_detection/StatsArray) Stats information of number of proceeded, skipped and dropped frames and detection rate.
+### 1.4. Services
+ - _~set_simple_objects_ ([extended_object_detection/SetObjects](https://github.com/Extended-Object-Detection-ROS/extended_object_detection/wiki/ros_srv#1-setsimpleobjects)) Allows to remove/add Simple Objects from the list of recognized objects during the node running.
+ - _~set_complex_objects_ ([extended_object_detection/SetObjects](https://github.com/Extended-Object-Detection-ROS/extended_object_detection/wiki/ros_srv#1-setsimpleobjects)) Allows to remove/add Complex Objects from the list of recognized objects during the node running.
+
  
 
 ## 2. Visualization
