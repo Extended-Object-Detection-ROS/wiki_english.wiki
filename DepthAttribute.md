@@ -11,10 +11,9 @@ Not implemented
 Not implemented
 ### 1.3. Extract
 Determines the distance to the object and calculates the translation vector in 3D space to the center of the object. Modes:
- - **0** - Takes median in rect of object
- - **1** - As **0** but reduce rect twice
-**Modes 0 and 1 works only for registered depth" (see [depth_registration](http://wiki.ros.org/depth_image_proc#depth_image_proc.2Fregister)).
- - **2** - Recalculates center of object in depth map coordinates, can be used for different sized and unregistered depth maps, but object must have its translation calculated, for eg. by [UnitTranslation](UnitTranslationExtracter).
+ - **0** - Takes median in rect of object.
+ - **1** - As **0** but reduce rect twice.
+ - **2** - Takes point in canter of a rect.
  - **3** - Uses contour of object to create mask, inside of which median is calculated.
 
 ## 2. XML-description
@@ -38,7 +37,7 @@ __Important__ specify DEPTH in the Channel parameter in the object that uses thi
     
     <Attribute Name="COCO_Dnn" Type="Dnn" framework="tensorflow" weights="ssd_mobilenet_v1_coco_2017_11_17/frozen_inference_graph.pb" config="ssd_mobilenet_v1_coco_2017_11_17/config.pbtxt" labels="ssd_mobilenet_v1_coco_2017_11_17/mscoco_label_map.pbtxt" inputWidth="300" inputHeight="300" Probability="0.75" obj_id="-1"/>
     
-    <Attribute Name="DepthKinect" Type="Depth" mode="0"/>    
+    <Attribute Name="Depth" Type="Depth" mode="0"/>    
     
 </AttributeLib>
 
@@ -46,7 +45,7 @@ __Important__ specify DEPTH in the Channel parameter in the object that uses thi
     
     <SimpleObject Name="COCO_dnn_object_depth" ID="64">              
         <Attribute Type="Detect">COCO_Dnn</Attribute>
-        <Attribute Type="Extract" Channel="DEPTH">DepthKinect</Attribute>                  
+        <Attribute Type="Extract" Channel="DEPTH">Depth</Attribute>                  
     </SimpleObject>    
     
 </SimpleObjectBase>
