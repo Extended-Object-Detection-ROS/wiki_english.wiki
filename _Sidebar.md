@@ -44,6 +44,7 @@
     * [UnitTranslation](UnitTranslationExtracter)
     * [SquareObjectDistance](SquareObjectDistance)
     * [TorchYOLOv7Attribute](TorchYOLOv7Attribute)
+    * [TorchYOLOv7KeypointAttribute](TorchYOLOv7KeypointAttribute)
   * [Complex objects](complexobject_detection)
     * __Relations__
     * [ImageRange](ImageRangeRelation)
