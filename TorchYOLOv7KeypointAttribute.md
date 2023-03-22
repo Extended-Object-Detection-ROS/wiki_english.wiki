@@ -2,7 +2,7 @@
 This attributes uses [YOLOv7](https://github.com/WongKinYiu/yolov7) keypoint models for object detection. [Libtorch](https://pytorch.org/cppdocs/installing.html) is used for detecting and have to be [installed](Libtorch_install).
 | Modes | Accuracy assessment | 3D-translation | 3D-rotation | Contour extraction | Additional info |
 | ------ | ------ | ------ | ------ | ------ | ------ |
-| D | D | ❌ | ❌ | Optional | <Attribute_name>:class_id |
+| D | D | ❌ | ❌ | Optional | <Attribute_name>:class_id, <Attribute_name>:class_label |
 ## 1. Modes
 ### 1.1. Detect
 Returns areas with objects recognized by YOLOv7 and having a probability not lower than _Probability_. And also extracts keypoints from it.
@@ -21,6 +21,7 @@ Not implemented
 ### 2.2. Special parameters
 * __model_path__ (string, must be set) The path to the weight `.pt` file, which must be exported from pytorch (see below).
 * __input_size__ (int, default: 640) Width and height for CNN input, for most YOLOv7 models is 640.
+* __labels__ (string, default: none) if provided adds labels to info and visualization. Labels format is `.txt` file where each label on each line
 * __num_class__ (int, default: 1) Number of classes
 * __num_points__ (int, default: 17) Number of keypoints
 
