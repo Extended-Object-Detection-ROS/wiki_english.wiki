@@ -2,7 +2,7 @@
 [Libtorch](https://pytorch.org/cppdocs/installing.html) is C++ API of torch machine learning library.
 
 # Install
-Download and unzip libtorch.
+Download and unzip libtorch.  
 In CMakeLists.txt file of ExtendedObjectDetection project change line __12__:
 ```cmake
 set(torch OFF)
