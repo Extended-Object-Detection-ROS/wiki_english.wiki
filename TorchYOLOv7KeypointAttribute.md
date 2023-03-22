@@ -2,7 +2,7 @@
 This attributes uses [YOLOv7](https://github.com/WongKinYiu/yolov7) keypoint models for object detection. [Libtorch](https://pytorch.org/cppdocs/installing.html) is used for detecting and have to be [installed](Libtorch_install).
 | Modes | Accuracy assessment | 3D-translation | 3D-rotation | Contour extraction | Additional info |
 | ------ | ------ | ------ | ------ | ------ | ------ |
-| D | D | ❌ | ❌ | Optional | <Attribute_name>:class_id, <Attribute_name>:class_label |
+| D | D | ❌ | ❌ | ❌ | <Attribute_name>:class_id, <Attribute_name>:class_label |
 ## 1. Modes
 ### 1.1. Detect
 Returns areas with objects recognized by YOLOv7 and having a probability not lower than _Probability_. And also extracts keypoints from it.
