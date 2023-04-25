@@ -5,7 +5,7 @@ The ratio allows you to set the distance in 3D space between the centers of obje
 ### 1.1. Common parameters
  - __Name__ (string, must be set) unique relationship name
  - __Type__ (string, must be 3DRange) relationship type
-### 1.2. Особые параметры
+### 1.2. Special parameters
  - __distLow__ (double, default 0) Minimum distance threshold in meters.
  - __distHigh__ (double, default 0) Maximum distance threshold in meters.
 
