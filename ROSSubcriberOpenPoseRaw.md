@@ -46,6 +46,7 @@ Not implemented
     
 </SimpleObjectBase>
 ```
+[!ROSOpenPose](images/ExamplesAttributes/ROSOpenPoseRaw.png)
 ### 3. Useful links
  * [OAK-HumanPoseEstimation](https://github.com/kschlegel/OAK-HumanPoseEstimation)
 
