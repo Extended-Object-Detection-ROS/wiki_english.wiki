@@ -76,6 +76,7 @@ Detailed examples of creating a configuration file are given in the descriptions
 | [SquareObjectDistance](SquareObjectDistance) | Distance extraction for squared objects | E | - | ✔ | ✔ |
 | [TorchYOLOv7Attribute](TorchYOLOv7Attribute) | YOLOv7 CNN detector | D | D | ❌ | ❌ |
 | [TorchYOLOv7KeypointAttribute](TorchYOLOv7KeypointAttribute) | YOLOv7 keypoint CNN detector | D | D | ❌ | ❌ |
+| [ROSSubcriberOpenPoseRaw](ROSSubcriberOpenPoseRaw) | OpenPose raw output decoder | D | D | ❌ | ❌ |
 
 
 \* \- D - Detect mode, С - Check mode, E - Extract mode.
