@@ -45,6 +45,7 @@
     * [SquareObjectDistance](SquareObjectDistance)
     * [TorchYOLOv7Attribute](TorchYOLOv7Attribute)
     * [TorchYOLOv7KeypointAttribute](TorchYOLOv7KeypointAttribute)
+    * [ROSSubcriberOpenPoseRaw](ROSSubcriberOpenPoseRaw)
   * [Complex objects](complexobject_detection)
     * __Relations__
     * [ImageRange](ImageRangeRelation)
