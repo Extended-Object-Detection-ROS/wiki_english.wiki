@@ -61,6 +61,7 @@
     * [SpaceRight](SpaceRightRelation)  
     * [SizeSame](SizeSameRelation)  
     * [SameExtractedInfo](SameExtractedInfo)
+    * [KeypointPoseAttribute](KeypointPoseAttribute)
 * Install Guides
   * [Package install](eod_install)
   * [Zbar](zbar_install)
