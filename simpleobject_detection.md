@@ -46,38 +46,38 @@ Detailed examples of creating a configuration file are given in the descriptions
 1. __Name__ (string, must be set) The unique name of the attribute to which the simple object description will refer.
 2. __Type__ (string, must be set) The attribute type must be one of the following list.
 
-| Type | Description | Modes* | Possibility to set accuracy* | 3D-pose estimation | Contour extraction |
-| ------ | ------ | ------ | ------ | ------ | ------ |
-| [HSVcolor](HSVColor) | Threshold color filtering | DC | C | ❌ | ✔ |
-| [HaarCascade](HaarCascade) | Haar cascade detection | D | - | ❌ | ❌ |
-| [Size](SizeAttribute) | Checking the size in the image | C | - | ❌ | ❌ |
-| [HistColor](HistColor) | Histogram color filtering | DC | C | ❌ | ✔ |
-| [Hough](HoughAttribue) | Hough transform detection | D | - | ❌ | ❌ |
-| [Dimension](DimensionAttribute) | Checking the aspect ratio of objects | C | - | ❌ | ❌ |
-| [BasicMotion](BasicMotionAttribute) | Simple motion detector | D | - | ❌ | ✔ |
-| [Aruco](ArucoAttribute) | ArUco-marker detector | D | - | ✔ | ✔ |
-| [Feature](FeatureDetector) | Key points method detector | D | - | ✔ | ✔ |
-| [Pose](PoseDetector) | Checking object pose on image | C | - | ❌ | ❌ |
-| [DNN](DnnAttribute) | Detection by convolutional neural networks imported into OpenCV | D | D | ❌ | ❌ |
-| [QR](QrDetector) | Detecting QR codes using OpenCV | D | - | ❌ | ✔ |
-| [QR_Zbar](QrZbarDetector) | Detection of QR codes using the Zbar library | D | - | ✔ | ✔ |
-| [LogicAnd](LogicAndDetector) | Logical AND over two attributes | DC | - | ❌ | ❌ |
-| [LogicNot](LogicNotDetector) | Logical NOT over attribute | DC | - | ❌ | ❌ |
-| [LogicOR](LogicOrDetector) | Logical OR over two attributes | DC | - | ❌ | ❌ |
-| [Blob](BlobAttribute) | Blob detector | D | - | ❌ | ❌ |
-| [Depth](DepthAttribute) | Extracting disnace to object using depth camera | E | - | ✔ | ❌ |
-| [RoughDist](RoughDistAttribute) | Rough determination of the distance to an object with known geometric characteristics | E | - | ✔ | ❌ |
-| [Dist](DistAttribute) | Object distance checking | C | - | ❌ | ❌ |
-| [FaceDlib](FaceDlibAttribute) | Face detection and identification | DE | DE | ❌ | ❌ |
-| [ExractedInfoId](ExractedInfoId) | Checking identifiers in extracted information | C | - | ❌ | ❌ |
-| [ExractedInfoString](ExractedInfoString) | Checking strings in extracted information | C | - | ❌ | ❌ |
-| [UnitTranslation](UnitTranslationExtracter) | Unit translation extraction | E | - | ✔ | ❌ |
-| [SquareObjectDistance](SquareObjectDistance) | Distance extraction for squared objects | E | - | ✔ | ✔ |
-| [SquareObjectDistance](SquareObjectDistance) | Distance extraction for squared objects | E | - | ✔ | ✔ |
-| [TorchYOLOv7Attribute](TorchYOLOv7Attribute) | YOLOv7 CNN detector | D | D | ❌ | ❌ |
-| [TorchYOLOv7KeypointAttribute](TorchYOLOv7KeypointAttribute) | YOLOv7 keypoint CNN detector | D | D | ❌ | ❌ |
-| [ROSSubcriberOpenPoseRaw](ROSSubcriberOpenPoseRaw) | OpenPose raw output decoder | D | D | ❌ | ❌ |
-| [KeypointPoseAttribute](KeypointPoseAttribute) | 3D-pose extraction for keypoints | E | - |✔ | ❌ |
+| Type | Description | Modes* | Possibility to set accuracy* | 3D-pose estimation | Contour extraction | Keypoint extraction |
+| ------ | ------ | ------ | ------ | ------ | ------ | ------ |
+| [HSVcolor](HSVColor) | Threshold color filtering | DC | C | ❌ | ✔ | ❌ |
+| [HaarCascade](HaarCascade) | Haar cascade detection | D | - | ❌ | ❌ | ❌ |
+| [Size](SizeAttribute) | Checking the size in the image | C | - | ❌ | ❌ | ❌ |
+| [HistColor](HistColor) | Histogram color filtering | DC | C | ❌ | ✔ | ❌ |
+| [Hough](HoughAttribue) | Hough transform detection | D | - | ❌ | ❌ | ❌ |
+| [Dimension](DimensionAttribute) | Checking the aspect ratio of objects | C | - | ❌ | ❌ | ❌ |
+| [BasicMotion](BasicMotionAttribute) | Simple motion detector | D | - | ❌ | ✔ | ❌ |
+| [Aruco](ArucoAttribute) | ArUco-marker detector | D | - | ✔ | ✔ | ❌ |
+| [Feature](FeatureDetector) | Key points method detector | D | - | ✔ | ✔ | ✔ |
+| [Pose](PoseDetector) | Checking object pose on image | C | - | ❌ | ❌ | ❌ |
+| [DNN](DnnAttribute) | Detection by convolutional neural networks imported into OpenCV | D | D | ❌ | ❌ | ❌ |
+| [QR](QrDetector) | Detecting QR codes using OpenCV | D | - | ❌ | ✔ | ❌ |
+| [QR_Zbar](QrZbarDetector) | Detection of QR codes using the Zbar library | D | - | ✔ | ✔ | ❌ |
+| [LogicAnd](LogicAndDetector) | Logical AND over two attributes | DC | - | ❌ | ❌ | ❌ |
+| [LogicNot](LogicNotDetector) | Logical NOT over attribute | DC | - | ❌ | ❌ | ❌ |
+| [LogicOR](LogicOrDetector) | Logical OR over two attributes | DC | - | ❌ | ❌ | ❌ |
+| [Blob](BlobAttribute) | Blob detector | D | - | ❌ | ❌ | ❌ |
+| [Depth](DepthAttribute) | Extracting disnace to object using depth camera | E | - | ✔ | ❌ | ❌ |
+| [RoughDist](RoughDistAttribute) | Rough determination of the distance to an object with known geometric characteristics | E | - | ✔ | ❌ | ❌ |
+| [Dist](DistAttribute) | Object distance checking | C | - | ❌ | ❌ | ❌ |
+| [FaceDlib](FaceDlibAttribute) | Face detection and identification | DE | DE | ❌ | ❌ | ❌ |
+| [ExractedInfoId](ExractedInfoId) | Checking identifiers in extracted information | C | - | ❌ | ❌ | ❌ |
+| [ExractedInfoString](ExractedInfoString) | Checking strings in extracted information | C | - | ❌ | ❌ | ❌ |
+| [UnitTranslation](UnitTranslationExtracter) | Unit translation extraction | E | - | ✔ | ❌ | ❌ |
+| [SquareObjectDistance](SquareObjectDistance) | Distance extraction for squared objects | E | - | ✔ | ✔ | ❌ |
+| [SquareObjectDistance](SquareObjectDistance) | Distance extraction for squared objects | E | - | ✔ | ✔ | ❌ |
+| [TorchYOLOv7Attribute](TorchYOLOv7Attribute) | YOLOv7 CNN detector | D | D | ❌ | ❌ | ❌ |
+| [TorchYOLOv7KeypointAttribute](TorchYOLOv7KeypointAttribute) | YOLOv7 keypoint CNN detector | D | D | ❌ | ❌ | ✔ |
+| [ROSSubcriberOpenPoseRaw](ROSSubcriberOpenPoseRaw) | OpenPose raw output decoder | D | D | ❌ | ❌ | ✔ |
+| [KeypointPoseAttribute](KeypointPoseAttribute) | 3D-pose extraction for keypoints | E | - |✔ | ❌ | ❌ |
 
 
 \* \- D - Detect mode, С - Check mode, E - Extract mode.
