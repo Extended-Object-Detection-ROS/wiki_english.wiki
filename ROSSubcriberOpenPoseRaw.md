@@ -1,9 +1,9 @@
 # ROSSubcriberOpenPoseRaw 
 This attribute is made for OAK-D cameras, which could take some computations on board. Raw OpenPose neural net output is sent via ROS topics ([this repo is used](https://gitlab.com/robofob/depthai_ros_extended)).
 
-| Modes | Accuracy assessment | 3D-translation | 3D-rotation | Contour extraction | Additional info |
-| ------ | ------ | ------ | ------ | ------ | ------ |
-| D | D | ❌ | ❌ | ❌ | None |
+| Modes | Accuracy assessment | 3D-translation | 3D-rotation | Contour extraction | Additional info | Keypoints-labels |
+| ------ | ------ | ------ | ------ | ------ | ------ | ------ |
+| D | D | ❌ | ❌ | ❌ | None | nose, neck, right_shoulder, right_elbow, right_wrist, left_shoulder, left_elbow, left_wrist, right_hip, right_knee, right_ankle, left_hip, left_knee, left_ankle, right_eye, left_eye, right_ear, left_ear |
 
 ## 1. Modes
 ### 1.1. Detect
