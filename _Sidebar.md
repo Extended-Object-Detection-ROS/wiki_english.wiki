@@ -46,6 +46,7 @@
     * [TorchYOLOv7Attribute](TorchYOLOv7Attribute)
     * [TorchYOLOv7KeypointAttribute](TorchYOLOv7KeypointAttribute)
     * [ROSSubcriberOpenPoseRaw](ROSSubcriberOpenPoseRaw)
+    * [DummyHumanPose](DummyHumanPose)
   * [Complex objects](complexobject_detection)
     * __Relations__
     * [ImageRange](ImageRangeRelation)

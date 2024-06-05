@@ -22,6 +22,7 @@ Not implemented
 * __model_path__ (string, must be set) The path to the weight `.pt` file, which must be exported from pytorch (see below).
 * __input_size__ (int, default: 640) Width and height for CNN input, for most YOLOv7 models is 640.
 * __labels__ (string, default: none) if provided adds labels to info and visualization. Labels format is `.txt` file where each label on each line.
+* __force_cuda__ (int: default: 0) if not 0, tries to run on CUDA (needs proper installation of it)
 
 ### 2.3. Example
 ```xml

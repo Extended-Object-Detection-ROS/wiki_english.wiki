@@ -28,7 +28,7 @@ _However, it is worth noting that the commands above do not always correctly ide
 cd ~/catkin_ws/src # path to your workspace src folder
 ```
 ```bash
-git clone --recurse-submodules https://github.com/Extended-Object-Detection-ROS/extended_object_detection.git
+git clone --recurse-submodules https://git.robofob.ru/eod/extended_object_detection_ros1.git
 ```
 2. (optional) Install additional modules
  - [OpenCV contrib](opencv_contrib_noetic_install) 

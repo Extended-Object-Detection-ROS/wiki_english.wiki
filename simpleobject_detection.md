@@ -78,6 +78,7 @@ Detailed examples of creating a configuration file are given in the descriptions
 | [TorchYOLOv7KeypointAttribute](TorchYOLOv7KeypointAttribute) | YOLOv7 keypoint CNN detector | D | D | ❌ | ❌ | ✔ |
 | [ROSSubcriberOpenPoseRaw](ROSSubcriberOpenPoseRaw) | OpenPose raw output decoder | D | D | ❌ | ❌ | ✔ |
 | [KeypointPoseAttribute](KeypointPoseAttribute) | 3D-pose extraction for keypoints | E | - |✔ | ❌ | ❌ |
+| [DummyHumanPose](DummyHumanPose) | Hard-coded human poses| E | - |❌ | ❌ | ❌ |
 
 
 \* \- D - Detect mode, С - Check mode, E - Extract mode.

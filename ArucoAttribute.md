@@ -22,7 +22,7 @@ Not implemented
 *  __Contour__ (bool, default: true) Returns the contour of the attribute if true.
 ### 2.2. Special parameters
 *  __Dict__ (int, default: 0) A value from 0 to 20 corresponding to the [dictionary](https://docs.opencv.org/trunk/d9/d6a/group__aruco.html#gac84398a9ed9dd01306592dd616c2c975). See table [below](ArucoAttribute#24-table-of-supported-dictionaries). If this parameter is outside the limits [0; 20] then it is considered equal to 0 (DICT_4X4_50).
-*  __Lenght__ (double, default: 0) The actual length of the marker side in meters. If the value is greater than zero, then 3D-localization of markers is performed.
+*  __Lenght__ (double, default: 0) The actual length of the marker side in meters. If the value is greater than zero, then 3D-localization of markers is performed. **DEPRICATED, soon will be removed** please use [SquareObjectDistance](SquareObjectDistance) instead.
 ### 2.3. Example
 An example is shown below, indicating a specific marker and any of the vocabulary.
 
@@ -30,11 +30,15 @@ An example is shown below, indicating a specific marker and any of the vocabular
 ```xml
 <AttributeLib>
     
-    <Attribute Name="Aruco4" Type="Aruco" Dict="0" Lenght="0.082"/>
+    <Attribute Name="Aruco4" Type="Aruco" Dict="0"/>
   
-    <Attribute Name="Aruco6" Type="Aruco" Dict="8" Lenght="0.125"/>
+    <Attribute Name="Aruco6" Type="Aruco" Dict="8"/>
 
     <Attribute Name="ID13" Type="ExtractedInfoID" field="Aruco4:marker_id" allowed="13"/>
+    
+    <Attribute Name="Len1" Type="SquareObjectDistance" length="0.082"/>
+    
+    <Attribute Name="Len2" Type="SquareObjectDistance" length="0.125"/>
 
 </AttributeLib>
 
@@ -42,11 +46,13 @@ An example is shown below, indicating a specific marker and any of the vocabular
     
     <SimpleObject Name="Aruco6" ID="41">              
         <Attribute Type="Detect">Aruco6</Attribute>            
+        <Attribute Type="Extract">Len2</Attribute>
     </SimpleObject>  
    
     <SimpleObject Name="Aruco4-13" ID="40">              
         <Attribute Type="Detect">Aruco4-13</Attribute>   
-        <Attribute Type="Check">ID13</Atribute>        
+        <Attribute Type="Check">ID13</Atribute>   
+        <Attribute Type="Extract">Len1</Attribute>
     </SimpleObject>         
 
 </SimpleObjectBase>

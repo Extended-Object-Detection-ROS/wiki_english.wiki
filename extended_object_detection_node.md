@@ -11,13 +11,14 @@ Package main node provides ROS-interface. Node allows to subscribe on multiple c
  - _~depth_info_topics_ (list of string, default: []) Names of input topics with camera information of depth-map images. Must be same size as _depth_image_topics_. 
  - _~publish_image_output_ (bool, default: false) If true, then the image with the recognition results will be published in the _~detected_image_ topic.
  - _~rate_limit_sec_ (double, default: 0.1) Limits of detecting rate. Frame will be skipped if time between previous detection and current time is less
- - _~_allowed_lag_sec_ (double, default: 0.0) If time stamp between new frame and current time is less, this frame will be rejected. If ==0 no frames will be rejected.
+ - _~allowed_lag_sec_ (double, default: 0.0) If time stamp between new frame and current time is less, this frame will be rejected. If ==0 no frames will be rejected.
  - _~subs_queue_size_ (int, default: 10) Queue size for camera topic synchronization. 
  - _~stats_window_ (int, default: 10) Window size for detection rate calculation.
  - _~use_actual_time_ (bool, default: false) If true, that all time stamps of detection result will be current time, if false stamp of source frame
  - _~publish_markers_ (bool, default: false) If true, then the node will publish MarkerArray for rviz.
  - _~selected_on_start_simple_objects_ (list of ints, default: empty) If empty, then all Simple Objects specified in the database will be recognized. If the first element is -1, then none will be recognized, otherwise only Simple Objects with the specified identifiers will be recognized.
  - _~selected_on_start_complex_objects_ (list of ints, default: empty) If empty, then all Complex Objects specified in the database will be recognized. If the first element is -1, then none will be recognized, otherwise only Complex Objects with the specified identifiers will be recognized. 
+ - _~print_info_ (bool, default: true) Prints rate and proceed frame number on output image.
 ### 1.2. Subscribed topics
 As specified in _rgb_image_topics_, _rgb_info_topics_, _depth_image_topics_ and _depth_info_topics_.
 ### 1.3. Published topics

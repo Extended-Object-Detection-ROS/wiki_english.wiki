@@ -11,10 +11,11 @@ Not implemented
 Not implemented
 ### 1.3. Extract
 Determines the distance to the object and calculates the translation vector in 3D space to the center of the object. Modes:
- - **0** - Takes median in rect of object.
+ - **0** - Takes depth median in rect of object.
  - **1** - As **0** but reduce rect twice.
- - **2** - Takes point in canter of a rect.
+ - **2** - Takes point in center of a rect.
  - **3** - Uses contour of object to create mask, inside of which median is calculated.
+ - **4** - Uses keypoints of an object. Takes values in that points with __radius__ area and means it.
 
 ## 2. XML-description
 ### 2.1. Common parameters
@@ -24,7 +25,9 @@ Determines the distance to the object and calculates the translation vector in 3
 *  __Probability__ (double, default: 0.75) not used in this attribute
 *  __Contour__ (bool, default: true) not used in this attribute
 ### 2.2. Special parameters
-*  __mode__ (int, default: 0) Mode of extraction
+*  __mode__ (int, default: 0) mode of extraction
+*  __max_dist_m__ (double, default: 12) max distance for **0** and **1** modes.
+*  __radius__ (int, default: 0) radius of keypoint increase for **4** mode
 
 ### 2.3. Example
 __Important__ specify DEPTH in the Channel parameter in the object that uses this attribute.

@@ -23,23 +23,4 @@ Gives position and rotation too object, if it has contour with 4 points
 
 
 ### 2.3. Example
-An example of use together with a attrubute of [Aruco](ArucoAttribute).
-
-```xml<AttributeLib>
-
-    <Attribute Name="Aruco4" Type="Aruco" Dict="2"/>    
-
-    
-</AttributeLib>
-
-
-<SimpleObjectBase>  
-
-    <SimpleObject Name="Marker" ID="100">
-        <Attribute Type="Detect">Aruco4</Attribute>            
-        <Attribute Type="Extract">Len38mm</Attribute>
-    </SimpleObject>
-
-</SimpleObjectBase>  
-
-```
+See an example of use in [Aruco](ArucoAttribute) page.
