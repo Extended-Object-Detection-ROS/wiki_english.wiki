@@ -76,7 +76,3 @@
 * Troubleshooting
   * [Error description](error_list)
   * [Feedback](feedback_error)
-* Developing
-  * [TO DO list](to_do_list)
-
-
