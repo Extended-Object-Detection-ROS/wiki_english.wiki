@@ -61,11 +61,4 @@ Some demos and intros to package, but unfortunatly exclusively on russian.
 5.2. [Feedback](feedback_error)
 
 
-### 6. Developing
-
-6.1. [TO DO list](to_do_list)
-
-6.2. Adding own attributes guide (wip)
-
-6.3. Adding own relationships guide (wip)
 
